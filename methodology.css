@@ -1,0 +1,115 @@
+#methodology {
+  --method-green: #15503e;
+  --method-rule: #d7d9d1;
+  --method-ink: #1b1c1e;
+  --method-aside: #555e57;
+  max-width: 60rem;
+  margin-inline: auto;
+  color: var(--method-ink);
+  font: 400 1rem/1.62 Inter, sans-serif;
+}
+#methodology h2, #methodology h3 {
+  color: inherit;
+  font: 400 clamp(1.4rem, 2.6vw, 1.675rem)/1.15 Georgia, serif;
+  margin: 0 0 .75rem;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+#methodology h2 {
+  font-size: clamp(2rem, 4.5vw, 2.875rem);
+  letter-spacing: -.035em;
+}
+#methodology p { margin: 0; max-width: 66ch; text-wrap: pretty; }
+#methodology p + p { margin-top: .875rem; }
+#methodology .method-intro {
+  max-width: 64ch;
+  font: 400 clamp(1.15rem, 2.25vw, 1.375rem)/1.45 Georgia, serif;
+  letter-spacing: -.01em;
+}
+#methodology .method-step, #methodology .method-example {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem clamp(1.5rem, 5vw, 4rem);
+  margin: 0;
+  padding: clamp(1.5rem, 3.8vw, 2.375rem) 0;
+  border-top: 1px solid var(--method-rule);
+}
+#methodology :is(.method-example, .method-step) > * { min-width: 0; }
+#methodology .method-example {
+  margin-top: 2rem;
+  border-color: var(--method-green);
+  border-width: 2px;
+}
+#methodology .method-example figcaption {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+#methodology .method-example h3 { color: var(--method-green); font-style: italic; }
+#methodology .method-games > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(2.6rem, 5vw, 3rem) clamp(3rem, 6vw, 3.5rem);
+  gap: clamp(.625rem, 2vw, 1.5rem);
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--method-rule);
+  align-items: baseline;
+  font: 400 clamp(.8rem, 1.7vw, .9375rem)/1.5 "Geist Mono", monospace;
+  letter-spacing: 0;
+  text-align: right;
+}
+#methodology .method-games > div:first-child {
+  color: var(--method-aside);
+  font-family: Inter, sans-serif;
+  font-size: .8125rem;
+}
+#methodology .method-games > div > :first-child {
+  font-family: Inter, sans-serif;
+  text-align: left;
+  letter-spacing: -.015em;
+}
+#methodology .method-games strong { color: var(--method-green); font-weight: 500; }
+#methodology .method-math {
+  color: var(--method-green);
+  font-size: clamp(1rem, 2vw, 1.15625rem);
+  text-align: center;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+#methodology .method-math p {
+  color: var(--method-aside);
+  font-size: .875rem;
+  line-height: 1.55;
+  margin-inline: auto;
+  max-width: 42ch;
+  text-wrap: balance;
+}
+#methodology mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  margin: .8em 0;
+  padding: .15em 0;
+  overflow-x: auto;
+}
+#methodology mjx-container[display="true"] > svg {
+  max-width: 100%;
+  height: auto;
+}
+#methodology .method-final {
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 5vw, 3rem);
+  background: #edf1e9;
+  color: var(--method-green);
+  text-align: center;
+}
+#methodology .method-final .method-math { font-size: clamp(1rem, 2.7vw, 1.375rem); }
+#methodology .method-final p { margin-inline: auto; color: var(--method-ink); text-wrap: balance; }
+#methodology .method-final p:last-child { color: var(--method-aside); font-size: .875rem; }
+#methodology .method-sources { align-items: start; border: 0; font-size: .875rem; }
+#methodology .method-sources h3 { font-size: 1.35rem; }
+@media (max-width: 47.99rem) {
+  #methodology .method-step, #methodology .method-example { grid-template-columns: minmax(0, 1fr); }
+  #methodology .method-math { font-size: clamp(.94rem, 4.2vw, 1.125rem); }
+  #methodology .method-games { width: min(100%, 30rem); margin: auto; }
+  #methodology .method-sources { row-gap: 1.75rem; }
+}

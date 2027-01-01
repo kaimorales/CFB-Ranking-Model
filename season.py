@@ -1,4 +1,5 @@
 """Refresh the final 2026 regular-season Top 25 from ESPN's FBS schedule and AFCA Coaches Poll."""
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from html import escape
@@ -70,7 +71,8 @@ def game_rows(event, teams, week):
         delta = int(side["score"]) - int(other["score"])
         loc = "N" if game["neutralSite"] else side["homeAway"][0].upper()
         result = "W" if delta > 0 else "L" if delta < 0 else "T"
-        rows.append(dict(week=week, team=teams[side["id"]], opp=teams[other["id"]],
+        rows.append(dict(id=event.get("id"), score=f"{side['score']}–{other['score']}",
+                         week=week, team=teams[side["id"]], opp=teams[other["id"]],
                          result=result, loc=loc, margin=abs(delta)))
     return rows
 
@@ -97,19 +99,42 @@ def season():
     if regular != 775 or len(seen) != 902 or len({r["team"] for r in rows}) != 138:
         raise ValueError(f"Check regular-season coverage ({len(seen)} events)")
     maps = coaches_maps(polls, {team.lower() for team in conferences})
-    top = score_season(pd.DataFrame(rows), conferences, maps, {})
+    games = pd.DataFrame(rows)
+    ledger = defaultdict(list)
+    top = score_season(games, conferences, maps, {}, ledger=ledger)
+    weekly = []
+    for week in WEEKS:
+        ranked = score_season(games[games.week <= week], conferences, maps, {})
+        weekly.append({team: rank for rank, team in ranked.team.items()})
+    ap = fetch(f"{CORE}/seasons/2026/types/2/weeks/15/rankings/1")
+    if ap["name"] != "AP Top 25" or not ap["date"].startswith("2026-12-06"):
+        raise ValueError("Check AP poll date")
+    ap_ranks = {teams[r["team"]["$ref"].split("?")[0].split("/")[-1]]: r["current"]
+                for r in ap["ranks"]}
+    ids = {name: key for key, name in teams.items()}
+    profiles = {
+        name: dict(id=ids[name], conference=conferences[name], ap=ap_ranks.get(name),
+                   games=ledger[name], ranks=[ranking.get(name) for ranking in weekly])
+        for name in top.team
+    }
     print(f"{min(dates)} to {max(dates)}: {regular} regular-season FBS matchups")
-    return top, max(dates), regular
+    return top, max(dates), regular, profiles
 
 
-def publish(top, day, count):
+def publish(top, day, count, profiles):
     if len(top) != 25 or top.isna().any().any():
         raise ValueError("Invalid Top 25")
     heading = f'Final regular season · {day.strftime("%b %-d, %Y")} · {count} FBS games'
     lines = []
     for rank, team, score, quality, ranked, unranked in top.itertuples():
-        lines.append(f'          <tr><td>{rank}</td><th scope="row">{escape(team)}</th>'
-                     f'<td>{score:.3f}</td><td>{quality:.3f}</td><td>{ranked}</td><td>{unranked}</td></tr>')
+        profile = profiles[team]
+        logo = f"https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/{profile['id']}.png&w=64&h=64"
+        lines.append(f'          <tr><td>{rank}</td><th scope="row">'
+                     f'<button data-team="{escape(team)}" aria-label="View {escape(team)} game log">'
+                     f'<img width="26" height="26" alt="" src="{escape(logo)}">{escape(team)}</button></th>'
+                     f'<td>{score:.3f}</td><td>{quality:.3f}</td><td>{ranked}</td><td>{unranked}</td>'
+                     f'<td>{profile["ap"] or "NR"}</td></tr>')
+    (ROOT / "teams.json").write_text(json.dumps(profiles, ensure_ascii=False, indent=2) + "\n")
     path = ROOT / "index.html"
     source = path.read_text()
     for key, content in [("coverage", heading), ("standings", "\n" + "\n".join(lines) + "\n        ")]:

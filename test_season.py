@@ -1,4 +1,5 @@
 import csv
+import json
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -67,3 +68,17 @@ class SeasonTests(unittest.TestCase):
                 self.assertEqual([int(row["Rank"]) for row in rows], list(range(1, 26)))
                 scores = [float(row["WinsScore"]) for row in rows]
                 self.assertEqual(scores, sorted(scores, reverse=True))
+
+    def test_team_profiles(self):
+        profiles = json.loads(Path("teams.json").read_text())
+        with Path("cfb_top25.csv").open() as file:
+            for row in csv.DictReader(file):
+                profile = profiles[row["team"]]
+                self.assertEqual(len(profile["ranks"]), 15)
+                self.assertEqual(profile["ranks"][-1], int(row["Rank"]))
+                games = profile["games"]
+                self.assertTrue(all(1 <= g["week"] <= 15 for g in games))
+                wins = [g for g in games if g["result"] == "W"]
+                ranked = sum(g["rank"] is not None for g in wins)
+                self.assertEqual(ranked, int(row["RankedWins"]))
+                self.assertEqual(len(wins) - ranked, int(row["UnrankedWins"]))

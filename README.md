@@ -32,3 +32,22 @@ The original regular-season CFBD pipeline remains available via
 `python model.py` with `CFBD_API_KEY` in a local .env. It writes a separate
 cfbd_top25.csv and uses SRS when available. Both paths share the same scoring
 and sorting functions. The 2025 tables are frozen in [the archive](https://cfbrank.org/weeks.html).
+
+## Explore results
+
+The season refresh also builds teams.json for the weekly rank charts and
+game logs. Each game value precedes the season adjustments. The Dec 6 AP
+rank is a comparison column only.
+
+Run `.venv/bin/python history.py` to rebuild history.json, then rerun the
+tests. Game weeks 6–10 of 2025 use the last model ranking published before
+kickoff, excluding 10 games played too early. The 2025 Week 7 table was
+revised after Week 8. The replay uses its [original publication](https://github.com/kaimorales/CFB-Ranking-Model/commit/a047b18).
+Game weeks 6–15 of 2026 use a retrospective reconstruction through the
+previous week. See history.py for publication dates and sources.
+
+In each game a list favors the team with the higher rank. A ranked team beats
+an unranked team in that comparison. Ties and two unranked teams yield no
+preference. Both lists must express a preference to enter the paired results.
+The season selector changes the comparison. The group and team filters
+narrow the game log only.

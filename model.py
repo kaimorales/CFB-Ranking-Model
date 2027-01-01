@@ -289,7 +289,7 @@ def main() -> None:
     print(top25)
 
 
-def score_season(games_df, conf_map, weekly_poll_maps, srs_Q_map):
+def score_season(games_df, conf_map, weekly_poll_maps, srs_Q_map, *, ledger=None):
     """Both providers use the same scoring, aggregation, and tie-breaks."""
     fbs_name_map = {_norm_team(team): team for team in conf_map}
     games_df = games_df.assign(t_key=games_df.team.map(_norm_team), o_key=games_df.opp.map(_norm_team))
@@ -318,6 +318,12 @@ def score_season(games_df, conf_map, weekly_poll_maps, srs_Q_map):
         opp_is_p4_if_unranked = _is_p4_team(opp_disp, conf_map) if opp_rank is None else False
 
         val = game_value(g["result"], Q, g["loc"], int(g["margin"]), opp_rank, opp_is_p4_if_unranked)
+        if ledger is not None:
+            ledger[team_disp].append({
+                "week": w, "opponent": opp_disp, "rank": opp_rank, "venue": g["loc"],
+                "score": g["score"], "result": g["result"], "id": g["id"],
+                "value": round(val, 3)
+            })
         out_rows.append({
             "team": team_disp,
             "week": w,
