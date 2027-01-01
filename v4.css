@@ -1,0 +1,37 @@
+#compare { scroll-margin-top:1rem; border-block:1px solid var(--line); padding-block:1rem; }
+.controls { display:flex; justify-content:space-between; align-items:center; gap:.4rem; flex-wrap:wrap; font-size:.855rem; margin-bottom:.8rem; }
+.controls select, .pair select { margin:0; max-width:100%; }
+.controls input { accent-color:#386149; margin:0 .3rem 0 0; vertical-align:middle; }
+.controls label { cursor:pointer; }
+.pair { display:grid; grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr); align-items:center; text-align:center; margin:1.65rem 0; }
+.pair img, .pair select, .pair div span { display:block; margin:auto; }
+.pair select { text-align:center; text-align-last:center; color:var(--ink); font-size:1.1rem; letter-spacing:-.02em; padding:.6rem 0 .2rem; border:0; text-overflow:ellipsis; }
+.pair div span { font:.8125rem var(--mono); color:var(--muted); }
+#prediction { text-align:center; font-size:1.2rem; letter-spacing:-.03em; color:var(--ink); }
+.odds { margin-top:.8rem; height:.5rem; display:flex; background:#a8aca9; }
+.odds i { display:block; background:#426553; border-right:2px solid var(--paper); }
+#chance { margin:.4rem 0 1.4rem; gap:1rem; }
+#chance span:last-child { text-align:right; }
+#compare details { margin-top:1rem; border-bottom:0; }
+#compare summary { padding-bottom:0; }
+#actual { font-size:.875rem; margin-bottom:.75rem; }
+#difference p { display:flex; justify-content:space-between; gap:.6rem; margin:.4rem 0; }
+#difference p span { font-family:var(--mono); }
+#compare details[open] { padding-bottom:0; }
+#difference { margin:1.2rem 0 .7rem; }
+#log button { display:grid; text-align:left; width:100%; grid-template-columns:5rem 1fr 4.5rem; align-items:center; gap:1rem; font-size:.875rem; padding:.75rem 0; border-bottom:1px solid var(--line); }
+#log button:hover { background:#f2f1ec; }
+#log button span:first-child { color:var(--muted); font-size:.8125rem; }
+#log button span:last-child { text-align:right; font:.8125rem var(--mono); }
+#period { max-width:50%; text-align:right; }
+#standings .section-head { margin-bottom:.6rem; }
+.teams .breakdown .caption { margin-top:.5rem; }
+#compare .caption a { color:inherit; }
+@media(max-width:27rem) {
+  .pair select { font-size:.9rem; }
+  .pair div span, .controls, #chart-type { font-size:.75rem; }
+  .controls select { max-width:53%; padding:.45rem .25rem; font-size:.75rem; }
+  #log button { grid-template-columns:3rem 1fr 3.5rem; gap:.7rem; }
+  .pair { grid-template-columns:minmax(0,1fr) 1.45rem minmax(0,1fr); }
+  #chance { font-size:.75rem; }
+}

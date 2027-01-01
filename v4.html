@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Who would win? — CFB Rank V4</title>
+  <meta name="description" content="Compare FBS teams at any regular-season cutoff from Weeks 5–13 or the final rankings. Test venue, roster changes and the picks V4 changed.">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <link rel="stylesheet" href="v3.css">
+  <link rel="stylesheet" href="v4.css">
+  <script defer src="v4.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="study" id="top">
+    <a class="back" href="./">← College football Top 25</a>
+    <div class="title"><h1>Who would win?</h1><span class="caption">V4 experiment</span></div>
+    <p class="meta">Pick two teams from the same season. Change the field or remove player history to see how the forecast moves.</p>
+    <nav aria-label="Study"><a href="#standings">V4 Top 25</a><a href="#results">Results</a><a href="#games">Replay games</a><a href="#methodology">Formula</a></nav>
+    <div id="compare">
+      <div class="controls">
+        <select id="year" aria-label="Season"></select>
+        <select id="cutoff" aria-label="Rating cutoff"></select>
+      </div>
+      <div class="pair">
+        <div><img id="aLogo" width="52" height="52" alt=""><select id="a" aria-label="First team"></select><span id="aRank"></span></div>
+        <span class="caption">vs.</span>
+        <div><img id="bLogo" width="52" height="52" alt=""><select id="b" aria-label="Second team"></select><span id="bRank"></span></div>
+      </div>
+      <div id="prediction" role="status">Loading ratings…</div>
+      <div class="odds" aria-hidden="true"><i id="prob"></i></div>
+      <div class="section-head caption" id="chance"></div>
+      <div class="controls">
+        <select id="venue" aria-label="Home team"><option value="0">Neutral site</option><option value="3">First team home</option><option value="-3">Second team home</option></select>
+        <label><input type="checkbox" id="players" checked> Player history</label>
+      </div>
+      <div id="actual" hidden></div>
+      <p class="caption">These are model estimates. Team ranks always use full V4 on a neutral field. Turning off player history uses a separately trained model.</p>
+      <details>
+        <summary>Where the difference comes from</summary>
+        <div id="difference"></div>
+        <p class="caption">Each row shows the first team’s advantage in adjusted points. The refitted version combines all terms except home field in one row.</p>
+      </details>
+    </div>
+
+    <section id="standings">
+      <div class="section-head"><h2>V4 Top 25</h2><a href="#top" class="caption" id="period">Change week</a></div>
+      <p class="caption">Select a team for its offensive workload and rating breakdown. V2 remains the <a href="./">official ranking</a>.</p>
+      <table class="teams" aria-label="Experimental ranking">
+        <thead><tr><th>#</th><th>Team</th><th>V3 rank</th><th>V4 rating</th></tr></thead>
+        <tbody id="teams"></tbody>
+      </table>
+      <div class="notes"><button id="expand" aria-expanded="false">Show all teams</button><a href="data/v4/ratings.csv" download>Weekly CSV</a></div>
+    </section>
+
+    <section id="results">
+      <h2>Did V4 improve the ranking?</h2>
+      <p>V4 got 31 more games right than the AP and one fewer than <a href="v3.html">V3</a>. It changed the order in 65 matchups, fixing 32 mistakes and introducing 33. When two ranked teams met, V3 kept a seven-game lead.</p>
+      <table aria-label="Correct ranking decisions">
+        <thead><tr><th>AP sample</th><th>Games</th><th>V4</th><th>V3</th><th>AP</th></tr></thead>
+        <tbody>
+          <tr><th>2015–26</th><td>1,879</td><td>1,448</td><td>1,449</td><td>1,417</td></tr>
+          <tr><th>2019–26</th><td>1,250</td><td>957</td><td>957</td><td>951</td></tr>
+          <tr><th>2023–26</th><td>641</td><td>494</td><td>501</td><td>488</td></tr>
+          <tr><th>2026</th><td>159</td><td>116</td><td>116</td><td>116</td></tr>
+          <tr><th>Two ranked</th><td>352</td><td>240</td><td>247</td><td>222</td></tr>
+          <tr><th>One ranked</th><td>1,527</td><td>1,208</td><td>1,202</td><td>1,195</td></tr>
+        </tbody>
+      </table>
+      <p>I used the same Weeks 6–14 games as before. The higher-rated team gets the pick, even on the road. A team in the AP Top 25 outranks an unranked opponent. AP ties and two unranked teams give no comparison.</p>
+      <p>V4’s lead over AP was 1.65 percentage points, below my three-point target. The 95% interval ran from +0.16 to +3.01 points. Against V3 it was −0.91 to +0.79. I estimated both by resampling entire seasons 20,000 times.</p>
+
+      <h3>What about an actual game?</h3>
+      <p>Adding three points for home field changes the question. Across all 5,660 games, V4 called 4,098 winners and V3 called 4,068. V4 won 156 of the 282 disagreements. Its average miss on the margin fell from 12.69 to 12.62 points.</p>
+      <figure>
+        <div class="section-head"><figcaption>V4’s edge in correct picks</figcaption>
+          <select id="chart-type" aria-label="Yearly comparison"><option value="forecast">Forecast vs. V3</option><option value="rank">Ranking vs. V3</option><option value="ap">Ranking vs. AP</option></select>
+        </div>
+        <div id="season-chart" aria-live="polite"></div>
+        <p id="chart-note" class="caption"></p>
+      </figure>
+      <p>That forecast advantage was 0.53 percentage points with an interval from +0.05 to +1.01. Across several generations of the model I’ve seen the same historical seasons. The intervals reflect year-to-year variation and don’t account for every experiment I’ve tried.</p>
+      <details>
+        <summary>How accurate were the win probabilities?</summary>
+        <p>I grouped all 5,660 forecasts by the favorite’s estimated win probability. The last two columns compare the average forecast with how often the favorite actually won.</p>
+        <table aria-label="Forecast probability compared with observed win rate">
+          <thead><tr><th>Chance</th><th>Games</th><th>Forecast</th><th>Actual</th></tr></thead>
+          <tbody>
+            <tr><th>50 to &lt;60%</th><td>1,277</td><td>55.1%</td><td>56.8%</td></tr>
+            <tr><th>60 to &lt;70%</th><td>1,246</td><td>64.9%</td><td>63.1%</td></tr>
+            <tr><th>70 to &lt;80%</th><td>1,198</td><td>74.9%</td><td>73.0%</td></tr>
+            <tr><th>80 to &lt;90%</th><td>1,084</td><td>84.7%</td><td>84.2%</td></tr>
+            <tr><th>90% or more</th><td>855</td><td>94.6%</td><td>93.6%</td></tr>
+          </tbody>
+        </table>
+        <p>The model was a little overconfident above 60%. I left the probabilities unchanged after this check.</p>
+      </details>
+      <details>
+        <summary>Which additions earned their place?</summary>
+        <p>I removed one set of inputs at a time and retrained on earlier seasons. The first column counts neutral ranking picks on the AP sample. The second counts venue-adjusted forecasts for all FBS games.</p>
+        <table aria-label="Comparison after refitting">
+          <thead><tr><th>Model</th><th>Of 1,879</th><th>Of 5,660</th></tr></thead>
+          <tbody>
+            <tr><th>Full V4</th><td>1,448</td><td>4,098</td></tr>
+            <tr><th>Without player history</th><td>1,454</td><td>4,096</td></tr>
+            <tr><th>Without recruiting</th><td>1,450</td><td>4,089</td></tr>
+            <tr><th>Without new play metrics</th><td>1,452</td><td>4,070</td></tr>
+            <tr><th>Train on margins only</th><td>1,451</td><td>4,100</td></tr>
+            <tr><th>Train on winners only</th><td>1,446</td><td>4,086</td></tr>
+          </tbody>
+        </table>
+        <p>Removing player history helped the ranking by six games but cost two forecasts. Removing the two new play metrics cost 28 forecasts. Their effects overlap, so the differences don’t add up.</p>
+        <p>In 514 AP matchups where either team’s leading passer changed, V4 and the version without player history both scored 413. In 576 games where at least 30% of one offense’s workload came from other FBS teams, V4 scored 446 against 443 without player history. These narrow differences need another season of evidence.</p>
+      </details>
+    </section>
+    <section id="games">
+      <h2>Replay a game</h2>
+      <p>Pick a matchup to load the ratings from before kickoff. You can move the game to a neutral field and see whether the pick changes.</p>
+      <div class="tools">
+        <select id="gy" aria-label="Replay season"><option value="">All seasons</option></select>
+        <select id="gf" aria-label="Matchups">
+          <option value="changed">V4 vs. V3 rankings</option><option value="forecast">V4 vs. V3 forecasts</option>
+          <option value="ap">V4 vs. AP rankings</option><option value="qb">Passer changed</option>
+          <option value="imports">30%+ from other teams</option><option value="all">All FBS games</option>
+        </select>
+        <input id="find" type="search" aria-label="Search teams" placeholder="Search teams">
+      </div>
+      <div id="log"></div>
+      <div class="pages"><span id="count" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+    </section>
+
+    <section id="methodology">
+      <h2>Inside the formula</h2>
+      <p>V3 estimated how good a program was. I wanted V4 to notice when the players responsible for last year’s results were now winning games somewhere else.</p>
+      <h3>Who is actually playing?</h3>
+      <p>I trace player IDs through completed FBS games. Pass attempts account for 40% of offensive workload, carries 30% and catches 30%. A player with recorded work at this school last season counts as returning. One seen only at another FBS school counts as arriving from elsewhere. The rest have no matched workload from last season.</p>
+      <p>I compare the leading passer by attempts in the two latest observed games with the earlier games, requiring at least 20 attempts in each window. I also measure changes in pass share using adjusted passing yards, pulling small samples toward average. These are usage signals. They can’t confirm a starting job, injury or transfer date.</p>
+      <p>Player boxes cover 8,644 of 8,659 games in 2015–26. I left out tackles because coverage was inconsistent. The recruiting estimate uses four earlier signing classes. Its source predates the 2026 opener, but I can’t verify that earlier grades were unchanged at each historical kickoff.</p>
+
+      <h3>What did a play accomplish?</h3>
+      <p>Gaining six yards on third and five means something different from gaining six on third and ten. I group snaps into 400 situations by down, distance and field position. From earlier seasons I learn the success rate and how much more a drive usually scores after a success.</p>
+      <div class="method-math">\[v=(\text{success}-p)\times\Delta\text{ drive points}\]</div>
+      <p>I also measure production on first and second downs, giving less weight to snaps late in lopsided games. I adjust both measures for opponents and compare them with the evidence from scores on the same schedule.</p>
+
+      <h3>How do the signals combine?</h3>
+      <p>Each team gets one neutral rating. The weights learn from both scoring margins and wins. A penalty keeps them near their starting values when evidence is thin. I refit before every season on earlier seasons only. For a matchup, I add three points to the home team.</p>
+      <div class="method-math">\[m=R_A-R_B+H\qquad P(A\text{ wins})=\Phi(m/15)\]</div>
+      <p>The win probabilities use a normal distribution with a fixed 15-point spread around the forecast. They’re approximate. Only earlier completed weeks inform each rating. Regular-season finals include conference championships and exclude bowls and playoffs.</p>
+      <p>V4 remains experimental. I <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/5dab5a2/v4/PROTOCOL.md">set the test</a> and <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/2dbd62b/v4/model.py">fixed the formula</a> before scoring V4. A future test requires public forecasts before kickoff.</p>
+      <p class="caption">Scores and AP polls from ESPN. Player statistics, plays and 247Sports recruiting grades adapted from SportsDataverse under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://github.com/kaimorales/CFB-Ranking-Model/tree/main/v4">source notes and code</a>.</p>
+      <p><a href="data/v4/games.csv" download>Game CSV</a> · <a href="data/v4/report.json">All results</a> · <a href="v3.html">V3 study</a></p>
+    </section>
+    <footer><a href="./">Rankings</a><a href="#top">Back to top</a></footer>
+  </main>
+</body>
+</html>
