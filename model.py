@@ -17,7 +17,7 @@ load_dotenv(dotenv_path=ENV_PATH) #SHHHHHHH
 # ── Config
 API_KEY = os.getenv("CFBD_API_KEY")
 YEAR = 2026
-WEEK = 15  # Regular-season CFBD mode. Use season.py for bowls and the playoff.
+WEEK = 15  # Regular season through Army–Navy.
 
 # Wins-first knobs
 ALPHA_WIN = 0.6          # opponent quality inside wins

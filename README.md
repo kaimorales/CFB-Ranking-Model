@@ -2,7 +2,7 @@
 
 A wins-first college football Top 25. GitHub Pages serves the static files on main.
 
-## Refresh the 2026 season
+## Refresh the final 2026 regular-season rankings
 
 Use Python 3.12 and run the following commands from the repository root.
 
@@ -16,16 +16,15 @@ python3.12 -m venv .venv
 Review the coverage line, index.html and cfb_top25.csv together before publishing.
 The date is the Eastern kickoff date of the latest completed game in the table.
 Only completed FBS vs. FBS games count. The script checks the 2026 field of 138 teams,
-902 regular-season events (775 FBS matchups) and 47 postseason events. Investigate
-any change in the feed before updating these guards. The final table requires all
-47 bowl and playoff games, including the national championship.
+902 regular-season events and 775 FBS vs. FBS matchups. The schedule runs from
+August 29 through Army–Navy on December 12, 2026. Conference championships
+count. Bowl games and the College Football Playoff are excluded.
 
 The [ESPN schedule](https://www.espn.com/college-football/scoreboard),
 [FBS standings](https://www.espn.com/college-football/standings) and
 [AFCA Coaches Poll](https://www.espn.com/college-football/rankings) supply the inputs.
-ESPN groups Week 0 and Week 1 under the preseason poll. After Week 15 the
-last pre-bowl poll stays in effect, with Sunday–Saturday weeks for the win
-percentage calculation. A tie for 25th counts both teams. The 2026 run has
+ESPN groups Week 0 and Week 1 under the preseason poll. A tie for 25th counts both teams.
+The 2026 run has
 no SRS input and uses the model's through-week winning percentage fallback
 for unranked opponents. See [the formulas](https://cfbrank.org/#methodology).
 

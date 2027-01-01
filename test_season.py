@@ -1,11 +1,12 @@
 import csv
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import pandas as pd
 
 from model import coaches_maps, score_season
-from season import game_rows, poll_table
+from season import game_rows, load_week, poll_table
 
 
 def game(complete=True, neutral=False):
@@ -27,7 +28,7 @@ class SeasonTests(unittest.TestCase):
         self.assertEqual((away["loc"], home["loc"]), ("A", "H"))
         self.assertEqual((away["result"], home["result"]), ("W", "L"))
         self.assertEqual(away["margin"], 17)
-        self.assertEqual([r["loc"] for r in game_rows(game(neutral=True), self.teams, 16)], ["N", "N"])
+        self.assertEqual([r["loc"] for r in game_rows(game(neutral=True), self.teams, 15)], ["N", "N"])
 
     def test_tied_poll(self):
         teams = {str(i): f"Team {i}" for i in range(1, 27)}
@@ -36,17 +37,24 @@ class SeasonTests(unittest.TestCase):
         df = poll_table({"name": "AFCA Coaches Poll", "ranks": ranks}, teams)
         self.assertEqual(len(df[df["rank"] == 25]), 2)
 
-    def test_week_specific_quality_and_postseason(self):
-        rows = game_rows(game(), self.teams, 1) + game_rows(game(neutral=True), self.teams, 16)
+    def test_reject_postseason_even_if_week_number_matches(self):
+        event = game()
+        event.update(season={"year": 2026, "type": 3}, week={"number": 1}, date="2026-12-19")
+        with patch("season.fetch", side_effect=[{"date": "2026-08-04"}, {"events": [event]}]):
+            with self.assertRaisesRegex(ValueError, "mismatched schedule"):
+                load_week(1)
+
+    def test_week_specific_quality_and_location(self):
+        rows = game_rows(game(), self.teams, 1) + game_rows(game(neutral=True), self.teams, 15)
         poll = pd.DataFrame([dict(team="B", rank=1, points=100)])
-        maps = coaches_maps({16: poll}, {"a", "b"})
+        maps = coaches_maps({15: poll}, {"a", "b"})
         result = score_season(pd.DataFrame(rows), {"A": "SEC", "B": "ACC"}, maps, {})
         first = result.iloc[0]
         self.assertEqual((first.team, first.RankedWins, first.UnrankedWins), ("A", 1, 1))
         self.assertAlmostEqual(first.AvgOppQ, (0.25 + 1) / 2)
         regular = 1.15 * 1.04 * 1.112 * 0.85
-        bowl = 1.6 * 1.112 * 1.7
-        self.assertAlmostEqual(first.WinsScore, (regular + bowl) * (0.5 + 1.1 * 0.625) + 0.30)
+        neutral_win = 1.6 * 1.112 * 1.7
+        self.assertAlmostEqual(first.WinsScore, (regular + neutral_win) * (0.5 + 1.1 * 0.625) + 0.30)
 
     def test_published_tables(self):
         for page, directory in [("index.html", "cfb_top25.csv"), ("weeks.html", "archive/*.csv")]:

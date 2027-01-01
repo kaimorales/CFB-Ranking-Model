@@ -1,4 +1,4 @@
-"""Refresh the 2026 Top 25 from ESPN's FBS schedule and AFCA Coaches Poll."""
+"""Refresh the final 2026 regular-season Top 25 from ESPN's FBS schedule and AFCA Coaches Poll."""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from html import escape
@@ -42,7 +42,7 @@ def load_week(week):
     poll = fetch(f"{CORE}/seasons/2026/types/{stage}/weeks/{week}/rankings/2")
     games = fetch(f"{BOARD}&seasontype=2&week={week}")["events"]
     if not games or any(g["week"]["number"] != week or g["season"]["year"] != 2026
-                        or g["date"] < poll["date"] or not g["status"]["type"]["completed"]
+                        or g["season"]["type"] != 2 or g["date"] < poll["date"] or not g["status"]["type"]["completed"]
                         for g in games):
         raise ValueError(f"Incomplete or mismatched schedule in week {week}")
     return poll, games
@@ -96,29 +96,16 @@ def season():
     regular = len(dates)
     if regular != 775 or len(seen) != 902 or len({r["team"] for r in rows}) != 138:
         raise ValueError(f"Check regular-season coverage ({len(seen)} events)")
-    post = fetch(BOARD + "&seasontype=3")["events"]
-    if len(post) != 47:
-        raise ValueError(f"Check bowl and playoff coverage ({len(post)} events)")
-    for game in post:
-        day = datetime.fromisoformat(game["date"]).astimezone(EASTERN).date()
-        week = 16 + (day - datetime(2026, 12, 13).date()).days // 7
-        polls[week] = polls[15]  # Last pre-bowl poll. Never use the final retrospective poll.
-        add(game, week)
-    finished = all(g["status"]["type"]["completed"] for g in post)
-    completed = sum(g["status"]["type"]["completed"] for g in post)
-    if len(dates) != regular + completed:
-        raise ValueError("Missing postseason results")
     maps = coaches_maps(polls, {team.lower() for team in conferences})
     top = score_season(pd.DataFrame(rows), conferences, maps, {})
-    print(f"{min(dates)} to {max(dates)}: {regular} regular, {len(dates)-regular} postseason")
-    return top, max(dates), finished, len(dates)
+    print(f"{min(dates)} to {max(dates)}: {regular} regular-season FBS matchups")
+    return top, max(dates), regular
 
 
-def publish(top, day, finished, count):
+def publish(top, day, count):
     if len(top) != 25 or top.isna().any().any():
         raise ValueError("Invalid Top 25")
-    status = "Final" if finished else "Through"
-    heading = f'{status} {day.strftime("%b %-d, %Y")} · {count} FBS games'
+    heading = f'Final regular season · {day.strftime("%b %-d, %Y")} · {count} FBS games'
     lines = []
     for rank, team, score, quality, ranked, unranked in top.itertuples():
         lines.append(f'          <tr><td>{rank}</td><th scope="row">{escape(team)}</th>'
