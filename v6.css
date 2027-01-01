@@ -1,0 +1,60 @@
+#field {margin-top:2.1rem}
+#field .section-head {margin:0}
+#field .caption {margin-top:.5rem}
+.study .standings {margin:.8rem 0 0}
+.study .standings :is(th,td):first-child {width:2.1rem}
+.study .standings th:nth-child(2) {text-align:left;padding-left:0}
+.standings td:last-child {position:relative;width:18%}
+.standings td i {position:absolute;top:27%;right:0;height:46%;background:#dde9df;border-radius:2px}
+.standings td span {position:relative;padding-right:3px;color:#244c3c}
+.standings td {white-space:nowrap}
+#more:hover {text-decoration:underline}
+#profile .caption {margin-top:0}
+#profile .team-head {margin:1.2rem 0 .75rem}
+#team {font-size:1.1rem;margin:0;border:0;padding:.25rem 0;max-width:68%}
+#trajectory svg {display:block;width:100%;overflow:visible;margin:1.2rem 0 .5rem}
+#trajectory text {font:12px var(--mono);fill:var(--muted)}
+.legend {font-size:.8125rem;flex-wrap:wrap;gap:.5rem}
+.legend span {color:#305c4b}
+.legend span::before,.legend label::before {content:"";display:inline-block;width:1rem;border-top:2px solid #305c4b;margin-right:.4rem;vertical-align:middle}
+.legend label::before {border-top:2px dashed #b56a4e}
+.legend select {margin:0;padding:.25rem;border:0;color:#8e482d}
+#profile .examples {margin-top:.8rem}
+#replay .tools {margin:1rem 0;gap:.5rem}
+#replay select {margin:0}
+#find {min-width:0;flex:1 1 9rem}
+#log details {margin:0;font-size:.85rem}
+#log summary {display:grid;grid-template-columns:5.4rem 1fr auto;gap:.5rem;font-size:.875rem;align-items:center;padding:.85rem 0}
+#log summary span:first-child {font-size:.78rem;color:var(--muted)}
+#log summary span:first-child::before {content:"+";margin-right:.35rem}
+#log details[open] summary span:first-child::before {content:"−"}
+#log summary span:last-child {font:.8125rem var(--mono)}
+#profile table {margin:0}
+#results :is(td,th) {white-space:nowrap}
+#results details :is(td,th):first-child {white-space:normal}
+@media(max-width:36rem){
+  #field h2,#profile h2 {font-size:1.1rem}
+  #field .period {gap:.55rem}
+  .standings [data-team] {gap:.35rem;font-size:.8rem}
+  .standings [data-team] img {width:1.125rem;height:1.125rem}
+  .study .standings :is(td,th) {font-size:.725rem;padding-left:.18rem}
+  .study .standings :is(th,td):first-child {width:1.45rem;padding-left:0}
+  .standings td:last-child {width:16%}
+  #trajectory text {font-size:16px}
+  #find {flex-basis:100%}
+  #replay select {font-size:.8rem;padding:.45rem}
+  #log summary {grid-template-columns:3.3rem 1fr auto}
+  #log summary span:first-child {font-size:.725rem}
+  #profile .team-head {gap:.5rem}
+}
+@media(max-width:23rem){
+  .standings [data-team] {font-size:.73rem}
+  .study .standings :is(td,th),.study #results table :is(td,th),.study #profile table :is(td,th) {font-size:.675rem}
+  .study .standings :is(th,td):first-child {width:1.1rem}
+  #replay select {font-size:.74rem;padding:.45rem .15rem}
+}
+.study .standings :is(th,td):nth-child(4) {padding-right:.75rem}
+@media(max-width:36rem) {
+  .study .standings :is(th,td):nth-child(4) {padding-right:.4rem}
+  #trajectory text {font-size:17px}
+}

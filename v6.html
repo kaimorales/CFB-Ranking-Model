@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How solid is the Top 25? — CFB Rank V6</title>
+  <meta name="description" content="Explore weekly college football strength estimates, how uncertain each rank is, and where V6 beat the AP Poll.">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <link rel="stylesheet" href="v6.css">
+  <script defer src="v6.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+<main class="study">
+  <a class="back" href="./">← College football Top 25</a>
+  <div class="title"><h1>How solid is the Top 25?</h1><span class="caption">V6 experiment</span></div>
+  <p class="meta">I let team strength change each week. Then I ranked the field 4,096 times per week to see which positions held up.</p>
+  <nav aria-label="Explore"><a href="#profile">Team history</a><a href="#results">Results</a><a href="#replay">Game log</a><a href="#methodology">Formula</a></nav>
+
+  <section id="field">
+    <div class="section-head"><h2>Top 25</h2><div class="period">
+      <select id="year" aria-label="Season"></select><select id="week" aria-label="Ranking cutoff"></select>
+    </div></div>
+    <p class="caption" id="status" role="status">Loading rankings…</p>
+    <table class="standings" aria-label="V6 neutral-field ratings and rank sensitivity">
+      <thead><tr><th>#</th><th>Team</th><th>Rating</th><th>80% range</th><th>Top 25</th></tr></thead><tbody id="teams"></tbody>
+    </table>
+    <div class="notes"><button id="more" aria-expanded="false">Show all teams</button><a href="data/v6/ratings.csv" download>Weekly CSV</a></div>
+    <p class="caption">Rating estimates points above an average FBS team. The range covers the middle 80% of simulated ranks. Top 25 shows how often a team stayed in or made the cut. These are sensitivity checks under the model’s assumptions.</p>
+  </section>
+
+  <section id="profile">
+    <div class="section-head"><h2>Team history</h2><a href="#field" class="caption" id="period"></a></div>
+    <div class="team-head"><img id="mark" width="35" height="35" alt=""><select id="team" aria-label="Team"></select><span id="position"></span></div>
+    <p id="story"></p>
+    <div id="trajectory"></div>
+    <div class="section-head legend"><span>V6 and 80% range</span><label>Compare <select id="compare" aria-label="Comparison">
+      <option value="v5Rank">V5 round robin</option><option value="scalar">V5 point rating</option>
+      <option value="static">No weekly drift</option><option value="raw">No luck adjustment</option><option value="filter">Filter alone</option>
+    </select></label></div>
+    <p class="caption" id="contrast" aria-live="polite"></p>
+    <details><summary>Weekly estimates</summary><table><thead><tr><th>Cutoff</th><th>Rank</th><th>Rating</th><th>Range</th><th>Top 25</th></tr></thead><tbody id="timeline"></tbody></table></details>
+    <p class="caption examples"><a href="?year=2026&amp;team=Wake+Forest#profile">Wake Forest</a> · <a href="?year=2026&amp;team=Pittsburgh#profile">Pitt</a> · <a href="?year=2026&amp;team=Missouri#profile">Missouri</a></p>
+  </section>
+
+  <section id="results">
+    <h2>Did V6 beat the AP?</h2>
+    <p>V6 ranked the winner higher in <strong>77.4%</strong> of games, compared with <strong>75.4%</strong> for the AP. It gained 37 picks on AP and lost one to <a href="v5.html">V5</a>. It missed my target of a three percentage point lead.</p>
+    <table aria-label="Winners ranked higher">
+      <thead><tr><th>AP sample</th><th>Games</th><th>V6</th><th>V5</th><th>AP</th></tr></thead>
+      <tbody>
+        <tr><th>2015–26</th><td>1,879</td><td>1,454</td><td>1,455</td><td>1,417</td></tr>
+        <tr><th>2019–26</th><td>1,250</td><td>960</td><td>960</td><td>951</td></tr>
+        <tr><th>2023–26</th><td>641</td><td>496</td><td>502</td><td>488</td></tr>
+        <tr><th>2026</th><td>159</td><td>116</td><td>118</td><td>116</td></tr>
+        <tr><th>Two ranked</th><td>352</td><td>245</td><td>249</td><td>222</td></tr>
+        <tr><th>One ranked</th><td>1,527</td><td>1,209</td><td>1,206</td><td>1,195</td></tr>
+      </tbody>
+    </table>
+    <p>When both teams were AP-ranked, V6 went 54–31 on disagreements. Across all AP disagreements it went 110–73. Of the 37 extra correct picks, 33 came when V6 preferred the home team.</p>
+    <figure><figcaption>Extra winners ranked higher by V6</figcaption>
+      <div id="season-chart"></div>
+      <p class="caption">Right favors V6. Left favors AP. V6 led eight times, tied three times and trailed in 2020.</p>
+    </figure>
+    <p>The lead over AP was 1.97 percentage points. Resampling whole seasons 20,000 times with both rankings scored on identical games gave a 95% interval of +0.65 to +3.30. Against V5 the gap was −0.05 points, with an interval of −0.74 to +0.69. I’ve used these seasons to develop multiple models. These intervals miss that extra uncertainty.</p>
+    <details><summary>What helped and what hurt?</summary>
+      <p>Allowing strength to drift picked up five correct calls against the same formula with drift disabled. Discounting volatile events cost three. The other coefficients stayed fixed in each comparison.</p>
+      <table><thead><tr><th>Ranking</th><th>Of 1,879</th><th>Of 5,660</th></tr></thead>
+        <tbody><tr><th>V5 point rating alone</th><td>1,459</td><td>4,056</td></tr>
+        <tr><th>V5 round robin</th><td>1,455</td><td>4,050</td></tr>
+        <tr><th>Dynamic filter alone</th><td>1,452</td><td>4,050</td></tr>
+        <tr><th>V6 without drift</th><td>1,449</td><td>4,044</td></tr>
+        <tr><th>V6 without luck adjustment</th><td>1,457</td><td>4,058</td></tr>
+        <tr><th>V6</th><td>1,454</td><td>4,054</td></tr></tbody>
+      </table>
+      <p>On the 43 AP games where V6 and V5 differed, V6 went 21–22. Against AP it went 70–37 backing hosts, 32–33 backing visitors and 8–3 on neutral fields. Giving each venue direction equal weight within each season and weighting seasons by the smaller group gives V6 57.0% of non-neutral disagreements.</p>
+    </details>
+    <details><summary>What if both polls only get 25 teams?</summary>
+      <p>The main test gives V6 its full ranking. When both Top 25 lists could order the game, V6 got 1,161 right against AP’s 1,135 in 1,478 games.</p>
+      <p>I also ran an exploratory test after seeing V6. I tied all unranked teams on each list, converted positions to points using only earlier seasons, and added three points for home field. This is my way of turning a poll into a score prediction. The AP publishes ranks.</p>
+      <p>In the 2,007 games either poll could order from 2016–26, V6 missed the margin by 13.54 points on average versus AP’s 14.00. The AP-based forecast picked 17 more winners with half credit for ties. Where both polls could choose, V6 won 1,078–1,065.</p>
+    </details>
+    <h3>Could V6 tell which games were harder?</h3>
+    <p>The 80% margin ranges covered <strong>81.2%</strong> of final margins. The 95% ranges covered 95.7%. Error rose from 15.56 to 16.26 points between the least and most uncertain quarters of games, measured by root mean squared error.</p>
+    <table><thead><tr><th>With venue</th><th>Correct</th><th>Avg. miss</th><th>Brier</th></tr></thead>
+      <tbody><tr><th>V3</th><td>4,068</td><td>12.69</td><td>0.18315</td></tr>
+      <tr><th>V4</th><td>4,098</td><td>12.62</td><td>0.18225</td></tr>
+      <tr><th>V5</th><td>4,087</td><td>12.63</td><td>0.18226</td></tr>
+      <tr><th>V6</th><td>4,095</td><td>12.57</td><td>0.18183</td></tr></tbody>
+    </table>
+    <p class="caption">All 5,660 games. Lower average margin error and lower Brier score are better. Brier measures squared probability error. V6’s small Brier advantage over each of V4 and V5 was consistent with a tie in the season bootstrap.</p>
+  </section>
+
+  <section id="replay">
+    <h2>Game log</h2><p>V6’s biggest disagreement with AP was South Carolina at Vanderbilt in 2024. South Carolina won 28–7. Three weeks earlier V6 favored Michigan by 12.2 on neutral ground. Illinois won 21–7 at home. Open a game to see both calls and the forecast with venue.</p>
+    <div class="tools"><select id="gy" aria-label="Game season"><option value="">All seasons</option></select>
+    <select id="gf" aria-label="Game filter"><option value="split">V6 vs. AP</option><option value="gap">Largest AP disagreements</option><option value="two">Two ranked, disagreed</option><option value="gain">V6 right, AP wrong</option>
+      <option value="loss">AP right, V6 wrong</option><option value="v5">V6 vs. V5 on AP games</option><option value="outside">Outside 80% range</option><option value="all">All games</option>
+    </select><input id="find" type="search" placeholder="Search teams" aria-label="Search teams"></div>
+    <div id="log"></div><div class="pages"><span id="count" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+  </section>
+
+  <section id="methodology">
+    <h2>How V6 works</h2>
+    <p>Suppose a team wins by 14 after two short fields and a punt return touchdown. How much stronger should we think it is? I start with a team’s previous three regular seasons and four recruiting classes. Each week I combine the score and the play evidence into one observation per game.</p>
+    <h3>What carries forward?</h3>
+    <p>I subtract a portion of fumble recoveries, return touchdowns and field goal surprises from the margin. I combine that with play success, yards, drives, down and distance, and early-down production. The model gives less weight to a result when the signals conflict. The luck adjustment is an assumption about repeatability.</p>
+    <h3>How quickly can a team change?</h3>
+    <p>A Kalman filter tracks all teams together. A strong showing can raise the rating of a previous opponent. Uncertainty grows between games, faster after repeated surprises in the same direction. That gives new results more influence.</p>
+    <div class="method-math">\[K=P X^\top(XP X^\top+R)^{-1}\]
+    \[\mu_{\rm new}=\mu+K(y-X\mu)\]</div>
+    <p>Each row of \(X\) subtracts the visitor from the host. The vector \(y\) contains neutral performance estimates. The matrix \(P\) tracks uncertainty and connections between teams. The matrix \(R\) represents game noise. The gain \(K\) controls how much the surprise changes each rating.</p>
+    <p>I blend that estimate with V5’s underlying point rating. I chose this starting point after seeing V5. The first season starts at 50/50. Later weights use only previous seasons’ pregame estimates and results. The AP and betting markets never enter the fit.</p>
+    <h3>Two kinds of uncertainty</h3>
+    <p>For the rank ranges, I add correlated errors from the filter to the blended ratings and rank the whole field again. The simulated percentages depend on using filter uncertainty as a proxy for the blended model. A team’s true rank is unobservable.</p>
+    <p>Game forecasts also include ordinary scoring variation estimated from prior forecast errors. I add three points for a true home game. Under the normal approximation, the chance the home team wins is</p>
+    <div class="method-math">\[\Phi\left(\frac{r_h-r_a+H}{\sqrt{\sigma^2+s_h^2+s_a^2}}\right).\]</div>
+    <p>The weekly comparison covers Weeks 6–14 of 2015–26. AP-ranked teams outrank unranked opponents. I skip games with no AP preference for the AP test. Final tables include conference championships and exclude FCS opponents, bowls and playoff games.</p>
+    <p>ESPN results and polls, play data adapted from <a href="https://github.com/sportsdataverse/sportsdataverse-data">SportsDataverse</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Event adjustments covered 8,547 of 8,659 games. The August 2026 recruiting archive may include revisions to older grades.</p>
+    <p><a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/e17fdb2/v6/PROTOCOL.md">Test plan</a> · <a href="https://github.com/kaimorales/CFB-Ranking-Model/tree/main/v6">Reproduce</a> · <a href="data/v6/games.csv" download>Games CSV</a> · <a href="data/v6/report.json">Results</a></p>
+  </section>
+  <footer><a href="./">Official rankings</a><a href="v5.html">V5 matchups</a><a href="#field">Back to top</a></footer>
+</main>
+</body></html>
