@@ -1,7 +1,5 @@
 const profile = document.getElementById("team-profile");
-const desktop = document.getElementById("team-panel");
 const modal = document.getElementById("profile-dialog");
-const compact = matchMedia("(max-width: 960px)");
 const buttons = Array.from(document.querySelectorAll("[data-team]"));
 const boxScore = id => "https://www.espn.com/college-football/game/_/gameId/" + id;
 
@@ -19,10 +17,9 @@ function trend(ranks) {
     </svg>`;
 }
 
-function showTeam(button, data, open) {
-  for (const item of buttons) item.setAttribute("aria-pressed", String(item === button));
+function showTeam(button, data) {
   const team = button.dataset.team;
-  const {conference, games, ranks} = data[team];
+  const {conference, games, ranks, ap} = data[team];
   const wins = games.filter(g=>g.result==="W").length;
   const count = games.length;
   const rank = ranks.at(-1);
@@ -30,7 +27,7 @@ function showTeam(button, data, open) {
   logo.width = logo.height = 45;
   profile.innerHTML = `
     <div class="team-head">
-      <div><h3>${team}</h3><p>${conference} · ${wins}–${count-wins} vs. FBS</p></div>
+      <div><h3>${team}</h3><p>${conference} · ${wins}–${count-wins} vs. FBS · AP ${ap ? "#"+ap : "NR"} (Dec 6)</p></div>
       <span>#${rank}</span>
     </div>
     <h4>Weekly model rank</h4>
@@ -46,21 +43,22 @@ function showTeam(button, data, open) {
     <p class="caption">Opponent ranks use that week’s Coaches Poll. Values come before <a href="#methodology">season adjustments</a>.</p>`;
   profile.querySelector(".team-head").prepend(logo);
   profile.querySelector(".caption a").onclick = () => modal.close();
-  if (open && compact.matches) {
-    modal.append(profile);
-    modal.showModal();
-    modal.scrollTop = 0;
-  }
+  modal.showModal();
+  modal.scrollTop = 0;
 }
-modal.addEventListener("close", () => desktop.append(profile));
-compact.addEventListener("change", () => modal.close());
 
-fetch("teams.json").then(r=>r.json()).then(data=>{
-  showTeam(buttons[0], data, false);
+modal.addEventListener("click", e => {
+  if (e.target !== modal) return;
+  const rect = modal.getBoundingClientRect();
+  if (e.clientX < rect.left || e.clientX > rect.right ||
+      e.clientY < rect.top || e.clientY > rect.bottom) modal.close();
+});
+
+fetch("teams.json?v=3").then(r=>r.json()).then(data=>{
   buttons.forEach(button => {
-    button.closest("tr").onclick = () => showTeam(button, data, true);
+    button.closest("tr").onclick = () => showTeam(button, data);
   });
 }).catch(()=>{
-  document.querySelector(".ranking-grid").classList.add("no-profile");
+  document.querySelector(".notes span:nth-child(2)").textContent = "Game logs unavailable. Reload to try again.";
   buttons.forEach(button=>button.disabled=true);
 });

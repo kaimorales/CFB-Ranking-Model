@@ -62,7 +62,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401856719",
-        "value": -1.078
+        "value": -0.99
       },
       {
         "week": 9,
@@ -129,8 +129,8 @@
       null,
       null,
       22,
-      18,
-      13,
+      17,
+      12,
       2,
       8,
       7,
@@ -196,7 +196,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401856717",
-        "value": -1.085
+        "value": -0.995
       },
       {
         "week": 7,
@@ -206,7 +206,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401856724",
-        "value": -1.078
+        "value": -0.99
       },
       {
         "week": 8,
@@ -276,7 +276,7 @@
         "score": "17–34",
         "result": "L",
         "id": "401869545",
-        "value": -0.619
+        "value": -0.72
       }
     ],
     "ranks": [
@@ -287,7 +287,7 @@
       1,
       3,
       10,
-      2,
+      1,
       1,
       1,
       1,
@@ -474,7 +474,7 @@
         "score": "20–33",
         "result": "L",
         "id": "401858226",
-        "value": -0.658
+        "value": -0.749
       },
       {
         "week": 4,
@@ -573,14 +573,14 @@
       null,
       13,
       10,
-      8,
       9,
-      10,
       9,
       11,
       9,
-      9,
+      11,
       8,
+      9,
+      7,
       4,
       4
     ]
@@ -618,7 +618,7 @@
         "score": "17–20",
         "result": "L",
         "id": "401856704",
-        "value": -0.688
+        "value": -0.631
       },
       {
         "week": 5,
@@ -658,7 +658,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401856731",
-        "value": -1.112
+        "value": -1.02
       },
       {
         "week": 10,
@@ -706,151 +706,17 @@
       22,
       23,
       null,
-      null,
-      22,
-      6,
-      14,
-      15,
+      25,
+      19,
+      5,
+      12,
+      13,
       4,
       4,
       4,
       4,
       5,
       5
-    ]
-  },
-  "Florida": {
-    "id": "57",
-    "conference": "SEC",
-    "ap": 18,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "Florida Atlantic",
-        "rank": null,
-        "venue": "H",
-        "score": "66–21",
-        "result": "W",
-        "id": "401856637",
-        "value": 0.504
-      },
-      {
-        "week": 3,
-        "opponent": "Auburn",
-        "rank": null,
-        "venue": "A",
-        "score": "44–39",
-        "result": "W",
-        "id": "401856687",
-        "value": 1.241
-      },
-      {
-        "week": 4,
-        "opponent": "Ole Miss",
-        "rank": 6,
-        "venue": "H",
-        "score": "52–28",
-        "result": "W",
-        "id": "401856699",
-        "value": 2.519
-      },
-      {
-        "week": 5,
-        "opponent": "Missouri",
-        "rank": 25,
-        "venue": "A",
-        "score": "17–45",
-        "result": "L",
-        "id": "401856708",
-        "value": -0.81
-      },
-      {
-        "week": 6,
-        "opponent": "South Carolina",
-        "rank": null,
-        "venue": "H",
-        "score": "19–38",
-        "result": "L",
-        "id": "401856714",
-        "value": -0.921
-      },
-      {
-        "week": 7,
-        "opponent": "Texas",
-        "rank": 6,
-        "venue": "A",
-        "score": "27–24",
-        "result": "W",
-        "id": "401856724",
-        "value": 2.432
-      },
-      {
-        "week": 9,
-        "opponent": "Georgia",
-        "rank": 3,
-        "venue": "N",
-        "score": "8–27",
-        "result": "L",
-        "id": "401856734",
-        "value": -0.639
-      },
-      {
-        "week": 10,
-        "opponent": "Oklahoma",
-        "rank": null,
-        "venue": "H",
-        "score": "7–23",
-        "result": "L",
-        "id": "401856739",
-        "value": -0.941
-      },
-      {
-        "week": 11,
-        "opponent": "Kentucky",
-        "rank": 13,
-        "venue": "A",
-        "score": "21–14",
-        "result": "W",
-        "id": "401856884",
-        "value": 1.929
-      },
-      {
-        "week": 12,
-        "opponent": "Vanderbilt",
-        "rank": null,
-        "venue": "H",
-        "score": "34–27",
-        "result": "W",
-        "id": "401856748",
-        "value": 1.096
-      },
-      {
-        "week": 13,
-        "opponent": "Florida State",
-        "rank": null,
-        "venue": "A",
-        "score": "26–10",
-        "result": "W",
-        "id": "401856759",
-        "value": 1.238
-      }
-    ],
-    "ranks": [
-      19,
-      null,
-      14,
-      2,
-      6,
-      19,
-      5,
-      5,
-      10,
-      19,
-      7,
-      5,
-      5,
-      6,
-      6
     ]
   },
   "Notre Dame": {
@@ -926,7 +792,7 @@
         "score": "24–28",
         "result": "L",
         "id": "401856809",
-        "value": -0.797
+        "value": -0.748
       },
       {
         "week": 9,
@@ -984,161 +850,151 @@
       12,
       7,
       8,
-      11,
-      11,
+      9,
+      10,
       15,
       19,
       19,
-      6,
+      5,
+      5,
+      5,
       5,
       6,
-      6,
-      7,
-      7
+      6
     ]
   },
-  "USC": {
-    "id": "30",
-    "conference": "Big Ten",
-    "ap": 12,
+  "Florida": {
+    "id": "57",
+    "conference": "SEC",
+    "ap": 18,
     "games": [
       {
         "week": 1,
-        "opponent": "San José State",
+        "opponent": "Florida Atlantic",
         "rank": null,
         "venue": "H",
-        "score": "42–26",
+        "score": "66–21",
         "result": "W",
-        "id": "401864494",
-        "value": 0.57
-      },
-      {
-        "week": 1,
-        "opponent": "Fresno State",
-        "rank": null,
-        "venue": "H",
-        "score": "39–0",
-        "result": "W",
-        "id": "401858436",
-        "value": 0.504
-      },
-      {
-        "week": 2,
-        "opponent": "Louisiana",
-        "rank": null,
-        "venue": "H",
-        "score": "49–30",
-        "result": "W",
-        "id": "401858445",
+        "id": "401856637",
         "value": 0.504
       },
       {
         "week": 3,
-        "opponent": "Rutgers",
+        "opponent": "Auburn",
         "rank": null,
         "venue": "A",
-        "score": "42–35",
+        "score": "44–39",
         "result": "W",
-        "id": "401858457",
-        "value": 1.074
+        "id": "401856687",
+        "value": 1.241
       },
       {
         "week": 4,
-        "opponent": "Oregon",
-        "rank": 16,
+        "opponent": "Ole Miss",
+        "rank": 6,
         "venue": "H",
-        "score": "27–41",
-        "result": "L",
-        "id": "401858469",
-        "value": -0.727
+        "score": "52–28",
+        "result": "W",
+        "id": "401856699",
+        "value": 2.519
       },
       {
         "week": 5,
-        "opponent": "Washington",
-        "rank": null,
-        "venue": "H",
-        "score": "25–21",
-        "result": "W",
-        "id": "401858478",
-        "value": 1.123
+        "opponent": "Missouri",
+        "rank": 25,
+        "venue": "A",
+        "score": "17–45",
+        "result": "L",
+        "id": "401856708",
+        "value": -0.941
       },
       {
         "week": 6,
-        "opponent": "Penn State",
+        "opponent": "South Carolina",
         "rank": null,
-        "venue": "A",
-        "score": "31–23",
-        "result": "W",
-        "id": "401858485",
-        "value": 1.223
+        "venue": "H",
+        "score": "19–38",
+        "result": "L",
+        "id": "401856714",
+        "value": -1.07
       },
       {
-        "week": 8,
-        "opponent": "Wisconsin",
-        "rank": null,
+        "week": 7,
+        "opponent": "Texas",
+        "rank": 6,
         "venue": "A",
-        "score": "7–24",
-        "result": "L",
-        "id": "401858500",
-        "value": -1.01
+        "score": "27–24",
+        "result": "W",
+        "id": "401856724",
+        "value": 2.432
       },
       {
         "week": 9,
-        "opponent": "Ohio State",
-        "rank": 2,
+        "opponent": "Georgia",
+        "rank": 3,
+        "venue": "N",
+        "score": "8–27",
+        "result": "L",
+        "id": "401856734",
+        "value": -0.743
+      },
+      {
+        "week": 10,
+        "opponent": "Oklahoma",
+        "rank": null,
         "venue": "H",
-        "score": "30–18",
-        "result": "W",
-        "id": "401858509",
-        "value": 2.841
+        "score": "7–23",
+        "result": "L",
+        "id": "401856739",
+        "value": -1.095
       },
       {
         "week": 11,
-        "opponent": "Indiana",
-        "rank": 5,
+        "opponent": "Kentucky",
+        "rank": 13,
         "venue": "A",
-        "score": "13–27",
-        "result": "L",
-        "id": "401858518",
-        "value": -0.687
+        "score": "21–14",
+        "result": "W",
+        "id": "401856884",
+        "value": 1.929
       },
       {
         "week": 12,
-        "opponent": "Maryland",
+        "opponent": "Vanderbilt",
         "rank": null,
         "venue": "H",
-        "score": "35–21",
+        "score": "34–27",
         "result": "W",
-        "id": "401858534",
-        "value": 1.154
+        "id": "401856748",
+        "value": 1.096
       },
       {
         "week": 13,
-        "opponent": "UCLA",
-        "rank": 10,
+        "opponent": "Florida State",
+        "rank": null,
         "venue": "A",
-        "score": "45–10",
+        "score": "26–10",
         "result": "W",
-        "id": "401858543",
-        "value": 2.295
+        "id": "401856759",
+        "value": 1.238
       }
     ],
     "ranks": [
-      4,
-      8,
-      12,
+      19,
       null,
-      null,
-      23,
-      24,
-      null,
-      12,
       14,
-      20,
-      18,
+      2,
+      6,
+      23,
+      6,
+      5,
+      11,
+      24,
+      10,
       7,
-      8,
-      8
+      6,
+      7,
+      7
     ]
   },
   "Indiana": {
@@ -1204,7 +1060,7 @@
         "score": "15–19",
         "result": "L",
         "id": "401858488",
-        "value": -0.726
+        "value": -0.68
       },
       {
         "week": 8,
@@ -1244,7 +1100,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401858535",
-        "value": -1.128
+        "value": -1.035
       },
       {
         "week": 13,
@@ -1276,13 +1132,13 @@
       16,
       23,
       20,
-      18,
-      21,
-      12,
-      16,
+      17,
       20,
-      9,
-      9
+      12,
+      15,
+      18,
+      8,
+      8
     ]
   },
   "BYU": {
@@ -1348,7 +1204,7 @@
         "score": "31–39",
         "result": "L",
         "id": "401856835",
-        "value": -1.055
+        "value": -1.078
       },
       {
         "week": 9,
@@ -1368,7 +1224,7 @@
         "score": "20–28",
         "result": "L",
         "id": "401856849",
-        "value": -0.723
+        "value": -0.739
       },
       {
         "week": 11,
@@ -1411,9 +1267,153 @@
       3,
       6,
       4,
+      9,
+      9,
       10,
-      10,
-      10,
+      8,
+      9,
+      9
+    ]
+  },
+  "USC": {
+    "id": "30",
+    "conference": "Big Ten",
+    "ap": 12,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "San José State",
+        "rank": null,
+        "venue": "H",
+        "score": "42–26",
+        "result": "W",
+        "id": "401864494",
+        "value": 0.57
+      },
+      {
+        "week": 1,
+        "opponent": "Fresno State",
+        "rank": null,
+        "venue": "H",
+        "score": "39–0",
+        "result": "W",
+        "id": "401858436",
+        "value": 0.504
+      },
+      {
+        "week": 2,
+        "opponent": "Louisiana",
+        "rank": null,
+        "venue": "H",
+        "score": "49–30",
+        "result": "W",
+        "id": "401858445",
+        "value": 0.504
+      },
+      {
+        "week": 3,
+        "opponent": "Rutgers",
+        "rank": null,
+        "venue": "A",
+        "score": "42–35",
+        "result": "W",
+        "id": "401858457",
+        "value": 1.074
+      },
+      {
+        "week": 4,
+        "opponent": "Oregon",
+        "rank": 16,
+        "venue": "H",
+        "score": "27–41",
+        "result": "L",
+        "id": "401858469",
+        "value": -0.845
+      },
+      {
+        "week": 5,
+        "opponent": "Washington",
+        "rank": null,
+        "venue": "H",
+        "score": "25–21",
+        "result": "W",
+        "id": "401858478",
+        "value": 1.123
+      },
+      {
+        "week": 6,
+        "opponent": "Penn State",
+        "rank": null,
+        "venue": "A",
+        "score": "31–23",
+        "result": "W",
+        "id": "401858485",
+        "value": 1.223
+      },
+      {
+        "week": 8,
+        "opponent": "Wisconsin",
+        "rank": null,
+        "venue": "A",
+        "score": "7–24",
+        "result": "L",
+        "id": "401858500",
+        "value": -1.174
+      },
+      {
+        "week": 9,
+        "opponent": "Ohio State",
+        "rank": 2,
+        "venue": "H",
+        "score": "30–18",
+        "result": "W",
+        "id": "401858509",
+        "value": 2.841
+      },
+      {
+        "week": 11,
+        "opponent": "Indiana",
+        "rank": 5,
+        "venue": "A",
+        "score": "13–27",
+        "result": "L",
+        "id": "401858518",
+        "value": -0.799
+      },
+      {
+        "week": 12,
+        "opponent": "Maryland",
+        "rank": null,
+        "venue": "H",
+        "score": "35–21",
+        "result": "W",
+        "id": "401858534",
+        "value": 1.154
+      },
+      {
+        "week": 13,
+        "opponent": "UCLA",
+        "rank": 10,
+        "venue": "A",
+        "score": "45–10",
+        "result": "W",
+        "id": "401858543",
+        "value": 2.295
+      }
+    ],
+    "ranks": [
+      4,
+      8,
+      11,
+      null,
+      null,
+      22,
+      24,
+      null,
+      12,
+      15,
+      20,
+      19,
       9,
       10,
       10
@@ -1452,7 +1452,7 @@
         "score": "39–44",
         "result": "L",
         "id": "401856687",
-        "value": -1.105
+        "value": -1.059
       },
       {
         "week": 4,
@@ -1472,7 +1472,7 @@
         "score": "14–24",
         "result": "L",
         "id": "401856710",
-        "value": -0.813
+        "value": -0.867
       },
       {
         "week": 7,
@@ -1492,7 +1492,7 @@
         "score": "17–38",
         "result": "L",
         "id": "401856728",
-        "value": -0.733
+        "value": -0.853
       },
       {
         "week": 9,
@@ -1502,7 +1502,7 @@
         "score": "15–45",
         "result": "L",
         "id": "401856735",
-        "value": -0.743
+        "value": -0.864
       },
       {
         "week": 10,
@@ -1546,11 +1546,423 @@
       22,
       null,
       null,
-      21,
+      22,
       25,
       10,
       11,
       11
+    ]
+  },
+  "Iowa": {
+    "id": "2294",
+    "conference": "Big Ten",
+    "ap": 11,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "Northern Illinois",
+        "rank": null,
+        "venue": "H",
+        "score": "40–0",
+        "result": "W",
+        "id": "401858426",
+        "value": 0.504
+      },
+      {
+        "week": 2,
+        "opponent": "Iowa State",
+        "rank": null,
+        "venue": "H",
+        "score": "16–13",
+        "result": "W",
+        "id": "401856788",
+        "value": 0.986
+      },
+      {
+        "week": 4,
+        "opponent": "Michigan",
+        "rank": 18,
+        "venue": "A",
+        "score": "20–19",
+        "result": "W",
+        "id": "401858463",
+        "value": 1.485
+      },
+      {
+        "week": 5,
+        "opponent": "Ohio State",
+        "rank": 6,
+        "venue": "H",
+        "score": "14–31",
+        "result": "L",
+        "id": "401858473",
+        "value": -0.767
+      },
+      {
+        "week": 6,
+        "opponent": "Washington",
+        "rank": null,
+        "venue": "A",
+        "score": "41–24",
+        "result": "W",
+        "id": "401858487",
+        "value": 1.248
+      },
+      {
+        "week": 8,
+        "opponent": "Minnesota",
+        "rank": null,
+        "venue": "A",
+        "score": "10–13",
+        "result": "L",
+        "id": "401858497",
+        "value": -1.045
+      },
+      {
+        "week": 9,
+        "opponent": "Wisconsin",
+        "rank": null,
+        "venue": "H",
+        "score": "30–0",
+        "result": "W",
+        "id": "401858502",
+        "value": 1.23
+      },
+      {
+        "week": 10,
+        "opponent": "Northwestern",
+        "rank": 23,
+        "venue": "A",
+        "score": "24–10",
+        "result": "W",
+        "id": "401858513",
+        "value": 1.285
+      },
+      {
+        "week": 11,
+        "opponent": "Purdue",
+        "rank": null,
+        "venue": "H",
+        "score": "28–7",
+        "result": "W",
+        "id": "401858519",
+        "value": 1.133
+      },
+      {
+        "week": 12,
+        "opponent": "Illinois",
+        "rank": null,
+        "venue": "A",
+        "score": "34–17",
+        "result": "W",
+        "id": "401858527",
+        "value": 1.278
+      },
+      {
+        "week": 13,
+        "opponent": "Nebraska",
+        "rank": null,
+        "venue": "H",
+        "score": "31–7",
+        "result": "W",
+        "id": "401858536",
+        "value": 1.223
+      }
+    ],
+    "ranks": [
+      22,
+      18,
+      null,
+      10,
+      20,
+      13,
+      18,
+      null,
+      21,
+      17,
+      17,
+      13,
+      11,
+      12,
+      12
+    ]
+  },
+  "Oklahoma": {
+    "id": "201",
+    "conference": "SEC",
+    "ap": 17,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "UTEP",
+        "rank": null,
+        "venue": "H",
+        "score": "51–0",
+        "result": "W",
+        "id": "401856664",
+        "value": 0.504
+      },
+      {
+        "week": 2,
+        "opponent": "Michigan",
+        "rank": 24,
+        "venue": "A",
+        "score": "10–17",
+        "result": "L",
+        "id": "401856679",
+        "value": -0.871
+      },
+      {
+        "week": 3,
+        "opponent": "New Mexico",
+        "rank": null,
+        "venue": "H",
+        "score": "14–6",
+        "result": "W",
+        "id": "401856690",
+        "value": 0.545
+      },
+      {
+        "week": 4,
+        "opponent": "Georgia",
+        "rank": 2,
+        "venue": "A",
+        "score": "13–41",
+        "result": "L",
+        "id": "401856700",
+        "value": -0.762
+      },
+      {
+        "week": 6,
+        "opponent": "Texas",
+        "rank": 1,
+        "venue": "N",
+        "score": "27–24",
+        "result": "W",
+        "id": "401856717",
+        "value": 2.785
+      },
+      {
+        "week": 7,
+        "opponent": "Kentucky",
+        "rank": 17,
+        "venue": "H",
+        "score": "13–21",
+        "result": "L",
+        "id": "401856722",
+        "value": -0.804
+      },
+      {
+        "week": 8,
+        "opponent": "Mississippi State",
+        "rank": null,
+        "venue": "A",
+        "score": "23–15",
+        "result": "W",
+        "id": "401856730",
+        "value": 1.243
+      },
+      {
+        "week": 9,
+        "opponent": "South Carolina",
+        "rank": null,
+        "venue": "H",
+        "score": "25–42",
+        "result": "L",
+        "id": "401856736",
+        "value": -1.097
+      },
+      {
+        "week": 10,
+        "opponent": "Florida",
+        "rank": null,
+        "venue": "A",
+        "score": "23–7",
+        "result": "W",
+        "id": "401856739",
+        "value": 1.278
+      },
+      {
+        "week": 11,
+        "opponent": "Ole Miss",
+        "rank": 17,
+        "venue": "H",
+        "score": "24–17",
+        "result": "W",
+        "id": "401856887",
+        "value": 1.533
+      },
+      {
+        "week": 12,
+        "opponent": "Texas A&M",
+        "rank": null,
+        "venue": "H",
+        "score": "28–7",
+        "result": "W",
+        "id": "401856752",
+        "value": 1.154
+      },
+      {
+        "week": 13,
+        "opponent": "Missouri",
+        "rank": 23,
+        "venue": "A",
+        "score": "34–31",
+        "result": "W",
+        "id": "401856763",
+        "value": 1.186
+      }
+    ],
+    "ranks": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      18,
+      null,
+      23,
+      null,
+      null,
+      19,
+      16,
+      12,
+      13,
+      13
+    ]
+  },
+  "Alabama": {
+    "id": "333",
+    "conference": "SEC",
+    "ap": 13,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "East Carolina",
+        "rank": null,
+        "venue": "H",
+        "score": "48–10",
+        "result": "W",
+        "id": "401856634",
+        "value": 0.504
+      },
+      {
+        "week": 2,
+        "opponent": "Kentucky",
+        "rank": null,
+        "venue": "A",
+        "score": "45–17",
+        "result": "W",
+        "id": "401856674",
+        "value": 1.13
+      },
+      {
+        "week": 3,
+        "opponent": "Florida State",
+        "rank": null,
+        "venue": "H",
+        "score": "50–36",
+        "result": "W",
+        "id": "401856685",
+        "value": 1.164
+      },
+      {
+        "week": 4,
+        "opponent": "South Carolina",
+        "rank": null,
+        "venue": "H",
+        "score": "49–18",
+        "result": "W",
+        "id": "401856696",
+        "value": 1.164
+      },
+      {
+        "week": 5,
+        "opponent": "Mississippi State",
+        "rank": 16,
+        "venue": "A",
+        "score": "56–23",
+        "result": "W",
+        "id": "401856707",
+        "value": 1.788
+      },
+      {
+        "week": 6,
+        "opponent": "Georgia",
+        "rank": 2,
+        "venue": "H",
+        "score": "17–20",
+        "result": "L",
+        "id": "401856712",
+        "value": -0.642
+      },
+      {
+        "week": 7,
+        "opponent": "Tennessee",
+        "rank": 14,
+        "venue": "A",
+        "score": "10–26",
+        "result": "L",
+        "id": "401856723",
+        "value": -0.881
+      },
+      {
+        "week": 8,
+        "opponent": "Texas A&M",
+        "rank": null,
+        "venue": "H",
+        "score": "31–20",
+        "result": "W",
+        "id": "401856727",
+        "value": 1.165
+      },
+      {
+        "week": 10,
+        "opponent": "LSU",
+        "rank": 15,
+        "venue": "A",
+        "score": "31–13",
+        "result": "W",
+        "id": "401856740",
+        "value": 1.88
+      },
+      {
+        "week": 11,
+        "opponent": "Vanderbilt",
+        "rank": null,
+        "venue": "A",
+        "score": "21–6",
+        "result": "W",
+        "id": "401856889",
+        "value": 1.229
+      },
+      {
+        "week": 13,
+        "opponent": "Auburn",
+        "rank": null,
+        "venue": "H",
+        "score": "23–30",
+        "result": "L",
+        "id": "401856757",
+        "value": -1.03
+      }
+    ],
+    "ranks": [
+      16,
+      9,
+      9,
+      9,
+      2,
+      4,
+      13,
+      13,
+      14,
+      7,
+      6,
+      6,
+      13,
+      14,
+      14
     ]
   },
   "Kentucky": {
@@ -1566,7 +1978,7 @@
         "score": "17–45",
         "result": "L",
         "id": "401856674",
-        "value": -0.707
+        "value": -0.822
       },
       {
         "week": 3,
@@ -1636,7 +2048,7 @@
         "score": "6–34",
         "result": "L",
         "id": "401856745",
-        "value": -0.772
+        "value": -0.897
       },
       {
         "week": 11,
@@ -1656,7 +2068,7 @@
         "score": "14–28",
         "result": "L",
         "id": "401856751",
-        "value": -1.0
+        "value": -1.163
       },
       {
         "week": 13,
@@ -1673,428 +2085,16 @@
       null,
       null,
       5,
-      5,
+      6,
       3,
       1,
-      1,
-      1,
       2,
-      5,
-      13,
-      19,
-      11,
-      12,
-      12
-    ]
-  },
-  "Oklahoma": {
-    "id": "201",
-    "conference": "SEC",
-    "ap": 17,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "UTEP",
-        "rank": null,
-        "venue": "H",
-        "score": "51–0",
-        "result": "W",
-        "id": "401856664",
-        "value": 0.504
-      },
-      {
-        "week": 2,
-        "opponent": "Michigan",
-        "rank": 24,
-        "venue": "A",
-        "score": "10–17",
-        "result": "L",
-        "id": "401856679",
-        "value": -0.871
-      },
-      {
-        "week": 3,
-        "opponent": "New Mexico",
-        "rank": null,
-        "venue": "H",
-        "score": "14–6",
-        "result": "W",
-        "id": "401856690",
-        "value": 0.545
-      },
-      {
-        "week": 4,
-        "opponent": "Georgia",
-        "rank": 2,
-        "venue": "A",
-        "score": "13–41",
-        "result": "L",
-        "id": "401856700",
-        "value": -0.655
-      },
-      {
-        "week": 6,
-        "opponent": "Texas",
-        "rank": 1,
-        "venue": "N",
-        "score": "27–24",
-        "result": "W",
-        "id": "401856717",
-        "value": 2.785
-      },
-      {
-        "week": 7,
-        "opponent": "Kentucky",
-        "rank": 17,
-        "venue": "H",
-        "score": "13–21",
-        "result": "L",
-        "id": "401856722",
-        "value": -0.787
-      },
-      {
-        "week": 8,
-        "opponent": "Mississippi State",
-        "rank": null,
-        "venue": "A",
-        "score": "23–15",
-        "result": "W",
-        "id": "401856730",
-        "value": 1.243
-      },
-      {
-        "week": 9,
-        "opponent": "South Carolina",
-        "rank": null,
-        "venue": "H",
-        "score": "25–42",
-        "result": "L",
-        "id": "401856736",
-        "value": -0.943
-      },
-      {
-        "week": 10,
-        "opponent": "Florida",
-        "rank": null,
-        "venue": "A",
-        "score": "23–7",
-        "result": "W",
-        "id": "401856739",
-        "value": 1.278
-      },
-      {
-        "week": 11,
-        "opponent": "Ole Miss",
-        "rank": 17,
-        "venue": "H",
-        "score": "24–17",
-        "result": "W",
-        "id": "401856887",
-        "value": 1.533
-      },
-      {
-        "week": 12,
-        "opponent": "Texas A&M",
-        "rank": null,
-        "venue": "H",
-        "score": "28–7",
-        "result": "W",
-        "id": "401856752",
-        "value": 1.154
-      },
-      {
-        "week": 13,
-        "opponent": "Missouri",
-        "rank": 23,
-        "venue": "A",
-        "score": "34–31",
-        "result": "W",
-        "id": "401856763",
-        "value": 1.186
-      }
-    ],
-    "ranks": [
-      null,
-      null,
-      null,
-      null,
-      null,
-      18,
-      null,
-      24,
-      null,
-      null,
-      19,
-      15,
-      12,
-      13,
-      13
-    ]
-  },
-  "Iowa": {
-    "id": "2294",
-    "conference": "Big Ten",
-    "ap": 11,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "Northern Illinois",
-        "rank": null,
-        "venue": "H",
-        "score": "40–0",
-        "result": "W",
-        "id": "401858426",
-        "value": 0.504
-      },
-      {
-        "week": 2,
-        "opponent": "Iowa State",
-        "rank": null,
-        "venue": "H",
-        "score": "16–13",
-        "result": "W",
-        "id": "401856788",
-        "value": 0.986
-      },
-      {
-        "week": 4,
-        "opponent": "Michigan",
-        "rank": 18,
-        "venue": "A",
-        "score": "20–19",
-        "result": "W",
-        "id": "401858463",
-        "value": 1.485
-      },
-      {
-        "week": 5,
-        "opponent": "Ohio State",
-        "rank": 6,
-        "venue": "H",
-        "score": "14–31",
-        "result": "L",
-        "id": "401858473",
-        "value": -0.66
-      },
-      {
-        "week": 6,
-        "opponent": "Washington",
-        "rank": null,
-        "venue": "A",
-        "score": "41–24",
-        "result": "W",
-        "id": "401858487",
-        "value": 1.248
-      },
-      {
-        "week": 8,
-        "opponent": "Minnesota",
-        "rank": null,
-        "venue": "A",
-        "score": "10–13",
-        "result": "L",
-        "id": "401858497",
-        "value": -1.139
-      },
-      {
-        "week": 9,
-        "opponent": "Wisconsin",
-        "rank": null,
-        "venue": "H",
-        "score": "30–0",
-        "result": "W",
-        "id": "401858502",
-        "value": 1.23
-      },
-      {
-        "week": 10,
-        "opponent": "Northwestern",
-        "rank": 23,
-        "venue": "A",
-        "score": "24–10",
-        "result": "W",
-        "id": "401858513",
-        "value": 1.285
-      },
-      {
-        "week": 11,
-        "opponent": "Purdue",
-        "rank": null,
-        "venue": "H",
-        "score": "28–7",
-        "result": "W",
-        "id": "401858519",
-        "value": 1.133
-      },
-      {
-        "week": 12,
-        "opponent": "Illinois",
-        "rank": null,
-        "venue": "A",
-        "score": "34–17",
-        "result": "W",
-        "id": "401858527",
-        "value": 1.278
-      },
-      {
-        "week": 13,
-        "opponent": "Nebraska",
-        "rank": null,
-        "venue": "H",
-        "score": "31–7",
-        "result": "W",
-        "id": "401858536",
-        "value": 1.223
-      }
-    ],
-    "ranks": [
-      22,
-      18,
-      null,
-      11,
-      19,
-      13,
-      18,
-      null,
-      22,
-      17,
-      17,
-      13,
-      13,
+      2,
+      2,
+      6,
       14,
-      14
-    ]
-  },
-  "Alabama": {
-    "id": "333",
-    "conference": "SEC",
-    "ap": 13,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "East Carolina",
-        "rank": null,
-        "venue": "H",
-        "score": "48–10",
-        "result": "W",
-        "id": "401856634",
-        "value": 0.504
-      },
-      {
-        "week": 2,
-        "opponent": "Kentucky",
-        "rank": null,
-        "venue": "A",
-        "score": "45–17",
-        "result": "W",
-        "id": "401856674",
-        "value": 1.13
-      },
-      {
-        "week": 3,
-        "opponent": "Florida State",
-        "rank": null,
-        "venue": "H",
-        "score": "50–36",
-        "result": "W",
-        "id": "401856685",
-        "value": 1.164
-      },
-      {
-        "week": 4,
-        "opponent": "South Carolina",
-        "rank": null,
-        "venue": "H",
-        "score": "49–18",
-        "result": "W",
-        "id": "401856696",
-        "value": 1.164
-      },
-      {
-        "week": 5,
-        "opponent": "Mississippi State",
-        "rank": 16,
-        "venue": "A",
-        "score": "56–23",
-        "result": "W",
-        "id": "401856707",
-        "value": 1.788
-      },
-      {
-        "week": 6,
-        "opponent": "Georgia",
-        "rank": 2,
-        "venue": "H",
-        "score": "17–20",
-        "result": "L",
-        "id": "401856712",
-        "value": -0.7
-      },
-      {
-        "week": 7,
-        "opponent": "Tennessee",
-        "rank": 14,
-        "venue": "A",
-        "score": "10–26",
-        "result": "L",
-        "id": "401856723",
-        "value": -0.758
-      },
-      {
-        "week": 8,
-        "opponent": "Texas A&M",
-        "rank": null,
-        "venue": "H",
-        "score": "31–20",
-        "result": "W",
-        "id": "401856727",
-        "value": 1.165
-      },
-      {
-        "week": 10,
-        "opponent": "LSU",
-        "rank": 15,
-        "venue": "A",
-        "score": "31–13",
-        "result": "W",
-        "id": "401856740",
-        "value": 1.88
-      },
-      {
-        "week": 11,
-        "opponent": "Vanderbilt",
-        "rank": null,
-        "venue": "A",
-        "score": "21–6",
-        "result": "W",
-        "id": "401856889",
-        "value": 1.229
-      },
-      {
-        "week": 13,
-        "opponent": "Auburn",
-        "rank": null,
-        "venue": "H",
-        "score": "23–30",
-        "result": "L",
-        "id": "401856757",
-        "value": -1.03
-      }
-    ],
-    "ranks": [
-      16,
-      9,
-      9,
-      9,
-      2,
-      6,
-      13,
-      13,
-      13,
-      7,
-      6,
-      7,
-      15,
+      21,
+      14,
       15,
       15
     ]
@@ -2162,7 +2162,7 @@
         "score": "24–37",
         "result": "L",
         "id": "401856840",
-        "value": -1.021
+        "value": -1.162
       },
       {
         "week": 9,
@@ -2222,7 +2222,7 @@
         "score": "33–34",
         "result": "L",
         "id": "401869533",
-        "value": -0.725
+        "value": -0.637
       }
     ],
     "ranks": [
@@ -2232,13 +2232,13 @@
       22,
       15,
       20,
-      16,
-      null,
       17,
+      null,
+      18,
       16,
       16,
       12,
-      14,
+      15,
       16,
       16
     ]
@@ -2266,7 +2266,7 @@
         "score": "31–39",
         "result": "L",
         "id": "401856782",
-        "value": -1.055
+        "value": -1.078
       },
       {
         "week": 4,
@@ -2286,7 +2286,7 @@
         "score": "15–17",
         "result": "L",
         "id": "401858484",
-        "value": -0.863
+        "value": -0.775
       },
       {
         "week": 7,
@@ -2306,7 +2306,7 @@
         "score": "10–21",
         "result": "L",
         "id": "401858495",
-        "value": -1.02
+        "value": -1.112
       },
       {
         "week": 9,
@@ -2356,7 +2356,7 @@
         "score": "27–33",
         "result": "L",
         "id": "401858541",
-        "value": -1.041
+        "value": -1.019
       }
     ],
     "ranks": [
@@ -2400,7 +2400,7 @@
         "score": "23–24",
         "result": "L",
         "id": "401856682",
-        "value": -0.765
+        "value": -0.672
       },
       {
         "week": 3,
@@ -2460,7 +2460,7 @@
         "score": "18–30",
         "result": "L",
         "id": "401858509",
-        "value": -0.828
+        "value": -0.922
       },
       {
         "week": 10,
@@ -2470,7 +2470,7 @@
         "score": "28–41",
         "result": "L",
         "id": "401858514",
-        "value": -0.962
+        "value": -1.094
       },
       {
         "week": 11,
@@ -2490,7 +2490,7 @@
         "score": "28–31",
         "result": "L",
         "id": "401858531",
-        "value": -1.128
+        "value": -1.035
       },
       {
         "week": 13,
@@ -2508,15 +2508,15 @@
       null,
       null,
       null,
+      5,
       8,
-      9,
-      2,
+      1,
       3,
       5,
       13,
-      14,
+      13,
+      17,
       20,
-      19,
       18,
       18
     ]
@@ -2644,7 +2644,7 @@
         "score": "31–34",
         "result": "L",
         "id": "401858318",
-        "value": -0.765
+        "value": -0.702
       }
     ],
     "ranks": [
@@ -2655,148 +2655,14 @@
       4,
       12,
       11,
-      11,
-      11,
-      15,
+      10,
+      10,
+      14,
       15,
       14,
       17,
       19,
       19
-    ]
-  },
-  "Ole Miss": {
-    "id": "145",
-    "conference": "SEC",
-    "ap": 24,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "Louisville",
-        "rank": null,
-        "venue": "N",
-        "score": "41–38",
-        "result": "W",
-        "id": "401856661",
-        "value": 1.001
-      },
-      {
-        "week": 2,
-        "opponent": "Charlotte",
-        "rank": null,
-        "venue": "H",
-        "score": "41–9",
-        "result": "W",
-        "id": "401856676",
-        "value": 0.504
-      },
-      {
-        "week": 3,
-        "opponent": "LSU",
-        "rank": 7,
-        "venue": "H",
-        "score": "32–24",
-        "result": "W",
-        "id": "401856688",
-        "value": 2.323
-      },
-      {
-        "week": 4,
-        "opponent": "Florida",
-        "rank": 22,
-        "venue": "A",
-        "score": "28–52",
-        "result": "L",
-        "id": "401856699",
-        "value": -0.801
-      },
-      {
-        "week": 6,
-        "opponent": "Vanderbilt",
-        "rank": null,
-        "venue": "A",
-        "score": "52–17",
-        "result": "W",
-        "id": "401856718",
-        "value": 1.248
-      },
-      {
-        "week": 7,
-        "opponent": "Missouri",
-        "rank": 13,
-        "venue": "H",
-        "score": "31–3",
-        "result": "W",
-        "id": "401856721",
-        "value": 1.917
-      },
-      {
-        "week": 8,
-        "opponent": "Texas",
-        "rank": 18,
-        "venue": "A",
-        "score": "27–34",
-        "result": "L",
-        "id": "401856732",
-        "value": -0.844
-      },
-      {
-        "week": 9,
-        "opponent": "Auburn",
-        "rank": null,
-        "venue": "H",
-        "score": "45–15",
-        "result": "W",
-        "id": "401856735",
-        "value": 1.21
-      },
-      {
-        "week": 10,
-        "opponent": "Georgia",
-        "rank": 2,
-        "venue": "H",
-        "score": "7–42",
-        "result": "L",
-        "id": "401856741",
-        "value": -0.62
-      },
-      {
-        "week": 11,
-        "opponent": "Oklahoma",
-        "rank": null,
-        "venue": "A",
-        "score": "17–24",
-        "result": "L",
-        "id": "401856887",
-        "value": -1.082
-      },
-      {
-        "week": 13,
-        "opponent": "Mississippi State",
-        "rank": null,
-        "venue": "H",
-        "score": "41–17",
-        "result": "W",
-        "id": "401856762",
-        "value": 1.172
-      }
-    ],
-    "ranks": [
-      14,
-      17,
-      2,
-      6,
-      14,
-      10,
-      4,
-      8,
-      6,
-      9,
-      18,
-      21,
-      21,
-      20,
-      20
     ]
   },
   "UCLA": {
@@ -2912,7 +2778,7 @@
         "score": "16–18",
         "result": "L",
         "id": "401858528",
-        "value": -1.131
+        "value": -1.016
       },
       {
         "week": 13,
@@ -2922,7 +2788,7 @@
         "score": "10–45",
         "result": "L",
         "id": "401858543",
-        "value": -0.723
+        "value": -0.84
       },
       {
         "week": 14,
@@ -2932,293 +2798,159 @@
         "score": "21–31",
         "result": "L",
         "id": "401869534",
-        "value": -0.726
+        "value": -0.775
       }
     ],
     "ranks": [
       7,
       11,
-      11,
+      10,
       12,
       18,
       5,
       7,
       4,
+      6,
+      8,
       7,
-      8,
-      8,
       11,
-      18,
-      21,
-      21
+      19,
+      20,
+      20
     ]
   },
-  "Wisconsin": {
-    "id": "275",
-    "conference": "Big Ten",
-    "ap": null,
+  "Ole Miss": {
+    "id": "145",
+    "conference": "SEC",
+    "ap": 24,
     "games": [
       {
         "week": 1,
-        "opponent": "Notre Dame",
-        "rank": 5,
+        "opponent": "Louisville",
+        "rank": null,
         "venue": "N",
-        "score": "13–41",
-        "result": "L",
-        "id": "401858438",
-        "value": -0.661
-      },
-      {
-        "week": 3,
-        "opponent": "Eastern Michigan",
-        "rank": null,
-        "venue": "H",
-        "score": "54–10",
+        "score": "41–38",
         "result": "W",
-        "id": "401858460",
-        "value": 0.537
-      },
-      {
-        "week": 4,
-        "opponent": "Penn State",
-        "rank": 14,
-        "venue": "A",
-        "score": "24–20",
-        "result": "W",
-        "id": "401858466",
-        "value": 1.806
-      },
-      {
-        "week": 5,
-        "opponent": "Michigan State",
-        "rank": null,
-        "venue": "H",
-        "score": "31–3",
-        "result": "W",
-        "id": "401858479",
-        "value": 1.182
-      },
-      {
-        "week": 7,
-        "opponent": "UCLA",
-        "rank": 12,
-        "venue": "A",
-        "score": "7–17",
-        "result": "L",
-        "id": "401858494",
-        "value": -0.777
-      },
-      {
-        "week": 8,
-        "opponent": "USC",
-        "rank": 15,
-        "venue": "H",
-        "score": "24–7",
-        "result": "W",
-        "id": "401858500",
-        "value": 1.773
-      },
-      {
-        "week": 9,
-        "opponent": "Iowa",
-        "rank": 24,
-        "venue": "A",
-        "score": "0–30",
-        "result": "L",
-        "id": "401858502",
-        "value": -0.807
-      },
-      {
-        "week": 10,
-        "opponent": "Rutgers",
-        "rank": null,
-        "venue": "H",
-        "score": "31–10",
-        "result": "W",
-        "id": "401858517",
-        "value": 1.106
-      },
-      {
-        "week": 11,
-        "opponent": "Maryland",
-        "rank": null,
-        "venue": "A",
-        "score": "21–24",
-        "result": "L",
-        "id": "401858520",
-        "value": -1.086
-      },
-      {
-        "week": 12,
-        "opponent": "Purdue",
-        "rank": null,
-        "venue": "A",
-        "score": "42–10",
-        "result": "W",
-        "id": "401858533",
-        "value": 1.189
-      },
-      {
-        "week": 13,
-        "opponent": "Minnesota",
-        "rank": null,
-        "venue": "H",
-        "score": "28–5",
-        "result": "W",
-        "id": "401858544",
-        "value": 1.198
-      }
-    ],
-    "ranks": [
-      null,
-      null,
-      null,
-      14,
-      9,
-      14,
-      25,
-      12,
-      20,
-      20,
-      null,
-      24,
-      22,
-      22,
-      22
-    ]
-  },
-  "Oklahoma State": {
-    "id": "197",
-    "conference": "Big 12",
-    "ap": null,
-    "games": [
-      {
-        "week": 1,
-        "opponent": "Tulsa",
-        "rank": null,
-        "venue": "A",
-        "score": "10–24",
-        "result": "L",
-        "id": "401856772",
-        "value": -1.308
+        "id": "401856661",
+        "value": 1.001
       },
       {
         "week": 2,
-        "opponent": "Oregon",
-        "rank": 6,
+        "opponent": "Charlotte",
+        "rank": null,
         "venue": "H",
-        "score": "39–31",
+        "score": "41–9",
         "result": "W",
-        "id": "401856782",
-        "value": 2.413
+        "id": "401856676",
+        "value": 0.504
+      },
+      {
+        "week": 3,
+        "opponent": "LSU",
+        "rank": 7,
+        "venue": "H",
+        "score": "32–24",
+        "result": "W",
+        "id": "401856688",
+        "value": 2.323
       },
       {
         "week": 4,
-        "opponent": "West Virginia",
-        "rank": null,
+        "opponent": "Florida",
+        "rank": 22,
         "venue": "A",
-        "score": "41–24",
-        "result": "W",
-        "id": "401856881",
-        "value": 1.327
+        "score": "28–52",
+        "result": "L",
+        "id": "401856699",
+        "value": -0.931
       },
       {
         "week": 6,
-        "opponent": "UCF",
+        "opponent": "Vanderbilt",
         "rank": null,
-        "venue": "H",
-        "score": "42–28",
+        "venue": "A",
+        "score": "52–17",
         "result": "W",
-        "id": "401856824",
-        "value": 1.182
+        "id": "401856718",
+        "value": 1.248
       },
       {
         "week": 7,
-        "opponent": "Houston",
-        "rank": 18,
-        "venue": "A",
-        "score": "32–35",
-        "result": "L",
-        "id": "401856831",
-        "value": -0.88
+        "opponent": "Missouri",
+        "rank": 13,
+        "venue": "H",
+        "score": "31–3",
+        "result": "W",
+        "id": "401856721",
+        "value": 1.917
       },
       {
         "week": 8,
-        "opponent": "Colorado",
-        "rank": null,
-        "venue": "H",
-        "score": "57–24",
-        "result": "W",
-        "id": "401856836",
-        "value": 1.117
+        "opponent": "Texas",
+        "rank": 18,
+        "venue": "A",
+        "score": "27–34",
+        "result": "L",
+        "id": "401856732",
+        "value": -0.844
       },
       {
         "week": 9,
-        "opponent": "Iowa State",
+        "opponent": "Auburn",
         "rank": null,
-        "venue": "A",
-        "score": "49–51",
-        "result": "L",
-        "id": "401856847",
-        "value": -1.112
+        "venue": "H",
+        "score": "45–15",
+        "result": "W",
+        "id": "401856735",
+        "value": 1.21
       },
       {
         "week": 10,
-        "opponent": "Kansas State",
-        "rank": null,
-        "venue": "A",
-        "score": "66–28",
-        "result": "W",
-        "id": "401856854",
-        "value": 1.241
+        "opponent": "Georgia",
+        "rank": 2,
+        "venue": "H",
+        "score": "7–42",
+        "result": "L",
+        "id": "401856741",
+        "value": -0.721
       },
       {
         "week": 11,
-        "opponent": "Texas Tech",
-        "rank": 10,
-        "venue": "H",
-        "score": "27–52",
-        "result": "L",
-        "id": "401856863",
-        "value": -0.691
-      },
-      {
-        "week": 12,
-        "opponent": "Arizona State",
+        "opponent": "Oklahoma",
         "rank": null,
         "venue": "A",
-        "score": "30–27",
-        "result": "W",
-        "id": "401856870",
-        "value": 1.177
+        "score": "17–24",
+        "result": "L",
+        "id": "401856887",
+        "value": -1.082
       },
       {
         "week": 13,
-        "opponent": "Kansas",
+        "opponent": "Mississippi State",
         "rank": null,
         "venue": "H",
-        "score": "49–47",
+        "score": "41–17",
         "result": "W",
-        "id": "401856877",
-        "value": 1.048
+        "id": "401856762",
+        "value": 1.172
       }
     ],
     "ranks": [
-      null,
-      3,
-      10,
-      3,
-      5,
-      4,
+      14,
       17,
-      15,
-      24,
+      2,
+      5,
+      14,
+      11,
+      4,
+      8,
+      7,
+      10,
+      18,
       22,
-      24,
-      23,
-      23,
-      23,
-      23
+      21,
+      21,
+      21
     ]
   },
   "Washington": {
@@ -3254,7 +2986,7 @@
         "score": "24–27",
         "result": "L",
         "id": "401858470",
-        "value": -1.078
+        "value": -0.99
       },
       {
         "week": 5,
@@ -3264,7 +2996,7 @@
         "score": "21–25",
         "result": "L",
         "id": "401858478",
-        "value": -0.871
+        "value": -0.816
       },
       {
         "week": 6,
@@ -3274,7 +3006,7 @@
         "score": "24–41",
         "result": "L",
         "id": "401858487",
-        "value": -0.737
+        "value": -0.857
       },
       {
         "week": 7,
@@ -3304,7 +3036,7 @@
         "score": "25–28",
         "result": "L",
         "id": "401858516",
-        "value": -1.062
+        "value": -0.974
       },
       {
         "week": 11,
@@ -3350,140 +3082,408 @@
       null,
       null,
       null,
+      22,
+      22,
+      22
+    ]
+  },
+  "Wisconsin": {
+    "id": "275",
+    "conference": "Big Ten",
+    "ap": null,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "Notre Dame",
+        "rank": 5,
+        "venue": "N",
+        "score": "13–41",
+        "result": "L",
+        "id": "401858438",
+        "value": -0.768
+      },
+      {
+        "week": 3,
+        "opponent": "Eastern Michigan",
+        "rank": null,
+        "venue": "H",
+        "score": "54–10",
+        "result": "W",
+        "id": "401858460",
+        "value": 0.537
+      },
+      {
+        "week": 4,
+        "opponent": "Penn State",
+        "rank": 14,
+        "venue": "A",
+        "score": "24–20",
+        "result": "W",
+        "id": "401858466",
+        "value": 1.806
+      },
+      {
+        "week": 5,
+        "opponent": "Michigan State",
+        "rank": null,
+        "venue": "H",
+        "score": "31–3",
+        "result": "W",
+        "id": "401858479",
+        "value": 1.182
+      },
+      {
+        "week": 7,
+        "opponent": "UCLA",
+        "rank": 12,
+        "venue": "A",
+        "score": "7–17",
+        "result": "L",
+        "id": "401858494",
+        "value": -0.829
+      },
+      {
+        "week": 8,
+        "opponent": "USC",
+        "rank": 15,
+        "venue": "H",
+        "score": "24–7",
+        "result": "W",
+        "id": "401858500",
+        "value": 1.773
+      },
+      {
+        "week": 9,
+        "opponent": "Iowa",
+        "rank": 24,
+        "venue": "A",
+        "score": "0–30",
+        "result": "L",
+        "id": "401858502",
+        "value": -0.938
+      },
+      {
+        "week": 10,
+        "opponent": "Rutgers",
+        "rank": null,
+        "venue": "H",
+        "score": "31–10",
+        "result": "W",
+        "id": "401858517",
+        "value": 1.106
+      },
+      {
+        "week": 11,
+        "opponent": "Maryland",
+        "rank": null,
+        "venue": "A",
+        "score": "21–24",
+        "result": "L",
+        "id": "401858520",
+        "value": -0.996
+      },
+      {
+        "week": 12,
+        "opponent": "Purdue",
+        "rank": null,
+        "venue": "A",
+        "score": "42–10",
+        "result": "W",
+        "id": "401858533",
+        "value": 1.189
+      },
+      {
+        "week": 13,
+        "opponent": "Minnesota",
+        "rank": null,
+        "venue": "H",
+        "score": "28–5",
+        "result": "W",
+        "id": "401858544",
+        "value": 1.198
+      }
+    ],
+    "ranks": [
+      null,
+      null,
+      null,
+      18,
+      11,
+      14,
+      25,
+      14,
+      22,
+      19,
+      null,
+      24,
+      23,
+      23,
+      23
+    ]
+  },
+  "Oklahoma State": {
+    "id": "197",
+    "conference": "Big 12",
+    "ap": null,
+    "games": [
+      {
+        "week": 1,
+        "opponent": "Tulsa",
+        "rank": null,
+        "venue": "A",
+        "score": "10–24",
+        "result": "L",
+        "id": "401856772",
+        "value": -1.521
+      },
+      {
+        "week": 2,
+        "opponent": "Oregon",
+        "rank": 6,
+        "venue": "H",
+        "score": "39–31",
+        "result": "W",
+        "id": "401856782",
+        "value": 2.413
+      },
+      {
+        "week": 4,
+        "opponent": "West Virginia",
+        "rank": null,
+        "venue": "A",
+        "score": "41–24",
+        "result": "W",
+        "id": "401856881",
+        "value": 1.327
+      },
+      {
+        "week": 6,
+        "opponent": "UCF",
+        "rank": null,
+        "venue": "H",
+        "score": "42–28",
+        "result": "W",
+        "id": "401856824",
+        "value": 1.182
+      },
+      {
+        "week": 7,
+        "opponent": "Houston",
+        "rank": 18,
+        "venue": "A",
+        "score": "32–35",
+        "result": "L",
+        "id": "401856831",
+        "value": -0.807
+      },
+      {
+        "week": 8,
+        "opponent": "Colorado",
+        "rank": null,
+        "venue": "H",
+        "score": "57–24",
+        "result": "W",
+        "id": "401856836",
+        "value": 1.117
+      },
+      {
+        "week": 9,
+        "opponent": "Iowa State",
+        "rank": null,
+        "venue": "A",
+        "score": "49–51",
+        "result": "L",
+        "id": "401856847",
+        "value": -0.999
+      },
+      {
+        "week": 10,
+        "opponent": "Kansas State",
+        "rank": null,
+        "venue": "A",
+        "score": "66–28",
+        "result": "W",
+        "id": "401856854",
+        "value": 1.241
+      },
+      {
+        "week": 11,
+        "opponent": "Texas Tech",
+        "rank": 10,
+        "venue": "H",
+        "score": "27–52",
+        "result": "L",
+        "id": "401856863",
+        "value": -0.803
+      },
+      {
+        "week": 12,
+        "opponent": "Arizona State",
+        "rank": null,
+        "venue": "A",
+        "score": "30–27",
+        "result": "W",
+        "id": "401856870",
+        "value": 1.177
+      },
+      {
+        "week": 13,
+        "opponent": "Kansas",
+        "rank": null,
+        "venue": "H",
+        "score": "49–47",
+        "result": "W",
+        "id": "401856877",
+        "value": 1.048
+      }
+    ],
+    "ranks": [
+      null,
+      3,
+      13,
+      4,
+      8,
+      7,
+      21,
+      16,
+      24,
+      21,
+      24,
+      23,
       24,
       24,
       24
     ]
   },
-  "Missouri": {
-    "id": "142",
-    "conference": "SEC",
-    "ap": null,
+  "Houston": {
+    "id": "248",
+    "conference": "Big 12",
+    "ap": 16,
     "games": [
       {
-        "week": 2,
-        "opponent": "Kansas",
+        "week": 1,
+        "opponent": "Oregon State",
         "rank": null,
-        "venue": "A",
-        "score": "38–21",
+        "venue": "H",
+        "score": "33–20",
         "result": "W",
-        "id": "401856678",
-        "value": 1.13
+        "id": "401856778",
+        "value": 0.5
       },
       {
         "week": 3,
-        "opponent": "Troy",
+        "opponent": "Texas Tech",
+        "rank": 12,
+        "venue": "A",
+        "score": "26–28",
+        "result": "L",
+        "id": "401856811",
+        "value": -0.762
+      },
+      {
+        "week": 4,
+        "opponent": "Georgia Southern",
+        "rank": null,
+        "venue": "A",
+        "score": "42–28",
+        "result": "W",
+        "id": "401856806",
+        "value": 0.532
+      },
+      {
+        "week": 5,
+        "opponent": "UCF",
         "rank": null,
         "venue": "H",
         "score": "27–17",
         "result": "W",
-        "id": "401856689",
-        "value": 0.553
-      },
-      {
-        "week": 4,
-        "opponent": "Mississippi State",
-        "rank": null,
-        "venue": "A",
-        "score": "24–31",
-        "result": "L",
-        "id": "401856703",
-        "value": -1.143
-      },
-      {
-        "week": 5,
-        "opponent": "Florida",
-        "rank": 8,
-        "venue": "H",
-        "score": "45–17",
-        "result": "W",
-        "id": "401856708",
-        "value": 2.33
+        "id": "401856819",
+        "value": 1.175
       },
       {
         "week": 6,
-        "opponent": "Texas A&M",
+        "opponent": "Kansas State",
         "rank": null,
-        "venue": "H",
-        "score": "27–6",
+        "venue": "A",
+        "score": "35–16",
         "result": "W",
-        "id": "401856716",
-        "value": 1.21
+        "id": "401856825",
+        "value": 1.278
       },
       {
         "week": 7,
-        "opponent": "Ole Miss",
-        "rank": 10,
-        "venue": "A",
-        "score": "3–31",
-        "result": "L",
-        "id": "401856721",
-        "value": -0.73
+        "opponent": "Oklahoma State",
+        "rank": 20,
+        "venue": "H",
+        "score": "35–32",
+        "result": "W",
+        "id": "401856831",
+        "value": 1.302
       },
       {
-        "week": 9,
-        "opponent": "Arkansas",
-        "rank": null,
+        "week": 8,
+        "opponent": "Utah",
+        "rank": 9,
         "venue": "A",
-        "score": "34–10",
-        "result": "W",
-        "id": "401856733",
-        "value": 1.215
+        "score": "13–21",
+        "result": "L",
+        "id": "401856837",
+        "value": -0.789
       },
       {
         "week": 10,
-        "opponent": "Texas",
-        "rank": 11,
+        "opponent": "Cincinnati",
+        "rank": null,
         "venue": "H",
-        "score": "20–34",
-        "result": "L",
-        "id": "401856743",
-        "value": -0.698
+        "score": "31–24",
+        "result": "W",
+        "id": "401856851",
+        "value": 1.149
       },
       {
         "week": 11,
-        "opponent": "Georgia",
-        "rank": 1,
+        "opponent": "Colorado",
+        "rank": null,
         "venue": "A",
-        "score": "21–48",
+        "score": "32–42",
         "result": "L",
-        "id": "401856883",
-        "value": -0.644
+        "id": "401856860",
+        "value": -1.075
       },
       {
         "week": 12,
-        "opponent": "Kentucky",
-        "rank": 18,
-        "venue": "H",
-        "score": "28–14",
+        "opponent": "West Virginia",
+        "rank": null,
+        "venue": "A",
+        "score": "34–31",
         "result": "W",
-        "id": "401856751",
-        "value": 1.556
+        "id": "401856868",
+        "value": 1.15
       },
       {
         "week": 13,
-        "opponent": "Oklahoma",
-        "rank": 22,
+        "opponent": "Baylor",
+        "rank": null,
         "venue": "H",
-        "score": "31–34",
-        "result": "L",
-        "id": "401856763",
-        "value": -0.85
+        "score": "30–27",
+        "result": "W",
+        "id": "401856874",
+        "value": 1.103
       }
     ],
     "ranks": [
       null,
-      21,
-      17,
       null,
-      7,
-      7,
-      14,
-      18,
-      14,
-      23,
-      23,
-      17,
+      null,
+      null,
+      null,
+      null,
+      16,
+      24,
+      25,
+      25,
+      null,
+      null,
       25,
       25,
       25

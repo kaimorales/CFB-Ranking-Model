@@ -26,27 +26,22 @@
     const ap = compared.filter(g => g.ap === g.winner).length;
     const ranked = compared.filter(filters.ranked), single = compared.filter(filters.single);
     const apWins = list => list.filter(g => g.ap === g.winner).length;
+    const gap = ap-m;
+    const outcome = gap === 0 ? "The two lists tied." :
+      `${gap > 0 ? "The AP" : "My model"} ranked the winner higher in ${Math.abs(gap)} more games.`;
     const example = year.value === "2025"
       ? "I had USC seven spots above Notre Dame. The AP had Notre Dame seven spots higher, and the Irish won 34–24."
-      : "I had Wake Forest above Miami before its 34–31 win. I also had Texas first going into the SEC title game. Georgia beat Texas 34–17.";
+      : "I ranked Wake Forest above Miami before its 34–31 win. I also had Texas first going into the SEC title game. Georgia beat Texas 34–17.";
     get("comparison").innerHTML = `
-      <div class="results">
-        <div>
-          <h3>Who ranked the winner higher?</h3>
-          ${bar("Model", m, n)}${bar("AP", ap, n)}
-          <p class="caption">Both lists favored a team in ${n} of ${eligible} eligible games. They agreed in ${n-d} and were both right in ${m-w}.</p>
-        </div>
-        <div class="explanation">
-          <h3>Where we disagreed</h3>
-          <p>In ${d} games, we had opposite rankings. <strong>My model got ${w} right. The AP got ${d-w}.</strong></p>
-          <p>${example}</p>
-        </div>
-      </div>
-      <div class="finding">
-        <h3>Where the gap came from</h3>
-        <p>When both teams were in my Top 25, the model had the winner higher in <strong>${correct(ranked)} of ${ranked.length}</strong> games. The AP got <strong>${apWins(ranked)} of ${ranked.length}</strong>.
-        When only one team made my list, we tied at ${correct(single)} of ${single.length}.</p>
-      </div>`;
+      ${bar("Model", m, n)}${bar("AP", ap, n)}
+      <p class="caption">Both lists favored a team in ${n} of ${eligible} games. ${outcome}</p>
+      <p>We disagreed ${d} times. The model got ${w} right and the AP got ${d-w}. ${example}</p>
+      <details>
+        <summary>Results by matchup</summary>
+        <p>When both teams made my Top 25, I ranked the winner higher in ${correct(ranked)} of ${ranked.length} games. The AP got ${apWins(ranked)} right.</p>
+        <p>When only one team made my Top 25, I got ${correct(single)} of ${single.length} right. The AP got ${apWins(single)}.</p>
+        <p>We agreed on ${n-d} games and were both right in ${m-w} of them.</p>
+      </details>`;
   }
   function gameRow(g) {
     const correct = g.model === g.winner;
@@ -73,7 +68,7 @@
     get("next").disabled = start + rows.length >= matching.length;
   }
 
-  fetch("history.json").then(r=>r.json()).then(data=>{
+  fetch("history.json?v=3").then(r=>r.json()).then(data=>{
     let games;
     const inSeason = g => !year.value || g.year === Number(year.value);
     function reset() {
@@ -89,6 +84,6 @@
     reset();
     get("explorer").hidden = false;
   }).catch(()=>{
-    get("comparison").innerHTML = '<p>Game data could not load. Reload or <a href="history.json">open the dataset</a>.</p>';
+    get("comparison").innerHTML = '<p>Game data could not load. Reload or <a href="history.json?v=3">open the dataset</a>.</p>';
   });
 })();

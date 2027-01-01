@@ -26,7 +26,7 @@ BASE_LOSS = 0.90         # base loss penalty magnitude
 MARGIN_CAP = 14          # cap for margin effects
 MARGIN_WIN_PCT = 0.008   # +0.8% per point (wins)
 RELIEF_FLOOR = 0.70      # floor on close-loss relief multiplier
-RELIEF_PER_PT = 0.01     # 1% relief per point (losses)
+RELIEF_PER_PT = 0.01     # 1% relief per point below the margin cap
 ROAD_MULT, NEUT_MULT, HOME_MULT = 1.04, 1.00, 0.985
 
 # Ranked  multipliers
@@ -246,7 +246,7 @@ def game_value(result: str, opp_Q: float, loc: str, margin: int,
         return base * win_rank_boost
 
     if result == "L":
-        relief = max(RELIEF_FLOOR, 1.0 - RELIEF_PER_PT * m)
+        relief = max(RELIEF_FLOOR, 1.0 - RELIEF_PER_PT * (MARGIN_CAP - m))
         base_penalty = (BASE_LOSS + ALPHA_LOSS * opp_Q) * L * relief
         if is_unranked:
             base_penalty *= (P4_UNRANKED_LOSS_MULT if opp_is_p4_if_unranked else G5_UNRANKED_LOSS_MULT)

@@ -124,7 +124,7 @@ def season():
 def publish(top, day, count, profiles):
     if len(top) != 25 or top.isna().any().any():
         raise ValueError("Invalid Top 25")
-    heading = f'Final regular season · {day.strftime("%b %-d, %Y")} · {count} FBS games'
+    heading = f'Regular season final · {day.strftime("%b %-d, %Y")} · {count} FBS games'
     lines = []
     for rank, team, score, quality, ranked, unranked in top.itertuples():
         profile = profiles[team]
@@ -133,7 +133,7 @@ def publish(top, day, count, profiles):
                      f'<button data-team="{escape(team)}" aria-label="View {escape(team)} game log">'
                      f'<img width="26" height="26" alt="" src="{escape(logo)}">{escape(team)}</button></th>'
                      f'<td>{score:.3f}</td><td>{quality:.3f}</td><td>{ranked}</td><td>{unranked}</td>'
-                     f'<td>{profile["ap"] or "NR"}</td></tr>')
+                     '</tr>')
     (ROOT / "teams.json").write_text(json.dumps(profiles, ensure_ascii=False, indent=2) + "\n")
     path = ROOT / "index.html"
     source = path.read_text()

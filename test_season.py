@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pandas as pd
 
-from model import coaches_maps, score_season
+from model import coaches_maps, game_value, score_season
 from season import game_rows, load_week, poll_table
 
 
@@ -82,3 +82,16 @@ class SeasonTests(unittest.TestCase):
                 ranked = sum(g["rank"] is not None for g in wins)
                 self.assertEqual(ranked, int(row["RankedWins"]))
                 self.assertEqual(len(wins) - ranked, int(row["UnrankedWins"]))
+
+    def test_close_loss_relief(self):
+        for rank, power in [(None, True), (None, False), (1, False), (25, False)]:
+            for venue in "AHN":
+                def loss(margin):
+                    return game_value("L", 0.5, venue, margin, rank, power)
+
+                self.assertLess(loss(1), 0)
+                self.assertAlmostEqual(loss(1), 0.87 * loss(14))
+                self.assertAlmostEqual(loss(7), 0.93 * loss(14))
+                for margin in range(1, 14):
+                    self.assertGreater(loss(margin), loss(margin + 1))
+                self.assertEqual(loss(14), loss(42))

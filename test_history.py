@@ -58,10 +58,9 @@ class ComparisonTests(unittest.TestCase):
             return (len(group), sum(g["model"] == g["winner"] for g in group),
                     sum(g["ap"] == g["winner"] for g in group))
 
-        self.assertEqual(counts(compared), (205, 139, 148))
-        self.assertEqual(counts(split), (17, 4, 13))
-        self.assertEqual(counts(ranked), (58, 29, 38))
-        for year in (2025, 2026):
-            single = [g for g in compared if g["year"] == year and g not in ranked]
-            _, model, ap = counts(single)
-            self.assertEqual(model, ap)
+        self.assertEqual(counts(compared), (206, 141, 149))
+        self.assertEqual(counts(split), (14, 3, 11))
+        self.assertEqual(counts(ranked), (58, 30, 39))
+        single = [g for g in compared if g not in ranked]
+        self.assertEqual(counts(single), (148, 111, 110))
+        self.assertEqual(counts([g for g in compared if g["year"] == 2026]), (132, 88, 94))

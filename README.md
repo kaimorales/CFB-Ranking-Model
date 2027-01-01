@@ -37,7 +37,7 @@ and sorting functions. The 2025 tables are frozen in [the archive](https://cfbra
 
 The season refresh also builds teams.json for the weekly rank charts and
 game logs. Each game value precedes the season adjustments. The Dec 6 AP
-rank is a comparison column only.
+rank appears in team details only and never affects the model score.
 
 Run `.venv/bin/python history.py` to rebuild history.json, then rerun the
 tests. Game weeks 6–10 of 2025 use the last model ranking published before
@@ -51,3 +51,14 @@ an unranked team in that comparison. Ties and two unranked teams yield no
 preference. Both lists must express a preference to enter the paired results.
 The season selector changes the comparison. The group and team filters
 narrow the game log only.
+
+## Close-loss correction
+
+For a loss by m points, the margin multiplier is now
+`1 - 0.01 * (14 - min(m, 14))`. The previous formula discounted large
+losses. The correction keeps the existing cap and slope. See the
+[previous table](https://github.com/kaimorales/CFB-Ranking-Model/blob/b771c6e/cfb_top25.csv)
+and [previous replay](https://github.com/kaimorales/CFB-Ranking-Model/blob/b771c6e/history.json).
+Compare both models and the AP on the intersection of game IDs with a
+preference from all three. The 2026 replay measures who ranked actual winners
+higher. The 2025 tables remain as published.
