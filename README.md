@@ -2,6 +2,10 @@
 
 Weekly college football strength ratings for 2015–2026. GitHub Pages serves the static files on main. The [study](https://cfbrank.org/study.html) compares each week's rankings with later game results. The [original wins-first model](https://cfbrank.org/wins-first.html) and [2025 archive](https://cfbrank.org/weeks.html) are still available.
 
+## Experimental v7
+
+The [expectations experiment](https://cfbrank.org/v7.html) infers team strength from previous games’ expected margins and compares it with a score-blind reconstruction. The [V7 study](v7/README.md) explains the 80% target, the local input required to replay it and the [manual 2027 submission](v7/forward.md). V2 remains official.
+
 ## Experimental v6
 
 Explore [weekly rank uncertainty](https://cfbrank.org/v6.html), compare team histories with the no-drift and no-luck controls and inspect all 5,660 pregame forecasts. Run `python -m v6.replay` after installing the dependencies below to reproduce the [study](v6/README.md). The [manual 2027 test](v6/forward.md) keeps earlier submissions separate. V2 remains official.

@@ -1,0 +1,61 @@
+#field {margin-top:2rem}
+#field .section-head {margin:0}
+.mode {display:flex;gap:1rem;margin:1.2rem 0 .6rem;font-size:.86rem;border-bottom:1px solid var(--line)}
+.mode button {color:var(--muted);padding:.25rem 0 .5rem;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mode [aria-pressed=true] {border-color:#305c4b;color:var(--ink)}
+.mode button:hover {color:var(--ink)}
+#explain {min-height:2.8em;margin-top:0}
+.study .standings {margin:.1rem 0 0}
+.study .standings :is(th,td):first-child {width:2.15rem}
+.study .standings th:nth-child(2) {text-align:left;padding-left:0}
+.standings td {white-space:nowrap}
+.standings td:last-child {width:17%;padding-left:1.4rem}
+.standings svg {display:block;width:100%;color:#426553}
+.same {color:#a3a69d}
+.link,#more:hover {text-decoration:underline;text-underline-offset:3px}
+#profile {width:min(86%,26rem);padding:1rem;border-radius:.3rem}
+#profile .team-head {justify-content:start;margin-bottom:1rem}
+#profile #detail {font-size:.875rem}
+#target .section-head {margin:1.2rem 0 .35rem;font-size:.875rem}
+#cut {width:100%;margin:0;padding:0;accent-color:#305c4b;cursor:pointer}
+#floor {font-family:var(--mono)}
+#trade {display:flex;align-items:baseline;justify-content:space-between;gap:.25rem;flex-wrap:wrap;margin:.9rem 0 .55rem}
+#trade span {font:.78rem var(--mono)}
+#bar {display:flex;width:100%;height:.7rem;background:#dfdfda}
+#bar i {background:#426553}
+#bar b {background:#af6d51}
+#excluded {margin-bottom:.6rem}
+#target button {font-size:.8rem}
+#results :is(th,td) {white-space:nowrap}
+#misses .tools {margin:1rem 0;gap:.5rem}
+#misses select {margin:0}
+#find {min-width:0;flex:1 1 9rem}
+#log details {margin:0;font-size:.85rem}
+#log summary {display:grid;grid-template-columns:5.4rem 1fr auto;gap:.5rem;font-size:.875rem;align-items:center;padding:.85rem 0}
+#log summary span:first-child {font-size:.78rem;color:var(--muted)}
+#log summary span:first-child::before {content:"+";margin-right:.35rem}
+#log details[open] summary span:first-child::before {content:"−"}
+#log summary span:last-child {font:.8125rem var(--mono)}
+#profile table {margin:0}
+@media(max-width:36rem){
+  #field h2 {font-size:1.1rem}
+  #field .period {gap:.55rem}
+  .mode {font-size:.8rem;gap:.88rem}
+  .standings [data-team] {gap:.4rem;font-size:.82rem}
+  .standings [data-team] img {width:1.18rem;height:1.18rem}
+  .study .standings :is(td,th) {font-size:.76rem;padding-left:.15rem}
+  .study .standings :is(th,td):first-child {width:1.55rem;padding-left:0}
+  .standings td:last-child {width:16%;padding-left:.55rem}
+  #find {flex-basis:100%}
+  #misses select {font-size:.8rem;padding:.45rem}
+  #log summary {grid-template-columns:3.3rem 1fr auto}
+  #log summary span:first-child {font-size:.725rem}
+  .study #results table :is(th,td) {font-size:.73rem;padding-left:.16rem}
+}
+@media(max-width:23rem){
+  .mode {font-size:.75rem;gap:.6rem}
+  .standings [data-team] {font-size:.73rem}
+  .study #results table :is(th,td),.study #profile table :is(th,td) {font-size:.66rem;padding-left:.1rem}
+  .study .standings :is(th,td):first-child {width:1.18rem}
+  #misses select {font-size:.74rem;padding:.45rem .15rem}
+}
