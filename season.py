@@ -135,7 +135,7 @@ def publish(top, day, count, profiles):
                      f'<td>{score:.3f}</td><td>{quality:.3f}</td><td>{ranked}</td><td>{unranked}</td>'
                      '</tr>')
     (ROOT / "teams.json").write_text(json.dumps(profiles, ensure_ascii=False, indent=2) + "\n")
-    path = ROOT / "index.html"
+    path = ROOT / "wins-first.html"
     source = path.read_text()
     for key, content in [("coverage", heading), ("standings", "\n" + "\n".join(lines) + "\n        ")]:
         start, end = f"<!-- {key} -->", f"<!-- /{key} -->"

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Can a score-based ranking beat the AP? — CFB Rank</title>
+  <meta name="description" content="A week-by-week backtest of college football strength ratings against the AP Poll, with the wins, misses and uncertainty reported together.">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+  <main class="study" id="top">
+    <a class="back" href="index.html">← College football Top 25</a>
+    <h1>Can a score-based ranking beat the AP?</h1>
+    <p class="meta">Kai Morales · January 1, 2027</p>
+    <p>My first formula rewarded teams for beating ranked opponents. That gave poll voters a say in my rankings. I wanted to see how far I could get using just the teams, the score and the venue.</p>
+    <p>Across 12 seasons, the new model put the winner higher in <strong>76.3%</strong> of the games I could compare, against <strong>75.4%</strong> for the AP and <strong>73.9%</strong> for my wins-first formula. The difference between the new model and the AP was 16 games out of 1,879. In 2026, the AP beat it by five.</p>
+    <figure>
+      <figcaption>Extra correct picks over the AP</figcaption>
+      <div id="season-chart" aria-label="Difference in correct picks by season">
+        <!-- chart -->
+        <div class="positive">2015<i><b style="left:50%;width:15%"></b></i><span>+3</span></div>
+        <div class="positive">2016<i><b style="left:50%;width:25%"></b></i><span>+5</span></div>
+        <div class="positive">2017<i><b style="left:50%;width:5%"></b></i><span>+1</span></div>
+        <div class="positive">2018<i><b style="left:50%;width:0%"></b></i><span>0</span></div>
+        <div class="positive">2019<i><b style="left:50%;width:5%"></b></i><span>+1</span></div>
+        <div class="negative">2020<i><b style="left:30%;width:20%"></b></i><span>-4</span></div>
+        <div class="negative">2021<i><b style="left:15%;width:35%"></b></i><span>-7</span></div>
+        <div class="positive">2022<i><b style="left:50%;width:35%"></b></i><span>+7</span></div>
+        <div class="negative">2023<i><b style="left:40%;width:10%"></b></i><span>-2</span></div>
+        <div class="positive">2024<i><b style="left:50%;width:50%"></b></i><span>+10</span></div>
+        <div class="positive">2025<i><b style="left:50%;width:35%"></b></i><span>+7</span></div>
+        <div class="negative">2026<i><b style="left:25%;width:25%"></b></i><span>-5</span></div>
+        <!-- /chart -->
+      </div>
+      <p class="caption">Read left for an AP advantage and right for a model advantage. In 2020, six games had tied ratings and received half credit each.</p>
+    </figure>
+    <p><a href="index.html#history">Explore the matchups</a> · <a href="data/games.csv" download>Download the data</a></p>
+
+    <section>
+      <h2>What I tested</h2>
+      <p>For each week from 6 through 14, I rated every FBS team from scratch using only previous weeks from that season. Then I checked which team each list ranked higher. I didn’t give the home team another three points when choosing a winner. The question is about the order of the rankings.</p>
+      <p>In 5,660 games across those weeks, the AP gave me a clear comparison in 1,879. A ranked team outranks an unranked team. I skipped AP ties and games with two unranked teams. I kept games where both teams fell outside my Top 25 so the model couldn’t avoid difficult comparisons by leaving a team off its list.</p>
+      <p>The two lists disagreed 148 times with a clear pick on each side. The model got 83 of those games right. The AP got 65. The rest of the difference comes from six model ties.</p>
+    </section>
+    <section>
+      <h2>Does a bigger rating gap mean a better team?</h2>
+      <p>As a separate check, I looked at every FBS matchup in Weeks 6–14 of all 12 seasons, including games the AP couldn’t order. I grouped games by the difference in the two teams’ pregame ratings. The last column is the higher-rated team’s actual average scoring margin.</p>
+      <table aria-label="Performance by pregame rating difference">
+        <thead><tr><th>Rating gap</th><th>Games</th><th>Win rate</th><th>Margin</th></tr></thead>
+        <tbody>
+          <tr><th>Under 3</th><td>1,741</td><td>57.5%</td><td>+3.0</td></tr>
+          <tr><th>3 to under 7</th><td>1,887</td><td>67.5%</td><td>+7.6</td></tr>
+          <tr><th>7 to under 14</th><td>1,682</td><td>82.2%</td><td>+15.5</td></tr>
+          <tr><th>14 or more</th><td>329</td><td>95.7%</td><td>+27.3</td></tr>
+        </tbody>
+      </table>
+      <p>I excluded 21 tied ratings. A larger gap came with both more wins and bigger margins. These are observed results at the actual venues. The groups are descriptive and played no part in picking the model.</p>
+      <p>When the model and AP disagreed, the model’s choice outscored the AP’s by 3.1 points per game on average. But that team was at home 82 times, on the road 56 times and at a neutral site 10 times. Its record was 49–33 at home, 29–27 away and 5–5 at neutral sites. Almost the entire edge came at home.</p>
+    </section>
+    <section>
+      <h2>Where the model helped</h2>
+      <p>I first tried this formula on nine seasons, 2016–19 and 2021–25. The table below uses that original sample throughout. Each row compares the same games for all three rankings.</p>
+      <table aria-label="Correct picks in the original nine seasons">
+        <thead><tr><th>Sample</th><th>Games</th><th>V2</th><th>AP</th><th>V1</th></tr></thead>
+        <tbody>
+          <tr><th>All AP decisions</th><td>1,429</td><td>1,099</td><td>1,077</td><td>1,058</td></tr>
+          <tr><th>Both lists pick</th><td>1,194</td><td>934</td><td>920</td><td>899</td></tr>
+          <tr><th>Two AP teams</th><td>269</td><td>183</td><td>170</td><td>162</td></tr>
+          <tr><th>One AP team</th><td>1,160</td><td>916</td><td>907</td><td>896</td></tr>
+          <tr><th>Neutral site</th><td>58</td><td>41</td><td>42</td><td>40</td></tr>
+        </tbody>
+      </table>
+      <p>Games between two AP-ranked teams made up less than a fifth of the sample but accounted for 13 of the 22 extra correct picks. Even when I required both Top 25 lists to pick a side, the model kept a 14-game advantage.</p>
+      <p>The venue split makes me cautious. When my higher-rated team played at home, the model got 592 of 694 right against 571 for the AP. On the road the difference was only 466 to 464. At neutral sites the AP was ahead by one. This split depends on who my model favored, and the neutral sample is small. It can’t establish that the model measures neutral-field strength better.</p>
+    </section>
+    <section>
+      <h2>Which parts earn their place?</h2>
+      <p>I kept the <a href="index.html#methodology">original strength formula</a> fixed, then changed one assumption at a time. Here’s how many winners each method ranked higher. The right column is a subset of the nine seasons.</p>
+      <table aria-label="Model comparisons">
+        <thead><tr><th>Method</th><th>Of 1,429</th><th>2023–25<br>of 482</th></tr></thead>
+        <tbody>
+          <tr><th>Strength</th><td>1,099</td><td>387</td></tr>
+          <tr><th>No home adjustment</th><td>1,096</td><td>384</td></tr>
+          <tr><th>Net yards per play</th><td>1,094</td><td>379</td></tr>
+          <tr><th>Uncapped margins</th><td>1,093</td><td>377</td></tr>
+          <tr><th>Recent games weighted more</th><td>1,092</td><td>385</td></tr>
+          <tr><th>AP Poll</th><td>1,077</td><td>372</td></tr>
+          <tr><th>Wins and losses only</th><td>1,064</td><td>370</td></tr>
+          <tr><th>Original wins-first model</th><td>1,058</td><td>368</td></tr>
+        </tbody>
+      </table>
+      <p>Even without a home adjustment, using softened scoring margins got 32 more games right than fitting wins and losses alone. Removing the home adjustment from the full model cost just three games. Giving a game from six weeks ago half the weight of a new one cost seven.</p>
+      <p>There’s a tradeoff. Across all 4,323 FBS games in those weeks, uncapped margins got 3,036 right, against 3,026 for the strength model. The smoother cap helped in the AP sample. I wouldn’t call it the best choice for every FBS matchup.</p>
+      <details>
+        <summary>Offense, defense and efficiency</summary>
+        <p>I also fitted separate offensive and defensive ratings. With the same penalty on both, their sum gives the same order as the raw-margin fit. Counting them as independent evidence would double-count a result.</p>
+        <p>For the efficiency model I used each game’s difference in yards per offensive play, accounted for opponents and fitted a home effect using earlier weeks. Box scores include late plays in blowouts and omit field position. I didn’t combine this model with the score model after seeing the results.</p>
+        <p>I left expected points added out. The available underlying model was trained on seasons in this study, so historical EPA could carry information from later games. There were also missing box scores in the advanced feed. See the <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/v2/epa.md">coverage review</a>.</p>
+      </details>
+    </section>
+    <section>
+      <h2>Where it went wrong in 2026</h2>
+      <p>Before <a href="index.html?season=2026&amp;week=9">Week 10</a>, I had LSU first and Alabama fourth. The AP had Alabama ninth and LSU fifteenth. <a href="https://www.espn.com/college-football/game/_/gameId/401856740">Alabama won 31–13</a> in Baton Rouge. The following week LSU was still above Texas in my ratings and lost again, this time by one.</p>
+      <p>In Week 10 my model put Notre Dame one place above Miami. The AP had Miami first and Notre Dame fourth. <a href="https://www.espn.com/college-football/game/_/gameId/401858291">Notre Dame won 31–24</a>. A close game can go either way. I kept the formula fixed after looking at these games.</p>
+      <p>Across the full 2026 test, the AP got 116 of 159 right, the strength model 111 and wins-first 110. In the 17 disagreements, the AP went 11–6.</p>
+    </section>
+    <section>
+      <h2>How much confidence to put in the edge</h2>
+      <p>I’d seen the original nine-season results before writing the <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/4163c06/v2/PROTOCOL.md">comparison plan</a>. The numbers for 2023–25 are a useful separate check, but I already knew how the prototype did. I didn’t tune the three constants on those results.</p>
+      <p>I also checked the same formula on 2015, when it got 119 of 157 right against 116 for the AP. In the disrupted 2020 season, it scored 104 of 134 against 108. Both years and the 2026 loss are included in the 12-season total.</p>
+      <p>To see how much a particular season mattered, I resampled whole seasons 20,000 times. In the original nine, the model’s lead over the AP was 1.54 percentage points. The 95% bootstrap interval ran from −0.49 to +3.56 points. Against wins-first, the interval was +1.60 to +4.26 points.</p>
+      <p>Across all 12 seasons, the AP comparison narrows to a lead of 0.85 points with an interval of −0.98 to +2.67. Dropping any one season still leaves a positive lead, but the interval crosses zero. I’m more confident in the improvement over my old model than in a lasting advantage over the AP.</p>
+      <p>The next test is 2027. The <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/v2/forward.md">forecast procedure</a> records the complete ratings and AP list before the first game of each week. Only predictions with a public timestamp before kickoff will count.</p>
+    </section>
+    <section>
+      <h2>Data and code</h2>
+      <p>Results and poll snapshots come from <a href="https://www.espn.com/college-football/scoreboard">ESPN</a>. This is a reconstruction from historical records, which can include later corrections. It covers regular-season FBS games only.</p>
+      <p>Efficiency inputs were adapted from <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_team_box">SportsDataverse ESPN team boxes</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/v2/efficiency.md">source notes</a> document the two games filled in from school records.</p>
+      <p><a href="https://github.com/kaimorales/CFB-Ranking-Model#readme">Reproduce the study</a> · <a href="data/evaluation.json">Full results</a> · <a href="data/games.csv" download>Game CSV</a></p>
+    </section>
+    <footer><a href="index.html">Rankings</a><a href="#top">Back to top</a></footer>
+  </main>
+</body>
+</html>

@@ -191,3 +191,55 @@ select { margin-left:.4rem; color:var(--ink); }
   .game-row > div:nth-child(2) { line-height:1.65; }
   .game-labels > div:nth-child(2) { grid-column:1; }
 }
+
+/* Strength ratings and historical replay */
+.strength .title { align-items:center; }
+.period { display:flex; gap:.9rem; }
+.period select { font-family:var(--mono); }
+.period select, .study-filters select { padding:.35rem 0; margin:0; border:none; color:var(--muted); }
+.period select:hover, .study-filters select:hover { color:var(--ink); }
+.strength #rankings td:nth-child(3) { color:var(--muted); }
+.strength #rankings td:nth-child(4) { color:var(--ink); }
+.notes button, #season-rows button { text-decoration:underline; text-underline-offset:.21em; text-decoration-color:#cbcccd; }
+.notes button:hover, #season-rows button:hover { text-decoration-color:currentColor; }
+.strength #team-profile h4 span { font: .875rem var(--mono); }
+.strength .study-filters { display:flex; flex-wrap:wrap; justify-content:space-between; margin-top:1rem; }
+.strength .summary-bar span:first-child { min-width:5.3rem; }
+.strength .summary-bar:nth-child(3) .track i { background:#a8abae; }
+.strength #comparison { margin: .75rem 0 1.5rem; }
+.strength #history details { border-top:0; }
+.strength #history details:first-of-type { border-top:1px solid var(--line); }
+.strength .tools { margin-top:0; }
+.strength select#sample { margin:0; }
+.strength .research-link { margin-top:1rem; font-size:.875rem; }
+.strength #by-season table { margin-top:1rem; }
+.strength #by-season :is(td,th):nth-child(2) { text-align:right; }
+.strength #by-season :is(td,th):first-child { width:auto; }
+.strength #by-season td { padding-block:.35rem; }
+.strength .trend { max-height:8.5rem; }
+.strength :disabled { opacity:.6; }
+@media (max-width:36rem) {
+  .strength .title { gap:.45rem .9rem; }
+  .strength .period { gap:.55rem; }
+  .period select { font-size:.8125rem; }
+  .strength .meta { font-size:.8125rem; }
+  .strength .summary-bar { font-size:.75rem; }
+  .strength .summary-bar span:first-child { min-width:4.65rem; }
+  .strength #history select { font-size:.8125rem; }
+}
+.study header, .study h1 { text-wrap:balance; }
+.study figure { margin:2rem 0 1.5rem; }
+.study figcaption { margin-bottom:.75rem; color:var(--ink); }
+.study table { margin:1.25rem 0; }
+.study table :is(td,th):first-child { width:auto; }
+.study table :is(td,th):nth-child(2) { text-align:right; padding-left:.3rem; }
+.study table tbody th { font-size:.875rem; }
+.study #season-chart div { display:grid; grid-template-columns:3rem 1fr 2rem; align-items:center; gap:1rem; font: .8125rem/1.9 var(--mono); }
+.study #season-chart div span { text-align:right; }
+.study #season-chart i { position:relative; height:100%; }
+.study #season-chart i::after { content:""; position:absolute; left:50%; top:0; height:100%; width:1px; background:#b4b6b1; }
+.study #season-chart b { position:absolute; top:32%; height:36%; background:#426553; }
+.study #season-chart .negative b { background:#a05c48; }
+@media(max-width: 25rem) {
+  .study table :is(td, th), .study table tbody th { font-size:.75rem; }
+}

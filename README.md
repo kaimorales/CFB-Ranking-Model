@@ -1,8 +1,34 @@
 # [CFB Rank](https://cfbrank.org)
 
-A wins-first college football Top 25. GitHub Pages serves the static files on main.
+Weekly college football strength ratings for 2015–2026. GitHub Pages serves the static files on main. The [study](https://cfbrank.org/study.html) compares each week's rankings with later game results. The [original wins-first model](https://cfbrank.org/wins-first.html) and [2025 archive](https://cfbrank.org/weeks.html) are still available.
 
-## Refresh the final 2026 regular-season rankings
+## Reproduce the study offline
+
+Install the dependencies once from the repository root. The replay uses the checked-in data and needs no API key.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m v2.build
+.venv/bin/python -m unittest
+```
+
+The build fits ratings after each week, replays Weeks 6–14 from prior results only and checks the [promotion rule](v2/PROTOCOL.md). It writes the latest Top 25 into index.html and the season chart into study.html. Check the accompanying prose if you change the input data. Run `python -m v2.evaluate` for the comparison alone.
+
+The [rating equations](v2/ratings.md) use opponents, venue and final scores. The AP Poll determines which games can be compared. The Coaches Poll enters only the wins-first benchmark. Complete standings run through the final regular-season game and include conference championships. Bowls, playoff games and FCS opponents are excluded.
+
+## Audit the results
+
+- [Source snapshots](data/seasons) contain 8,659 games, team metadata and dated polls from ESPN. [Efficiency inputs](data/efficiency) start in 2016. See [source attribution and corrections](v2/efficiency.md) and [why EPA was excluded](v2/epa.md).
+- [Weekly standings](data/ratings) include a CSV by season and JSON for team logs. A team's displayed record counts FBS games only. Schedule strength is the mean opponent rating at that cutoff.
+- [Game results](data/games.csv) cover all 5,660 evaluation games. The model columns give 1 for the correct order, 0 for the reverse and 0.5 for equal ratings. Blank AP means no poll preference. Blank efficiency means missing coverage. The higher column gives 1 for home, −1 for away or 0 for a tie. The ratingGap column is the absolute pregame rating difference.
+- [Summary](data/evaluation.json) includes comparison groups, individual years, week and venue splits, season bootstrap intervals and descriptive checks of rating gaps and margins. [Matchups](data/decisions.json) contains the 1,879 games with an AP preference.
+
+The 2015–26 difference was +16 correct picks over AP. The 95% interval for the share difference includes zero. The prototype's nine-season result was already known when the plan was committed. The remaining years are also retrospective. The [2027 workflow](v2/forward.md) locks weekly picks for a separate prospective test. It requires manual publication before kickoff.
+
+To retrieve fresh copies of historical sources, run `python -m v2.data` and `python -m v2.efficiency` with network access. Both accept a list of years. These commands replace frozen inputs, so review upstream corrections before rebuilding.
+
+## Refresh the 2026 wins-first archive
 
 Use Python 3.12 and run the following commands from the repository root.
 
@@ -13,7 +39,7 @@ python3.12 -m venv .venv
 .venv/bin/python -m unittest
 ```
 
-Review the coverage line, index.html and cfb_top25.csv together before publishing.
+Review the coverage line, wins-first.html and cfb_top25.csv together before publishing.
 The date is the Eastern kickoff date of the latest completed game in the table.
 Only completed FBS vs. FBS games count. The script checks the 2026 field of 138 teams,
 902 regular-season events and 775 FBS vs. FBS matchups. The schedule runs from
@@ -26,14 +52,14 @@ The [ESPN schedule](https://www.espn.com/college-football/scoreboard),
 ESPN groups Week 0 and Week 1 under the preseason poll. A tie for 25th counts both teams.
 The 2026 run has
 no SRS input and uses the model's through-week winning percentage fallback
-for unranked opponents. See [the formulas](https://cfbrank.org/#methodology).
+for unranked opponents. See [the formulas](https://cfbrank.org/wins-first.html#methodology).
 
 The original regular-season CFBD pipeline remains available via
 `python model.py` with `CFBD_API_KEY` in a local .env. It writes a separate
 cfbd_top25.csv and uses SRS when available. Both paths share the same scoring
 and sorting functions. The 2025 tables are frozen in [the archive](https://cfbrank.org/weeks.html).
 
-## Explore results
+### Explore wins-first results
 
 The season refresh also builds teams.json for the weekly rank charts and
 game logs. Each game value precedes the season adjustments. The Dec 6 AP
@@ -52,7 +78,7 @@ preference. Both lists must express a preference to enter the paired results.
 The season selector changes the comparison. The group and team filters
 narrow the game log only.
 
-## Close-loss correction
+### Close-loss correction
 
 For a loss by m points, the margin multiplier is now
 `1 - 0.01 * (14 - min(m, 14))`. The previous formula discounted large

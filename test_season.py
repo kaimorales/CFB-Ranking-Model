@@ -58,7 +58,7 @@ class SeasonTests(unittest.TestCase):
         self.assertAlmostEqual(first.WinsScore, (regular + neutral_win) * (0.5 + 1.1 * 0.625) + 0.30)
 
     def test_published_tables(self):
-        for page, directory in [("index.html", "cfb_top25.csv"), ("weeks.html", "archive/*.csv")]:
+        for page, directory in [("wins-first.html", "cfb_top25.csv"), ("weeks.html", "archive/*.csv")]:
             html = Path(page).read_text()
             for path in Path(".").glob(directory):
                 with path.open() as file:

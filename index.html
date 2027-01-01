@@ -3,102 +3,82 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2026 College Football Top 25 — CFB Rank</title>
-  <meta name="description" content="Wins-first college football rankings for the 2026 regular season, with scores, opponent quality and ranked wins.">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <title>College football Top 25 — CFB Rank</title>
+  <meta name="description" content="College football strength ratings for every FBS team. Explore weekly Top 25s, game logs and head-to-head results against the AP Poll from 2015 through 2026.">
+  <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="methodology.css?v=3">
-  <script defer src="rankings.js?v=3"></script>
-  <script defer src="history.js?v=3"></script>
+  <script defer src="strength.js"></script>
+  <script defer src="study.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
-  <main class="current" id="top">
+  <main class="current strength" id="top">
     <header>
       <a class="back" href="https://kmurakami.com/">← Kai Murakami Morales</a>
       <div class="title">
         <h1>College football Top 25</h1>
-        <span class="season">2026</span>
+        <div class="period">
+          <select id="season" aria-label="Ranking season">
+            <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
+            <option>2022</option><option>2021</option><option>2020</option><option>2019</option>
+            <option>2018</option><option>2017</option><option>2016</option><option>2015</option>
+          </select>
+          <select id="week" aria-label="Ranking week"><option value="final">Final</option></select>
+        </div>
       </div>
-      <p class="meta"><!-- coverage -->Regular season final · Dec 12, 2026 · 775 FBS games<!-- /coverage --></p>
+      <p class="meta" id="coverage" role="status">Regular season final · Dec 12, 2026 · 775 FBS games</p>
       <nav aria-label="Explore">
         <a href="#history">Track record</a>
         <a href="#methodology">Methodology</a>
+        <a href="wins-first.html">Wins-first</a>
         <a href="weeks.html">Archive</a>
-        <a href="https://github.com/kaimorales/CFB-Ranking-Model">GitHub</a>
       </nav>
     </header>
-    <section id="rankings" aria-label="Top 25 rankings">
-    <table aria-label="2026 regular season Top 25">
-      <thead>
-        <tr>
-          <th scope="col" aria-label="Rank">#</th>
-          <th scope="col">Team <span class="hint">· Game log</span></th>
-          <th scope="col" title="WinsScore">Score</th>
-          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
-          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
-          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
-        </tr>
-      </thead>
-      <tbody><!-- standings -->
-          <tr><td>1</td><th scope="row"><button data-team="Georgia" aria-label="View Georgia game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/61.png&amp;w=64&amp;h=64">Georgia</button></th><td>11.759</td><td>0.447</td><td>5</td><td>6</td></tr>
-          <tr><td>2</td><th scope="row"><button data-team="Texas" aria-label="View Texas game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/251.png&amp;w=64&amp;h=64">Texas</button></th><td>10.608</td><td>0.524</td><td>5</td><td>5</td></tr>
-          <tr><td>3</td><th scope="row"><button data-team="Utah" aria-label="View Utah game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/254.png&amp;w=64&amp;h=64">Utah</button></th><td>10.312</td><td>0.420</td><td>4</td><td>8</td></tr>
-          <tr><td>4</td><th scope="row"><button data-team="Wake Forest" aria-label="View Wake Forest game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/154.png&amp;w=64&amp;h=64">Wake Forest</button></th><td>8.550</td><td>0.433</td><td>3</td><td>8</td></tr>
-          <tr><td>5</td><th scope="row"><button data-team="Tennessee" aria-label="View Tennessee game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2633.png&amp;w=64&amp;h=64">Tennessee</button></th><td>8.508</td><td>0.480</td><td>3</td><td>6</td></tr>
-          <tr><td>6</td><th scope="row"><button data-team="Notre Dame" aria-label="View Notre Dame game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/87.png&amp;w=64&amp;h=64">Notre Dame</button></th><td>6.943</td><td>0.467</td><td>1</td><td>10</td></tr>
-          <tr><td>7</td><th scope="row"><button data-team="Florida" aria-label="View Florida game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/57.png&amp;w=64&amp;h=64">Florida</button></th><td>6.911</td><td>0.514</td><td>3</td><td>4</td></tr>
-          <tr><td>8</td><th scope="row"><button data-team="Indiana" aria-label="View Indiana game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/84.png&amp;w=64&amp;h=64">Indiana</button></th><td>6.600</td><td>0.467</td><td>2</td><td>8</td></tr>
-          <tr><td>9</td><th scope="row"><button data-team="BYU" aria-label="View BYU game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/252.png&amp;w=64&amp;h=64">BYU</button></th><td>6.451</td><td>0.525</td><td>1</td><td>8</td></tr>
-          <tr><td>10</td><th scope="row"><button data-team="USC" aria-label="View USC game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/30.png&amp;w=64&amp;h=64">USC</button></th><td>6.333</td><td>0.503</td><td>2</td><td>7</td></tr>
-          <tr><td>11</td><th scope="row"><button data-team="Auburn" aria-label="View Auburn game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2.png&amp;w=64&amp;h=64">Auburn</button></th><td>6.047</td><td>0.517</td><td>2</td><td>5</td></tr>
-          <tr><td>12</td><th scope="row"><button data-team="Iowa" aria-label="View Iowa game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2294.png&amp;w=64&amp;h=64">Iowa</button></th><td>5.786</td><td>0.421</td><td>2</td><td>7</td></tr>
-          <tr><td>13</td><th scope="row"><button data-team="Oklahoma" aria-label="View Oklahoma game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/201.png&amp;w=64&amp;h=64">Oklahoma</button></th><td>5.780</td><td>0.457</td><td>3</td><td>5</td></tr>
-          <tr><td>14</td><th scope="row"><button data-team="Alabama" aria-label="View Alabama game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/333.png&amp;w=64&amp;h=64">Alabama</button></th><td>5.693</td><td>0.455</td><td>2</td><td>6</td></tr>
-          <tr><td>15</td><th scope="row"><button data-team="Kentucky" aria-label="View Kentucky game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/96.png&amp;w=64&amp;h=64">Kentucky</button></th><td>5.682</td><td>0.485</td><td>3</td><td>4</td></tr>
-          <tr><td>16</td><th scope="row"><button data-team="Texas Tech" aria-label="View Texas Tech game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2641.png&amp;w=64&amp;h=64">Texas Tech</button></th><td>5.609</td><td>0.425</td><td>2</td><td>8</td></tr>
-          <tr><td>17</td><th scope="row"><button data-team="Oregon" aria-label="View Oregon game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2483.png&amp;w=64&amp;h=64">Oregon</button></th><td>5.490</td><td>0.444</td><td>3</td><td>4</td></tr>
-          <tr><td>18</td><th scope="row"><button data-team="Ohio State" aria-label="View Ohio State game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/194.png&amp;w=64&amp;h=64">Ohio State</button></th><td>5.201</td><td>0.473</td><td>2</td><td>6</td></tr>
-          <tr><td>19</td><th scope="row"><button data-team="Miami" aria-label="View Miami game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2390.png&amp;w=64&amp;h=64">Miami</button></th><td>5.176</td><td>0.544</td><td>0</td><td>10</td></tr>
-          <tr><td>20</td><th scope="row"><button data-team="UCLA" aria-label="View UCLA game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/26.png&amp;w=64&amp;h=64">UCLA</button></th><td>4.933</td><td>0.438</td><td>1</td><td>9</td></tr>
-          <tr><td>21</td><th scope="row"><button data-team="Ole Miss" aria-label="View Ole Miss game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/145.png&amp;w=64&amp;h=64">Ole Miss</button></th><td>4.901</td><td>0.461</td><td>2</td><td>5</td></tr>
-          <tr><td>22</td><th scope="row"><button data-team="Washington" aria-label="View Washington game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/264.png&amp;w=64&amp;h=64">Washington</button></th><td>4.345</td><td>0.440</td><td>2</td><td>5</td></tr>
-          <tr><td>23</td><th scope="row"><button data-team="Wisconsin" aria-label="View Wisconsin game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/275.png&amp;w=64&amp;h=64">Wisconsin</button></th><td>4.313</td><td>0.427</td><td>2</td><td>5</td></tr>
-          <tr><td>24</td><th scope="row"><button data-team="Oklahoma State" aria-label="View Oklahoma State game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/197.png&amp;w=64&amp;h=64">Oklahoma State</button></th><td>4.254</td><td>0.511</td><td>1</td><td>6</td></tr>
-          <tr><td>25</td><th scope="row"><button data-team="Houston" aria-label="View Houston game log"><img width="26" height="26" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/248.png&amp;w=64&amp;h=64">Houston</button></th><td>3.744</td><td>0.433</td><td>1</td><td>7</td></tr>
+
+    <section id="rankings" aria-label="Strength rankings">
+      <table aria-label="Neutral-field strength">
+        <thead>
+          <tr>
+            <th scope="col" aria-label="Rank">#</th>
+            <th scope="col">Team <span class="hint">· Game log</span></th>
+            <th scope="col" title="Record against FBS teams">W–L</th>
+            <th scope="col">Rating</th>
+            <th scope="col" aria-label="Average opponent rating"><span class="long">Opp. rating</span><span class="short">Opp.</span></th>
+          </tr>
+        </thead>
+        <tbody><!-- standings -->
+          <tr><td>1</td><th scope="row"><button data-team="Georgia" aria-label="View Georgia game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/61.png&amp;w=64&amp;h=64">Georgia</button></th><td>11–1</td><td>16.36</td><td>+2.80</td></tr>
+          <tr><td>2</td><th scope="row"><button data-team="Notre Dame" aria-label="View Notre Dame game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/87.png&amp;w=64&amp;h=64">Notre Dame</button></th><td>11–1</td><td>14.41</td><td>+0.56</td></tr>
+          <tr><td>3</td><th scope="row"><button data-team="Wake Forest" aria-label="View Wake Forest game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/154.png&amp;w=64&amp;h=64">Wake Forest</button></th><td>11–1</td><td>11.96</td><td>+0.29</td></tr>
+          <tr><td>4</td><th scope="row"><button data-team="Miami" aria-label="View Miami game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2390.png&amp;w=64&amp;h=64">Miami</button></th><td>10–2</td><td>11.88</td><td>+2.54</td></tr>
+          <tr><td>5</td><th scope="row"><button data-team="Utah" aria-label="View Utah game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/254.png&amp;w=64&amp;h=64">Utah</button></th><td>12–0</td><td>11.80</td><td>+2.14</td></tr>
+          <tr><td>6</td><th scope="row"><button data-team="Texas" aria-label="View Texas game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/251.png&amp;w=64&amp;h=64">Texas</button></th><td>10–3</td><td>11.11</td><td>+5.68</td></tr>
+          <tr><td>7</td><th scope="row"><button data-team="Tennessee" aria-label="View Tennessee game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2633.png&amp;w=64&amp;h=64">Tennessee</button></th><td>9–2</td><td>11.06</td><td>+2.65</td></tr>
+          <tr><td>8</td><th scope="row"><button data-team="Alabama" aria-label="View Alabama game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/333.png&amp;w=64&amp;h=64">Alabama</button></th><td>8–3</td><td>10.97</td><td>+3.43</td></tr>
+          <tr><td>9</td><th scope="row"><button data-team="Ohio State" aria-label="View Ohio State game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/194.png&amp;w=64&amp;h=64">Ohio State</button></th><td>8–4</td><td>10.67</td><td>+2.93</td></tr>
+          <tr><td>10</td><th scope="row"><button data-team="Indiana" aria-label="View Indiana game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/84.png&amp;w=64&amp;h=64">Indiana</button></th><td>10–2</td><td>10.03</td><td>+2.05</td></tr>
+          <tr><td>11</td><th scope="row"><button data-team="LSU" aria-label="View LSU game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/99.png&amp;w=64&amp;h=64">LSU</button></th><td>6–5</td><td>9.82</td><td>+4.53</td></tr>
+          <tr><td>12</td><th scope="row"><button data-team="Iowa" aria-label="View Iowa game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2294.png&amp;w=64&amp;h=64">Iowa</button></th><td>9–2</td><td>9.54</td><td>+1.67</td></tr>
+          <tr><td>13</td><th scope="row"><button data-team="Texas Tech" aria-label="View Texas Tech game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2641.png&amp;w=64&amp;h=64">Texas Tech</button></th><td>10–2</td><td>9.38</td><td>+1.70</td></tr>
+          <tr><td>14</td><th scope="row"><button data-team="BYU" aria-label="View BYU game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/252.png&amp;w=64&amp;h=64">BYU</button></th><td>9–2</td><td>8.04</td><td>+2.66</td></tr>
+          <tr><td>15</td><th scope="row"><button data-team="Ole Miss" aria-label="View Ole Miss game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/145.png&amp;w=64&amp;h=64">Ole Miss</button></th><td>7–4</td><td>7.99</td><td>+4.48</td></tr>
+          <tr><td>16</td><th scope="row"><button data-team="Liberty" aria-label="View Liberty game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2335.png&amp;w=64&amp;h=64">Liberty</button></th><td>10–2</td><td>7.92</td><td>-4.73</td></tr>
+          <tr><td>17</td><th scope="row"><button data-team="Oregon" aria-label="View Oregon game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/2483.png&amp;w=64&amp;h=64">Oregon</button></th><td>7–4</td><td>7.68</td><td>+4.77</td></tr>
+          <tr><td>18</td><th scope="row"><button data-team="USC" aria-label="View USC game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/30.png&amp;w=64&amp;h=64">USC</button></th><td>9–3</td><td>7.62</td><td>+3.13</td></tr>
+          <tr><td>19</td><th scope="row"><button data-team="Arizona" aria-label="View Arizona game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/12.png&amp;w=64&amp;h=64">Arizona</button></th><td>8–3</td><td>7.59</td><td>+0.63</td></tr>
+          <tr><td>20</td><th scope="row"><button data-team="Louisville" aria-label="View Louisville game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/97.png&amp;w=64&amp;h=64">Louisville</button></th><td>7–4</td><td>7.47</td><td>+0.88</td></tr>
+          <tr><td>21</td><th scope="row"><button data-team="Boise State" aria-label="View Boise State game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/68.png&amp;w=64&amp;h=64">Boise State</button></th><td>10–2</td><td>7.02</td><td>-1.11</td></tr>
+          <tr><td>22</td><th scope="row"><button data-team="New Mexico" aria-label="View New Mexico game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/167.png&amp;w=64&amp;h=64">New Mexico</button></th><td>10–2</td><td>7.01</td><td>-1.98</td></tr>
+          <tr><td>23</td><th scope="row"><button data-team="UCLA" aria-label="View UCLA game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/26.png&amp;w=64&amp;h=64">UCLA</button></th><td>10–3</td><td>6.96</td><td>+0.68</td></tr>
+          <tr><td>24</td><th scope="row"><button data-team="Wisconsin" aria-label="View Wisconsin game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/275.png&amp;w=64&amp;h=64">Wisconsin</button></th><td>7–4</td><td>6.50</td><td>+1.67</td></tr>
+          <tr><td>25</td><th scope="row"><button data-team="Northwestern" aria-label="View Northwestern game log"><img width="24" height="24" alt="" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/77.png&amp;w=64&amp;h=64">Northwestern</button></th><td>6–5</td><td>6.30</td><td>+1.93</td></tr>
         <!-- /standings --></tbody>
-    </table>
+      </table>
       <div class="notes">
-        <span class="short">Opp. = average opponent quality · RW / UW = ranked / unranked wins</span>
-        <span>Select a team for its weekly ranks and game log.</span>
-        <a href="cfb_top25.csv" download>Download CSV</a>
+        <button id="expand" hidden>Show all FBS teams</button>
+        <a href="data/ratings/2026.csv" id="csv" download>Download season CSV</a>
       </div>
-      <details id="changes">
-        <summary>What changed with the close-loss fix?</summary>
-        <p>The original formula discounted blowouts more than close losses. I reversed that calculation and kept every other weight fixed. The top five stayed in order. Houston took Missouri’s spot at No. 25.</p>
-        <p>In the 131 games where both versions and the AP favored a team, the old formula got 86 right, the new one got 87, and the AP got 93. Houston and Indiana went from misses to hits. Kentucky went the other way.</p>
-        <p>The new formula also ranked Tennessee before its win over Arkansas. That added one more game to the current comparison, bringing the total to 132.</p>
-        <table aria-label="Changed 2026 ranks after correcting the loss penalty">
-          <thead><tr><th scope="col">Team</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Notre Dame</th><td>7</td><td>6</td></tr>
-            <tr><th scope="row">Florida</th><td>6</td><td>7</td></tr>
-            <tr><th scope="row">Indiana</th><td>9</td><td>8</td></tr>
-            <tr><th scope="row">BYU</th><td>10</td><td>9</td></tr>
-            <tr><th scope="row">USC</th><td>8</td><td>10</td></tr>
-            <tr><th scope="row">Iowa</th><td>14</td><td>12</td></tr>
-            <tr><th scope="row">Alabama</th><td>15</td><td>14</td></tr>
-            <tr><th scope="row">Kentucky</th><td>12</td><td>15</td></tr>
-            <tr><th scope="row">UCLA</th><td>21</td><td>20</td></tr>
-            <tr><th scope="row">Ole Miss</th><td>20</td><td>21</td></tr>
-            <tr><th scope="row">Washington</th><td>24</td><td>22</td></tr>
-            <tr><th scope="row">Wisconsin</th><td>22</td><td>23</td></tr>
-            <tr><th scope="row">Oklahoma State</th><td>23</td><td>24</td></tr>
-            <tr><th scope="row">Houston</th><td>NR</td><td>25</td></tr>
-            <tr><th scope="row">Missouri</th><td>25</td><td>NR</td></tr>
-          </tbody>
-        </table>
-        <p class="caption">NR means outside the Top 25. <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/b771c6e/cfb_top25.csv">Original scores</a></p>
-      </details>
+      <p class="caption">Select a team for its weekly ranks and game log. Records count FBS matchups only. Opponent rating is the average strength of the teams played.</p>
       <dialog aria-label="Team details" id="profile-dialog">
         <form method="dialog"><button>Close</button></form>
         <div id="team-profile"></div>
@@ -106,27 +86,48 @@
     </section>
 
     <section id="history">
-      <div class="section-head">
-        <h2>Track record</h2>
-        <label>Season <select id="year">
-          <option value="2026">2026</option>
-          <option value="2025">2025</option>
-          <option value="">Both years</option>
-        </select></label>
+      <h2>Track record</h2>
+      <p>I want to know which team is stronger on a neutral field. My test is simple. Does my ranking put the eventual winner higher more often than the AP Poll does?</p>
+      <div class="study-filters">
+        <select aria-label="Evaluation period" id="year">
+          <option value="all">2015–2026</option>
+          <option value="history">Original 9 seasons</option>
+          <option value="development">Development</option>
+          <option value="validation">2023–2025</option>
+          <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
+          <option>2022</option><option>2021</option><option>2020</option><option>2019</option>
+          <option>2018</option><option>2017</option><option>2016</option><option>2015</option>
+        </select>
+        <select aria-label="Evaluation sample" id="subset">
+          <option value="primary">All AP decisions</option>
+          <option value="mutual">Both lists pick a side</option>
+          <option value="ranked">Two AP-ranked teams</option>
+          <option value="unranked">One AP-ranked team</option>
+          <option value="neutralSite">Neutral sites</option>
+        </select>
       </div>
-      <p>Can I rank the winner higher more often than the AP? I compare both lists with the following week’s results, game by game.</p>
-      <div id="comparison" aria-live="polite"></div>
-      <div id="explorer" hidden>
+      <div id="comparison" aria-live="polite">
+        <p>Across 1,879 games, the strength model scored 1,433 correct, the AP 1,417 and the wins-first model 1,388. Tied ratings get half credit.</p>
+      </div>
+      <details id="by-season">
+        <summary>Season by season</summary>
+        <p class="caption">Correct picks on every game the AP could order in Weeks 6–14. Select a year to inspect the games.</p>
+        <table aria-label="Season results">
+          <thead><tr><th>Year</th><th>Games</th><th>Strength</th><th>AP</th><th>Wins-first</th></tr></thead>
+          <tbody id="season-rows"></tbody>
+        </table>
+      </details>
+      <details id="matchups">
+        <summary>Game by game</summary>
         <div class="tools">
-          <label>Games <select id="sample">
+          <select id="sample" aria-label="Game result">
             <option value="split">Disagreements</option>
-            <option value="wins">Model got it right</option>
-            <option value="misses">Model misses</option>
-            <option value="ranked">Two model Top 25 teams</option>
-            <option value="single">One model Top 25 team</option>
-            <option value="both">Both favored a team</option>
-            <option value="all">All covered games</option>
-          </select></label>
+            <option value="won">Only strength was right</option>
+            <option value="lost">Only AP was right</option>
+            <option value="right">All model wins</option>
+            <option value="wrong">All model misses</option>
+            <option value="all">All games in sample</option>
+          </select>
           <input id="team-filter" type="search" aria-label="Filter results by team" placeholder="Search teams">
         </div>
         <div id="games"></div>
@@ -134,176 +135,52 @@
           <span id="count" role="status"></span>
           <button id="previous">Previous</button><button id="next">Next</button>
         </div>
-      </div>
-      <details>
-        <summary>Which games count?</summary>
-        <p>The comparison uses 2025 game weeks 6–10 and 2026 game weeks 6–15. For each game, the higher-ranked team is the one the list favors. Ranked teams outrank unranked teams. A tie or two unranked teams means no pick. Only games with a pick from both lists enter the head-to-head comparison and the one-team and two-team breakdown. The other filters also include games where just one list made a pick.</p>
-        <p>For 2025 I used the original rankings published before kickoff. I excluded ten games that kicked off before those rankings were published. The <a href="https://github.com/kaimorales/CFB-Ranking-Model/commit/a047b18">original Week 7 table</a> differs from the updated archive. For 2026 I rebuilt each Top 25 using only games through the previous week. The replay uses the corrected loss penalty. The 2025 archive keeps the original formula. The AP Poll is the one in effect before each game.</p>
-        <p>This checks how the rankings held up in later games. It doesn’t measure betting performance or account for injuries, home advantage in the upcoming game, or the size of the matchup. A few disagreements can swing the result.</p>
-        <p><a href="compareW6.html">Read my original 2025 notes</a> · <a href="history.json" download>Download game data</a></p>
+        <p class="caption">Ranks are from before kickoff. NR means outside the AP Top 25 or no prior FBS game for the model. Open a game for the box score.</p>
       </details>
+      <details>
+        <summary>What the comparison measures</summary>
+        <p>I replayed each regular season one week at a time. In Weeks 6–14, I froze the model after the previous week, then checked its order against the next results. A team ranked by the AP outranks a team outside its Top 25. I skip AP ties and games with two AP-unranked teams.</p>
+        <p>The main test uses every game the AP could order, even when neither team made my Top 25. “Both lists pick a side” requires at least one team in my Top 25 too. A team with no FBS results starts at zero and has no displayed rank. Equal model ratings earn half credit on the main test and make no pick in the two-list comparison. The test compares rankings directly, without adding a second home advantage for the upcoming game.</p>
+        <p>These are historical replays. The wins-first column applies the corrected 2026 rules to earlier seasons. The <a href="weeks.html">original archive</a> preserves the rankings I actually published.</p>
+      </details>
+      <p class="research-link"><a href="study.html">Read the model study</a> · <a href="data/games.csv" download>Download every game</a></p>
     </section>
 
-    <section id="methodology" aria-labelledby="method-title">
-      <h2 id="method-title">Methodology</h2>
-      <p class="method-intro">I built this ranking because reputation can carry a lot of weight in the polls. I wanted to see which teams had earned their spot. Every win earns points. Every loss costs points. What matters most is who you beat and how good they looked when you played them.</p>
+    <section id="methodology">
+      <h2>Methodology</h2>
+      <p>I started with a <a href="wins-first.html">wins-first ranking</a> that rewarded teams for beating ranked opponents. But a team can play well against a difficult schedule and lose more often. I wanted a measure of how strong each team is right now.</p>
+      <p>The new model starts each season from scratch. It uses only final scores, opponents and game locations. There are no poll inputs, conference bonuses or preseason rankings.</p>
 
-      <figure class="method-example">
-        <figcaption>
-          <h3>Why a three-point win beat a blowout</h3>
-          <p>Georgia won both games on the road. Alabama ranked five places higher in the Coaches Poll, and the margin bonus stops at 14. That made the close win worth more.</p>
-        </figcaption>
-        <div class="method-games">
-          <div><span>2026 road wins</span><span>Score</span><span>Value</span></div>
-          <div><a href="https://www.espn.com/college-football/game/_/gameId/401856712">at No. 7 Alabama</a><span>20–17</span><strong>+2.369</strong></div>
-          <div><a href="https://www.espn.com/college-football/game/_/gameId/401856741">at No. 12 Ole Miss</a><span>42–7</span><strong>+2.119</strong></div>
-        </div>
-      </figure>
-
-      <div class="method-step">
-        <div>
-          <h3>Who did you play?</h3>
-          <p>I use the AFCA Coaches Poll in effect at kickoff. An upset still counts if the opponent drops out later. The preseason poll covers the opening weekends. Teams tied at No. 25 both count as ranked.</p>
-          <p>Rank \(r\) supplies 80% of opponent quality \(Q\). The other 20% comes from poll points \(p\) relative to the leader’s total \(p_{\max}\).</p>
-        </div>
-        <div class="method-math">
-          \[
-            \begin{aligned}
-              q_r &= 1-\frac{r-1}{24} \\[6pt]
-              Q &= 0.8\,q_r+0.2\,\frac{p}{p_{\max}}
-            \end{aligned}
-          \]
-          <p>Alabama had 1,483 points to the leader’s 1,806. At No. 7, its rank quality was 0.75 and its combined quality was 0.764.</p>
-        </div>
+      <h3>What was the margin on a neutral field?</h3>
+      <p>I subtract three points from the home team’s margin, add three for the road team and leave neutral games alone. For Georgia’s 20–17 road win at Alabama, that gives Georgia a six-point margin.</p>
+      <div class="method-math">
+        \[m_g = \text{points for} - \text{points against} - H_g\]
+        \[H_g=\begin{cases}3 & \text{home}\\0 & \text{neutral}\\-3 & \text{away}\end{cases}\]
       </div>
+      <h3>How much does a blowout count?</h3>
+      <p>A close game keeps nearly its full margin. As the lead grows, each extra point tells us less. The adjusted margin approaches 28 points in either direction.</p>
+      <div class="method-math">\[y_g=28\tanh\left(\frac{m_g}{28}\right)\]</div>
+      <p>Georgia’s six points become 5.91. Its 35-point road win at Ole Miss becomes 24.52. Opponent strength comes next.</p>
 
-      <div class="method-step">
-        <div>
-          <h3>Outside the Top 25</h3>
-          <p>Unranked opponents get \(q_r=0\). For 2026, I use their FBS win rate \(w\) through the week of the game, pulled halfway toward .500. In the original model, a season-long Simple Rating System (SRS) rating takes priority when available.</p>
-        </div>
-        <div class="method-math">
-          \[ Q_{\mathrm{2026}} = 0.25 + 0.50\,w \]
-          \[ Q_{\mathrm{SRS}} = \frac{\mathrm{SRS}-\min(\mathrm{SRS})}{\max(\mathrm{SRS})-\min(\mathrm{SRS})} \]
-          <p>The SRS range spans FBS teams. If every rating is equal, use 0.50.</p>
-        </div>
+      <h3>How strong were the opponents?</h3>
+      <p>I fit all teams together. For each game the difference between two ratings should come close to the adjusted margin. The model minimizes the sum of those squared errors, plus a penalty that pulls ratings toward zero when we have little evidence.</p>
+      <div class="method-math">
+        \[\min_R\;\sum_{g=(i,j)}(R_i-R_j-y_g)^2+3\sum_i R_i^2\]
       </div>
+      <p>Each matchup appears once. The same calculation can be written for a single team. Add its adjusted margins to the ratings of the teams it played, then divide by the number of games plus three.</p>
+      <div class="method-math">
+        \[R_i=\frac{\sum_{g\in i}(y_{ig}+R_{\mathrm{opp}(g)})}{n_i+3}\]
+      </div>
+      <p>Georgia played 12 FBS games in 2026. Its adjusted margins totaled 211.76 and its opponents’ ratings totaled 33.58.</p>
+      <div class="method-math">\[R_{\mathrm{Georgia}}=\frac{211.76+33.58}{12+3}=16.36\]</div>
+      <p>Zero represents an average FBS team. A rating gap is in adjusted points, so it won’t translate directly into a betting spread. Each weekly snapshot uses only results available through that week. Opponent ratings can change as we learn more.</p>
 
-      <div class="method-step">
-        <div>
-          <h3>Location and margin</h3>
-          <p>The location factor \(L\) applies to both sides. A road win earns more than a home win. A road loss also costs more.</p>
-          <p>Cap the absolute scoring margin \(m\) at 14. Every point up to the cap adds 0.8% to a win. A close loss gets a 1% discount for every point below the cap. A one-point loss costs 87% of the full penalty, a seven-point loss costs 93%, and a loss by 14 or more costs the full amount.</p>
-        </div>
-        <div class="method-math">
-          \[
-            L=\begin{cases}
-              1.040 & \text{road}\\
-              1.000 & \text{neutral}\\
-              0.985 & \text{home}
-            \end{cases}
-          \]
-          \[
-            \begin{aligned}
-              m' &= \min(m,14) \\
-              M_W &= 1+0.008\,m' \\
-              M_L &= \max(0.70,1-0.01(14-m'))
-            \end{aligned}
-          \]
-        </div>
-      </div>
-
-      <div class="method-step">
-        <div>
-          <h3>Ranked wins and conference tiers</h3>
-          <p>Beating No. 1 increases the win value by 70% on top of opponent quality. Losing to No. 1 cuts the penalty by 40%. Both adjustments taper to zero at No. 25.</p>
-          <p>Conference factors apply only to unranked teams. A Power Four win earns more, and a loss outside that group costs more. I group Notre Dame with the SEC, Big Ten, ACC and Big 12. Other independents and Group of Five teams fall in the last tier.</p>
-        </div>
-        <div class="method-math">
-          \[
-            \begin{aligned}
-              B_W &= 1+0.70\,q_r\\
-              D_L &= 1-0.40\,q_r
-            \end{aligned}
-          \]
-          \[
-            (s,k)=\begin{cases}
-              (1,1) & \text{ranked}\\
-              (0.85,1.05) & \text{unranked P4}\\
-              (0.40,1.30) & \text{other}
-            \end{cases}
-          \]
-          <p>\(s\) scales wins and \(k\) scales losses.</p>
-        </div>
-      </div>
-
-      <div class="method-step">
-        <div>
-          <h3>What each game is worth</h3>
-          <p>I score the game once for each team. The winner gets the win boost \(B_W\). The loser gets the loss discount \(D_L\). Their points can differ because they faced different opponents.</p>
-          <p>At Alabama, Georgia got a 1.04 road factor, a 1.024 margin factor and a 1.525 ranked-win boost. With no conference adjustment, those three factors turned a base of 1.459 into 2.369 points.</p>
-        </div>
-        <div class="method-math">
-          \[
-            \begin{aligned}
-              V_W &= (1+0.60\,Q)\,L\,M_W\,s\,B_W\\[3pt]
-              V_L &= -(0.90+0.30\,Q)\,L\,M_L\,k\,D_L
-            \end{aligned}
-          \]
-          <p>The code also handles a tie with \(V_T=0.30(1+0.40\,Q)L\).</p>
-        </div>
-      </div>
-
-      <div class="method-step">
-        <div>
-          <h3>From game values to a season</h3>
-          <p>Sum the game values, then multiply by strength of schedule \(S\), based on mean opponent quality \(\bar Q\). Each unranked win after the first multiplies the entire subtotal by 0.93. That includes points earned against ranked teams.</p>
-          <p>Finally, add a bonus \(K\) for \(R\) ranked wins. Its size depends on \(\bar Q_R\), the average quality of the ranked teams beaten. With no ranked wins and a schedule below 0.55, multiply the final score by 0.90.</p>
-        </div>
-        <div class="method-math">
-          \[
-            \begin{aligned}
-              S &= 0.50+1.10\,\bar Q\\
-              d(n) &= 0.93^{\max(0,n-1)}\\
-              K &= 0.30\,R\,(0.70+0.30\,\bar Q_R)
-            \end{aligned}
-          \]
-          \[
-            C=\begin{cases}
-              0.90 & R=0 \text{ and } \bar Q<0.55\\
-              1 & \text{otherwise}
-            \end{cases}
-          \]
-          <p>\(n\) counts unranked wins. With no ranked wins, \(K=0\).</p>
-        </div>
-      </div>
-
-      <div class="method-final">
-        <h3>The final score</h3>
-        <div class="method-math">
-          \[
-            \mathrm{WinsScore} = C\left[S\,d(n)\sum_g V_g + K\right]
-          \]
-        </div>
-        <p>Georgia’s 12 FBS games totaled 15.209 points. Its schedule multiplier was 0.992, six unranked wins gave a multiplier of 0.696, and five ranked wins added 1.267. Using full precision, Georgia finished first with <strong>11.759</strong>.</p>
-        <p>Scores sort from highest to lowest. Higher average opponent quality breaks ties. The table rounds only after sorting.</p>
-      </div>
-
-      <div class="method-step method-sources">
-        <div>
-          <h3>What counts</h3>
-          <p>The 2026 table includes 775 FBS matchups from August 29 through Army–Navy on December 12. Conference championships count. Games against FCS teams, bowls and the College Football Playoff are excluded.</p>
-          <p>The ranking measures results. The Coaches Poll can still reflect reputation, and the weights are judgment calls. AP votes never enter the score. I use <a href="#history">next week’s results</a> to test how well the rankings hold up.</p>
-        </div>
-        <div>
-          <h3>Reproduce the rankings</h3>
-          <p>The 2026 run uses ESPN’s <a href="https://www.espn.com/college-football/scoreboard">scores</a>, <a href="https://www.espn.com/college-football/standings">FBS conferences</a> and <a href="https://www.espn.com/college-football/rankings">Coaches Poll</a>. The original CollegeFootballData pipeline also pulled SRS. Compare scores within a season because the inputs changed.</p>
-          <p>The <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/model.py">model</a> uses Python and pandas. The original API client uses cfbd, python-dotenv and Certifi. Follow the <a href="https://github.com/kaimorales/CFB-Ranking-Model#readme">run instructions</a> or download the <a href="cfb_top25.csv">full-precision CSV</a>.</p>
-        </div>
-      </div>
+      <h3>What counts</h3>
+      <p>Only completed regular-season games between FBS teams count, including conference championships. Bowls, playoff games and FCS opponents are excluded. Final standings include the last regular-season week even when it falls outside the evaluation window.</p>
+      <p>Game data and comparison polls come from <a href="https://www.espn.com/college-football/scoreboard">ESPN</a>. The <a href="https://github.com/kaimorales/CFB-Ranking-Model">code and inputs</a> are public.</p>
     </section>
     <footer>
-      <span>Wins-First CFB Top 25 by <a href="https://kmurakami.com/">Kai Morales</a></span>
+      <span>CFB Rank by <a href="https://kmurakami.com/">Kai Morales</a></span>
       <a href="#top">Back to top</a>
     </footer>
   </main>
