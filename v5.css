@@ -1,0 +1,60 @@
+#field { margin-top:2rem; }
+#field h2, #duel h2 { margin:0; }
+#coverage { margin-top:.5rem; }
+#field table { margin:.8rem 0 0; }
+.study .field-table :is(th,td):first-child { width:2.3rem; }
+.study .field-table :is(th,td):nth-child(2) { text-align:left; padding-left:0; }
+.field-table :is(th,td):last-child { width:35%; padding-left:1.2rem; }
+.field-table [data-team] { font-size:.935rem; }
+.field-table canvas { width:100%; height:13px; display:block; cursor:crosshair; border-radius:2px; }
+.field-table td:nth-child(3) { white-space:nowrap; }
+#field .notes { margin-bottom:.65rem; }
+#more { text-underline-offset:.22em; }
+#field .notes button:hover { text-decoration:underline; }
+#duel { scroll-margin-top:1.25rem; }
+#duel h3 { margin-bottom:.35rem; }
+#duel details[open] { padding-bottom:1rem; }
+#duel .examples { font-size:.875rem; margin-top:1rem; }
+#duel #counter { margin-top:.6rem; }
+#duel .odds { background:#b1735b; }
+#density svg { display:block; width:100%; overflow:visible; }
+#density text { font:12px var(--mono); fill:var(--muted); }
+#density .bins rect:hover { opacity:.65; }
+#actual { margin:1rem 0 0; }
+#matrix { display:grid; grid-template-columns:repeat(16,1fr); gap:3px; margin:1rem 0; }
+#matrix button { aspect-ratio:1; border-radius:.15rem; font: .72rem var(--mono); }
+#matrix button:hover { outline:1px solid var(--ink); }
+#matrix .flip { box-shadow:inset 0 0 0 2px var(--ink); }
+#matrix button:disabled { cursor:auto; }
+#matrix .selected { outline:2px solid var(--ink); }
+#bracket { margin-top:2.5rem; }
+#replay .tools { margin:1rem 0; flex-wrap:wrap; gap:.5rem; }
+#replay input { min-width:0; flex:1 1 9rem; }
+#replay select { margin:0; }
+#results thead th { z-index:1; }
+#results figure { margin-top:1.3rem; }
+#results :is(td,th):first-child { line-height:1.4; }
+#results td { white-space:nowrap; }
+#field .period { align-items:center; }
+@media(max-width:36rem) {
+  .field-table :is(th,td):last-child { width:28%; padding-left:.6rem; }
+  .study .field-table :is(th,td):first-child { width:1.65rem; }
+  .field-table [data-team] { font-size:.85rem; gap:.4rem; }
+  .field-table img { width:1.2rem; height:1.2rem; }
+  #field .period { gap:.45rem; }
+  #field .period select { font-size:.8rem; }
+  #field h2 { font-size:1.1rem; }
+  #matrix { grid-template-columns:repeat(10,1fr); }
+  #replay input { flex-basis:100%; }
+  #replay select { font-size:.78rem; }
+  #results :is(th,td) { font-size:.77rem; padding-left:.16rem; }
+  #density text { font-size:16px; }
+}
+@media(max-width:23rem) {
+  .field-table :is(th,td):last-child { width:26%; padding-left:.3rem; }
+  .study .field-table :is(th,td):first-child { width:1.3rem; }
+  .field-table [data-team], .field-table thead th { font-size:.75rem; }
+  #results :is(th,td) { font-size:.68rem; }
+  #matrix { grid-template-columns:repeat(9,1fr); }
+  #replay select { padding:.4rem .15rem; }
+}

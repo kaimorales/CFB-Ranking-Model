@@ -2,6 +2,10 @@
 
 Weekly college football strength ratings for 2015–2026. GitHub Pages serves the static files on main. The [study](https://cfbrank.org/study.html) compares each week's rankings with later game results. The [original wins-first model](https://cfbrank.org/wins-first.html) and [2025 archive](https://cfbrank.org/weeks.html) are still available.
 
+## Experimental v5
+
+The [neutral round robin](https://cfbrank.org/v5.html) plays every FBS pairing, shows a score distribution for any matchup and calculates title odds for a custom 12-team field. Run `python -m v5.replay` for the [study and controls](v5/README.md). The [2027 procedure](v5/forward.md) preserves V5 alongside the three previous models.
+
 ## Experimental v4
 
 The [matchup explorer](https://cfbrank.org/v4.html) adds player history, recruiting grades and situational play performance. Run `python -m v4.replay` after installing the packages below to reproduce the [study](v4/README.md). The [manual 2027 procedure](v4/forward.md) keeps all three submissions separate.

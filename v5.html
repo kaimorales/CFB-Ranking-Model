@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everyone plays everyone — CFB Rank V5</title>
+  <meta name="description" content="A college football round robin on a neutral field. Compare every pair of FBS teams, explore scoring odds and run a 12-team playoff.">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <link rel="stylesheet" href="v4.css">
+  <link rel="stylesheet" href="v5.css">
+  <link rel="stylesheet" href="v5-bracket.css">
+  <script defer src="v5-sim.js"></script>
+  <script defer src="v5-game.js"></script>
+  <script defer src="v5-bracket.js"></script>
+  <script defer src="v5.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="study" id="top">
+    <a class="back" href="./">← College football Top 25</a>
+    <div class="title"><h1>Everyone plays everyone</h1><span class="caption">V5 experiment</span></div>
+    <p class="meta">What if every FBS team played every other team on a neutral field? I ranked them by the wins they’d expect over 12 games against that field.</p>
+    <nav aria-label="Explore"><a href="#duel">Matchups</a><a href="#bracket">Playoff</a><a href="#results">Results</a><a href="#replay">Replays</a><a href="#methodology">Formula</a></nav>
+
+    <section id="field">
+      <div class="section-head"><h2>Top 25</h2>
+        <div class="period"><select id="year" aria-label="Season"></select><select id="week" aria-label="Rating cutoff"></select></div>
+      </div>
+      <p class="caption" role="status" id="coverage">Loading the field…</p>
+      <table class="field-table" aria-label="Round-robin standings">
+        <thead><tr><th>#</th><th>Team</th><th>Wins / 12</th><th>vs. the field</th></tr></thead>
+        <tbody id="teams"></tbody>
+      </table>
+      <div class="notes"><button id="more" aria-expanded="false">Show all teams</button><a href="data/v5/ratings.csv" download>Weekly CSV</a></div>
+      <p class="caption">Opponents run from strongest to weakest, left to right. Green favors the team in that row, rust favors its opponent. Select a team to compare it with the field.</p>
+    </section>
+
+    <section id="duel">
+      <div class="section-head"><h2>Head to head</h2><a href="#field" id="period" class="caption">Change week</a></div>
+      <div class="pair">
+        <div><img id="aLogo" width="52" height="52" alt=""><select id="a" aria-label="First team"></select><span id="aRank"></span></div>
+        <span class="caption">vs.</span>
+        <div><img id="bLogo" width="52" height="52" alt=""><select id="b" aria-label="Second team"></select><span id="bRank"></span></div>
+      </div>
+      <div id="prediction" role="status"></div>
+      <div class="odds" aria-hidden="true"><i id="prob"></i></div>
+      <div class="section-head caption" id="chance"></div>
+      <div class="controls">
+        <select id="venue" aria-label="Venue"><option value="0">Neutral site</option><option value="3">First team home</option><option value="-3">Second team home</option></select>
+        <label><input type="checkbox" id="effects" checked> Matchup effects</label>
+      </div>
+      <p id="counter" class="caption"></p>
+      <p id="actual" hidden></p>
+      <h3>How close would it be?</h3>
+      <div id="density"></div>
+      <p id="close" class="caption"></p>
+      <details>
+        <summary>How the matchup moves the line</summary>
+        <div id="difference"></div>
+        <p class="caption">Positive values favor the first team. Switch off matchup effects to keep the basic rating difference and home field. The scoring distribution still reflects pace and volatility.</p>
+      </details>
+      <details id="opponents">
+        <summary>Find a difficult opponent</summary>
+        <p class="caption">Every neutral matchup, arranged by opponent rank. Select a square to load the game above. Outlined squares mark games where the lower-ranked team is favored.</p>
+        <div id="matrix"></div>
+        <p class="caption" id="opponent-label" aria-live="polite"></p>
+      </details>
+      <p class="examples"><a href="v5.html?year=2026&amp;week=15&amp;a=Texas&amp;b=Miami#duel">Texas vs. Miami</a> · <a href="v5.html?year=2026&amp;week=15&amp;a=Pittsburgh&amp;b=West+Virginia#duel">Pitt vs. West Virginia</a></p>
+    </section>
+    <section id="bracket"></section>
+
+    <section id="results">
+      <h2>How did the rankings do?</h2>
+      <p>Over 12 seasons, V5 put the winner higher in <strong>77.4%</strong> of the games the AP could order. The AP got <strong>75.4%</strong>. When the two rankings disagreed, V5 went 114–76.</p>
+      <table aria-label="Correct picks from the rankings">
+        <thead><tr><th>AP sample</th><th>Games</th><th>V5</th><th>V4</th><th>V3</th><th>AP</th></tr></thead>
+        <tbody>
+          <tr><th>2015–26</th><td>1,879</td><td>1,455</td><td>1,448</td><td>1,449</td><td>1,417</td></tr>
+          <tr><th>2019–26</th><td>1,250</td><td>960</td><td>957</td><td>957</td><td>951</td></tr>
+          <tr><th>2023–26</th><td>641</td><td>502</td><td>494</td><td>501</td><td>488</td></tr>
+          <tr><th>2026</th><td>159</td><td>118</td><td>116</td><td>116</td><td>116</td></tr>
+          <tr><th>Both lists</th><td>1,506</td><td>1,194</td><td>1,184</td><td>1,191</td><td>1,159</td></tr>
+          <tr><th>Two ranked</th><td>352</td><td>249</td><td>240</td><td>247</td><td>222</td></tr>
+          <tr><th>One ranked</th><td>1,527</td><td>1,206</td><td>1,208</td><td>1,202</td><td>1,195</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">“Both lists” requires a team in the V5 Top 25 and an AP preference. “Two ranked” and “One ranked” refer to AP ranks alone.</p>
+      <p>Between two AP-ranked teams, V5 got 70.7% right against 63.1% for AP. They disagreed 87 times. V5 won 57 of them.</p>
+      <figure>
+        <figcaption>Extra correct ranking picks over AP</figcaption>
+        <div id="season-chart"></div>
+        <p class="caption">Right favors V5. Left favors AP. The first four seasons account for 29 of the 38 extra winners.</p>
+      </figure>
+      <p>My target was three percentage points. V5 led in nine of twelve seasons. The overall lead was 2.02 points, with a 95% interval from +0.28 to +3.60 after resampling whole seasons 20,000 times. For the smaller two-ranked sample, the gap was +7.67 points with an interval from +2.69 to +12.40.</p>
+      <p>Venue still matters. In disagreements, the team V5 preferred went 74–37 at home, 33–36 away and 7–3 on neutral fields. That’s a reason to be careful about interpreting the lead as evidence of neutral-field strength.</p>
+      <h3>Did playing everyone help?</h3>
+      <p>I ran 1,027,483 neutral pairings across 120 weekly and final snapshots. A simpler version that sorts the underlying team ratings directly got <strong>four more</strong> AP comparisons right than the full round robin.</p>
+      <table aria-label="Control comparisons">
+        <thead><tr><th>Method</th><th>Of 1,879</th><th>Of 5,660</th></tr></thead>
+        <tbody>
+          <tr><th>Starting blend</th><td>1,456</td><td>4,033</td></tr>
+          <tr><th>Underlying team rating</th><td>1,459</td><td>4,056</td></tr>
+          <tr><th>Round robin without interactions</th><td>1,454</td><td>4,047</td></tr>
+          <tr><th>V5 round robin</th><td>1,455</td><td>4,050</td></tr>
+          <tr><th>Direct neutral matchup</th><td>1,456</td><td>4,059</td></tr>
+        </tbody>
+      </table>
+      <p>The four interaction terms changed just one ranking decision in the AP sample. Before the <a href="v5.html?year=2018&amp;week=12&amp;a=Washington&amp;b=Washington+State&amp;venue=-3#duel">2018 Apple Cup</a>, they moved Washington just ahead of Washington State. Washington won 28–15. The direct forecast still favored Washington State at home.</p>
+      <p>Across every FBS game in the test weeks, the direct neutral pick differed from the ranking 43 times and went 26–17. For actual venues I added three points to the home team. V5 got 4,087 winners right, ahead of V3’s 4,068 and behind V4’s 4,098.</p>
+      <details>
+        <summary>Forecast error and uncertainty</summary>
+        <p>The venue-adjusted margin missed by 12.63 points on average for V5, 12.62 for V4 and 12.69 for V3. Favorites given at least a 90% chance won 759 of 818 games, or 92.8%, against an average forecast of 94.8%.</p>
+        <p>The ranking advantage over V4 was 0.37 points with an interval of −0.27 to +1.01. I saw the past seasons while building earlier versions. These intervals capture variation across seasons and don’t correct for trying multiple models or subsets. A future test needs predictions published before kickoff.</p>
+      </details>
+    </section>
+
+    <section id="replay">
+      <h2>Replay the picks</h2>
+      <p>Select a game for the pregame ratings and forecast. Ranks are V5’s. The final score lists the away team first.</p>
+      <div class="tools">
+        <select id="gy" aria-label="Replay season"><option value="">All seasons</option></select>
+        <select id="gf" aria-label="Games">
+          <option value="ap">V5 and AP disagreed</option><option value="ranked">Two ranked, disagreed</option>
+          <option value="reversal">Matchup vs. ranking</option><option value="hit">Only V5 right vs. AP</option><option value="miss">Only AP right vs. V5</option><option value="all">All FBS games</option>
+        </select>
+        <input id="find" type="search" aria-label="Search teams" placeholder="Search teams">
+      </div>
+      <div id="log"></div>
+      <div class="pages"><span id="count" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+    </section>
+    <section id="methodology">
+      <h2>How the model works</h2>
+      <p>Start with Texas and Miami. Texas is fourth in the final 2026 round robin. Miami is sixth. Against the entire field, Texas has a small edge. Put them on the same field and Miami has a 51.3% chance of winning.</p>
+      <h3>What changes from opponent to opponent?</h3>
+      <p>I start halfway between <a href="v3.html">V3</a> and the version of <a href="v4.html">V4</a> without individual player histories. I chose that blend after seeing V4’s results. It retains the recruiting grades from an August 2026 archive, so earlier grades may contain later revisions.</p>
+      <p>I estimate each offense and defense together, adjusting for opponents. A run-heavy offense faces a different problem against a defense that stops the run better than the pass. Three other terms capture pass protection against pressure, explosive plays against big-play prevention and strength against opponent pace. Kicking and field position contribute to the team rating.</p>
+      <div class="method-math">\[m_{ij}=R_i-R_j+I(i,j)-I(j,i)\]</div>
+      <p>The ratings and matchup terms predict a neutral scoring margin. A separate fit predicts total points. I start 2015 with fixed coefficients. From 2016 onward, I fit both using games from earlier seasons only. Each season starts with fixed weights and each week updates the team profiles using earlier weeks.</p>
+      <h3>What does a simulated game mean?</h3>
+      <p>Each possession scores zero, three or seven. The teams share a projected drive count. At 11.4 drives, for example, both teams get 11 drives with 60% probability and 12 otherwise. I combine the score probabilities for every possession and split regulation ties evenly. The calculation is exact for this simplified game. Real drives depend on the score, clock and previous possessions.</p>
+      <div class="method-math">\[W_i=\frac{12}{N-1}\sum_{j\ne i}P(i\text{ beats }j)\]</div>
+      <p>Every team plays every other team once. The result is scaled to 12 games. The field averages exactly six wins. Using the same pool including a 50% game against a copy of yourself would give the same order.</p>
+      <h3>What counts?</h3>
+      <p>Only completed regular-season FBS matchups count, including conference championships. No bowls or playoff results enter the model. The ranking test uses Weeks 6–14. An AP-ranked team outranks an unranked opponent. I skip AP ties and games between two unranked teams for the AP comparison only.</p>
+      <p>ESPN supplies results and polls. The rushing and passing inputs cover 8,542 of 8,659 games. Special teams cover 8,546. Missing measurements leave the game in the score data. Play data adapted from <a href="https://github.com/sportsdataverse/sportsdataverse-data">SportsDataverse</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p><a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/495adff/v5/PROTOCOL.md">Test plan</a> · <a href="https://github.com/kaimorales/CFB-Ranking-Model/tree/main/v5">Reproduce the study</a> · <a href="data/v5/games.csv" download>Games</a> · <a href="data/v5/report.json">Results</a></p>
+    </section>
+    <footer><a href="./">Official rankings</a><a href="#top">Back to top</a></footer>
+  </main>
+</body>
+</html>

@@ -3,3 +3,4 @@ cfbd==5.34.4
 python-dotenv==1.2.5
 certifi
 numpy==2.6.0
+pyarrow==27.0.0
