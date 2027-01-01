@@ -14,3 +14,7 @@ Treat each earlier game's archived pregame spread as a measurement of the streng
 - Use the 2015–26 regular-season Weeks 6–14 archive. Verify IDs, AP decisions and V6 order. Test the full 5,660 FBS games separately. Rank the final field through the last regular-season game including conference championships, without bowls or playoffs. No FCS games. V2 remains official.
 
 The archive has been reused and updated. The line is historical and lacks independently verified timestamps. Use past lines only after a full week has ended. Treat results as retrospective and require publicly time-stamped submissions for future validation.
+
+## Secondary benchmarks added before scoring
+
+The historical ESPN FPI archive is available. Test the previous week's power rating alone and a 50/50 blend with V7 as additional benchmarks, subject to a chronology and coverage audit. They do not change the ranking or enter the 2027 submission. Use neutral point gaps for ordering. Use an extra three points for the host in forecasts. All probability conversions here use a fixed Gaussian residual standard deviation of 15 points. The blind model has no anchor except a common zero, the no-update control keeps V6 as its anchor, and V7 also advances old expectations by the accumulated surprises. Exact constants and formulas are in model.py.

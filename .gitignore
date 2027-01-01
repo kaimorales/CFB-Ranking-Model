@@ -2,3 +2,6 @@
 .env
 __pycache__/
 cfbd_top25.csv
+
+# Private historical line extracts and pregame evidence
+data/lines/
