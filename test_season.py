@@ -1,0 +1,61 @@
+import csv
+from pathlib import Path
+import unittest
+
+import pandas as pd
+
+from model import coaches_maps, score_season
+from season import game_rows, poll_table
+
+
+def game(complete=True, neutral=False):
+    competitors = [
+        dict(id="1", score="30", homeAway="away"),
+        dict(id="2", score="13", homeAway="home"),
+    ]
+    return dict(status={"type": {"completed": complete}},
+                competitions=[dict(neutralSite=neutral, competitors=competitors)])
+
+
+class SeasonTests(unittest.TestCase):
+    teams = {"1": "A", "2": "B"}
+
+    def test_only_completed_fbs_games(self):
+        self.assertEqual(game_rows(game(False), self.teams, 1), [])
+        self.assertEqual(game_rows(game(), {"1": "A"}, 1), [])
+        away, home = game_rows(game(), self.teams, 1)
+        self.assertEqual((away["loc"], home["loc"]), ("A", "H"))
+        self.assertEqual((away["result"], home["result"]), ("W", "L"))
+        self.assertEqual(away["margin"], 17)
+        self.assertEqual([r["loc"] for r in game_rows(game(neutral=True), self.teams, 16)], ["N", "N"])
+
+    def test_tied_poll(self):
+        teams = {str(i): f"Team {i}" for i in range(1, 27)}
+        ranks = [{"team": {"$ref": f"https://example.org/teams/{i}?lang=en"},
+                  "points": 100 - int(i), "current": min(int(i), 25)} for i in teams]
+        df = poll_table({"name": "AFCA Coaches Poll", "ranks": ranks}, teams)
+        self.assertEqual(len(df[df["rank"] == 25]), 2)
+
+    def test_week_specific_quality_and_postseason(self):
+        rows = game_rows(game(), self.teams, 1) + game_rows(game(neutral=True), self.teams, 16)
+        poll = pd.DataFrame([dict(team="B", rank=1, points=100)])
+        maps = coaches_maps({16: poll}, {"a", "b"})
+        result = score_season(pd.DataFrame(rows), {"A": "SEC", "B": "ACC"}, maps, {})
+        first = result.iloc[0]
+        self.assertEqual((first.team, first.RankedWins, first.UnrankedWins), ("A", 1, 1))
+        self.assertAlmostEqual(first.AvgOppQ, (0.25 + 1) / 2)
+        regular = 1.15 * 1.04 * 1.112 * 0.85
+        bowl = 1.6 * 1.112 * 1.7
+        self.assertAlmostEqual(first.WinsScore, (regular + bowl) * (0.5 + 1.1 * 0.625) + 0.30)
+
+    def test_published_tables(self):
+        for page, directory in [("index.html", "cfb_top25.csv"), ("weeks.html", "archive/*.csv")]:
+            html = Path(page).read_text()
+            for path in Path(".").glob(directory):
+                with path.open() as file:
+                    rows = list(csv.DictReader(file))
+                self.assertEqual(len(rows), 25)
+                self.assertIn(f'href="{path}"', html)
+                self.assertEqual([int(row["Rank"]) for row in rows], list(range(1, 26)))
+                scores = [float(row["WinsScore"]) for row in rows]
+                self.assertEqual(scores, sorted(scores, reverse=True))

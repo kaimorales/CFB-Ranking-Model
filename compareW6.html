@@ -1,173 +1,101 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Compare (Weeks 6–7) — cfbrank.org</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Biggest weekly wins (and one miss) of the Wins-First model vs the AP Top-25." />
-  <style>
-    :root {
-      --bg:#ffffff; --ink:#111; --muted:#555; --rule:#e6e6e6; --accent:#0b5fff;
-      --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-      --sans: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
-      --maxw: 920px;
-      --good:#0a7a20; --bad:#a52222; --chip:#f4f7ff; --chipbd:#dfe7ff; --chipfg:#183a9e;
-    }
-    html,body{background:var(--bg);color:var(--ink);margin:0;padding:0}
-    body{font-family:var(--sans);line-height:1.6}
-    header,footer{border-bottom:1px solid var(--rule)}
-    footer{border-top:1px solid var(--rule);border-bottom:0}
-    .container{max-width:var(--maxw);margin:0 auto;padding:24px 16px}
-    h1,h2,h3{line-height:1.25;margin:0.6em 0 0.3em}
-    h1{font-size:1.9rem}
-    h2{font-size:1.35rem;margin-top:1.25rem}
-    h3{font-size:1.12rem;margin-top:1rem}
-    p{margin:0.5rem 0}
-    .muted{color:var(--muted)}
-    .pill{display:inline-block;background:var(--chip);color:var(--chipfg);border:1px solid var(--chipbd);border-radius:999px;padding:2px 10px;font-size:.85rem}
-    .rule{height:1px;background:var(--rule);border:0;margin:1.25rem 0}
-    a{color:var(--accent);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .back{font-size:.95rem}
-    .tagline{font-weight:600;margin-top:.4rem}
-    .tagline small{display:block;color:var(--muted);font-weight:500}
-
-    /* Week cards */
-    .weeks{display:grid;grid-template-columns:1fr;gap:16px;margin-top:12px}
-    @media(min-width:840px){.weeks{grid-template-columns:1fr 1fr}}
-    .card{border:1px solid var(--rule);border-radius:14px;padding:16px}
-    .card h2{display:flex;align-items:center;gap:8px;margin-top:0}
-    .badge{font-size:.78rem;border:1px solid var(--rule);padding:2px 8px;border-radius:999px}
-    .good{color:var(--good)}
-    .bad{color:var(--bad)}
-    ul.tight{padding-left:1.1rem;margin:0.35rem 0}
-    ul.tight li{margin:0.2rem 0}
-
-    /* Mini list layout */
-    .cols{display:grid;grid-template-columns:1fr;gap:12px}
-    @media(min-width:560px){.cols{grid-template-columns:1fr 1fr}}
-
-    /* Footer */
-    .footnote{font-size:.9rem;color:var(--muted)}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model vs. AP Poll — CFB Rank</title>
+  <meta name="description" content="Weekly wins and misses comparing the model with the 2025 AP Poll.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="pill">Wins‑First CFB Top‑25</div>
-      <h1>Model vs AP — Biggest Weekly Wins & Misses</h1>
-      <p class="tagline">Ranks reality, not predictions. <small>Not a prediction model — correlations with AP reflect evaluation differences, not inputs.</small></p>
-      <p class="back"><a href="index.html">← Back to current rankings</a> · <a href="#wk6">Week 6</a> · <a href="#wk7">Week 7</a></p>
-    </div>
-  </header>
-
-  <main class="container">
-    <p class="muted">Each week, I log the model’s clearest <strong>calls it got right</strong> vs the AP, plus <em>one honest miss</em>.</p>
-
-    <div class="weeks">
-      <!-- WEEK 6 CARD -->
-      <section id="wk6" class="card" aria-labelledby="w6h">
-        <h2 id="w6h">Week 6 <span class="badge">Highlights</span></h2>
-        <div class="cols">
-          <div>
-            <h3 class="good">Model Wins</h3>
-            <ul class="tight">
-              <li><strong>Texas LOST @ Florida</strong> — upset by AP‑unranked Florida. <em>Direct contradiction:</em> AP had Texas ranked, I did not. <br/>
-                <small>AP (Texas): <strong>#9</strong>; AP (Florida): <strong>NR</strong> · <span class="muted">My:</span> <strong>Texas NR</strong></small>
-              </li>
-              <li><strong>Penn State LOST @ UCLA</strong> — upset by AP‑unranked UCLA. <em>Direct contradiction:</em> AP had PSU ranked, I did not. <br/>
-                <small>AP (Penn State): <strong>#7</strong>; AP (UCLA): <strong>NR</strong> · <span class="muted">My:</span> <strong>Penn State NR</strong></small>
-              </li>
-              <li><strong>Memphis WON vs Tulsa</strong> — AP left them out; I had them in and they dominated. <br/>
-                <small>AP (Memphis): <strong>NR</strong> · <span class="muted">My:</span> <strong>#25</strong></small>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="bad">One Miss</h3>
-            <ul class="tight">
-              <li><strong>Oregon</strong> — I was more conservative than AP (Top‑3 vs #6); subsequent performance suggested narrowing that gap. <br/>
-                <small>AP: <strong>#3</strong> vs <span class="muted">My:</span> <strong>#6</strong></small>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- WEEK 7 CARD -->
-      <section id="wk7" class="card" aria-labelledby="w7h">
-        <h2 id="w7h">Week 7 <span class="badge">Highlights</span></h2>
-        <div class="cols">
-          <div>
-            <h3 class="good">Model Wins</h3>
-            <ul class="tight">
-              <li><strong>Florida State LOST vs Pitt</strong> — Pitt won <strong>@ Florida State</strong>. <em>Direct contradiction:</em> AP had FSU ranked; I had them NR. <br/>
-                <small>AP (FSU): <strong>#25</strong> · <span class="muted">My:</span> <strong>NR</strong></small>
-              </li>
-              <li><strong>Arizona State LOST @ BYU</strong> — AP ranked ASU; I had them NR (I had BYU ranked). <br/>
-                <small>AP (ASU): <strong>#21</strong>; AP (BYU): <strong>#18</strong> · <span class="muted">My:</span> <strong>ASU NR</strong>, <strong>BYU #15</strong></small>
-              </li>
-              <li><strong>Cincinnati WON vs UCF</strong> — AP left Cincy out; I had them ranked. i.e. Cincy is a team we should pay attention to! <br/>
-                <small>AP (Cincinnati): <strong>NR</strong> · <span class="muted">My:</span> <strong>#17</strong></small>
-              </li>
-              <li><strong>Tulane WON vs ECU</strong> — AP left Tulane out; I had them ranked. i.e. Tulane is a team we should pay attention to! <br/>
-                <small>AP (Tulane): <strong>NR</strong> · <span class="muted">My:</span> <strong>#22</strong></small>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="bad">One Miss</h3>
-            <ul class="tight">
-              <li><strong>Notre Dame BEAT NC State (convincingly)</strong> — I left ND out; result argues for inclusion/upgrade. <br/>
-                <small>AP (ND): <strong>#16</strong> · <span class="muted">My:</span> <strong>NR</strong></small>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- WEEK 8 CARD -->
-      <section id="wk8" class="card" aria-labelledby="w8h">
-        <h2 id="w8h">Week 8 <span class="badge">Chaos Week 🔥</span></h2>
-        <p class="muted" style="margin-top:0.5rem;font-size:0.95rem">Week 8 delivered absolute chaos with upsets across the board — a perfect stress test for the model.</p>
-        <div class="cols">
-          <div>
-            <h3 class="good">Model Wins</h3>
-            <ul class="tight">
-              <li><strong>Memphis LOST to UAB</strong> — upset by unranked UAB 31-24. <em>Direct contradiction:</em> AP had Memphis ranked, I did not. <br/>
-                <small>AP (Memphis): <strong>#22</strong>; AP (UAB): <strong>NR</strong> · <span class="muted">My:</span> <strong>Memphis NR</strong></small>
-              </li>
-              <li><strong>Nebraska LOST to Minnesota</strong> — got destroyed 24-6 by unranked Minnesota. <em>Direct contradiction:</em> AP had Nebraska ranked, I did not. <br/>
-                <small>AP (Nebraska): <strong>#25</strong>; AP (Minnesota): <strong>NR</strong> · <span class="muted">My:</span> <strong>Nebraska NR</strong></small>
-              </li>
-              <li><strong>Cincinnati DEMOLISHED Oklahoma State</strong> — won 49-17. AP had them way too low; I had them much higher recognizing their quality. <br/>
-                <small>AP (Cincinnati): <strong>#24</strong> · <span class="muted">My:</span> <strong>#13</strong></small>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="bad">One Miss</h3>
-            <ul class="tight">
-              <li><strong>Notre Dame BEAT USC (convincingly)</strong> — ND won 34-24 over ranked USC. I left ND out of my Top-25; AP had them at #13 and they backed it up. <br/>
-                <small>AP (ND): <strong>#13</strong>; AP (USC): <strong>#20</strong> · <span class="muted">My:</span> <strong>ND NR</strong> (outside Top-25)</small>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-    <hr class="rule" />
-
-    <section>
-      <h2>How to Read This</h2>
-      <p class="muted">Each bullet explicitly shows <strong>AP rank vs My rank</strong> before kickoff. I favor logging cases where an <strong>AP‑ranked team I had NR</strong> <em>lost</em> — those are the strongest receipts. </p>
+  <main class="comparison">
+    <header id="top">
+      <a class="back" href="index.html">← Current Top 25</a>
+      <h1>Model vs. AP Poll</h1>
+      <p class="meta">Weekly wins and misses from the 2025 season.</p>
+      <nav aria-label="2025 comparisons">
+        <a href="#wk6">Week 6</a>
+        <a href="#wk7">Week 7</a>
+        <a href="#wk8">Week 8</a>
+      </nav>
+    </header>
+    <p>I rank teams on results. The model doesn’t predict games or use AP votes. Differences from the AP Poll show how we evaluated teams going into each matchup.</p>
+    <p>Each week, I log the model’s clearest calls against the AP and one honest miss. NR means unranked.</p>
+    <section aria-labelledby="w6h" id="wk6">
+    <h2 id="w6h">Week 6 <span class="badge">Highlights</span></h2>
+    <h3>Model Wins</h3>
+    <ul>
+    <li><strong>Texas LOST @ Florida</strong> — upset by AP‑unranked Florida. <em>Direct contradiction:</em> AP had Texas ranked, I did not.
+    <small>AP (Texas): <strong>#9</strong>; AP (Florida): <strong>NR</strong> · <span>My:</span> <strong>Texas NR</strong></small>
+    </li>
+    <li><strong>Penn State LOST @ UCLA</strong> — upset by AP‑unranked UCLA. <em>Direct contradiction:</em> AP had PSU ranked, I did not.
+    <small>AP (Penn State): <strong>#7</strong>; AP (UCLA): <strong>NR</strong> · <span>My:</span> <strong>Penn State NR</strong></small>
+    </li>
+    <li><strong>Memphis WON vs Tulsa</strong> — AP left them out; I had them in and they dominated.
+    <small>AP (Memphis): <strong>NR</strong> · <span>My:</span> <strong>#25</strong></small>
+    </li>
+    </ul>
+    <h3>One Miss</h3>
+    <ul>
+    <li><strong>Oregon</strong> — I was more conservative than AP (Top‑3 vs #6); subsequent performance suggested narrowing that gap.
+    <small>AP: <strong>#3</strong> vs <span>My:</span> <strong>#6</strong></small>
+    </li>
+    </ul>
     </section>
+    <section aria-labelledby="w7h" id="wk7">
+    <h2 id="w7h">Week 7 <span class="badge">Highlights</span></h2>
+    <h3>Model Wins</h3>
+    <ul>
+    <li><strong>Florida State LOST vs Pitt</strong> — Pitt won <strong>@ Florida State</strong>. <em>Direct contradiction:</em> AP had FSU ranked; I had them NR.
+    <small>AP (FSU): <strong>#25</strong> · <span>My:</span> <strong>NR</strong></small>
+    </li>
+    <li><strong>Arizona State LOST @ BYU</strong> — AP ranked ASU; I had them NR (I had BYU ranked).
+    <small>AP (ASU): <strong>#21</strong>; AP (BYU): <strong>#18</strong> · <span>My:</span> <strong>ASU NR</strong>, <strong>BYU #15</strong></small>
+    </li>
+    <li><strong>Cincinnati WON vs UCF</strong> — AP left Cincy out; I had them ranked. i.e. Cincy is a team we should pay attention to!
+    <small>AP (Cincinnati): <strong>NR</strong> · <span>My:</span> <strong>#17</strong></small>
+    </li>
+    <li><strong>Tulane WON vs ECU</strong> — AP left Tulane out; I had them ranked. i.e. Tulane is a team we should pay attention to!
+    <small>AP (Tulane): <strong>NR</strong> · <span>My:</span> <strong>#22</strong></small>
+    </li>
+    </ul>
+    <h3>One Miss</h3>
+    <ul>
+    <li><strong>Notre Dame BEAT NC State (convincingly)</strong> — I left ND out; result argues for inclusion/upgrade.
+    <small>AP (ND): <strong>#16</strong> · <span>My:</span> <strong>NR</strong></small>
+    </li>
+    </ul>
+    </section>
+    <section aria-labelledby="w8h" id="wk8">
+    <h2 id="w8h">Week 8 <span class="badge">Chaos Week 🔥</span></h2>
+    <p>Week 8 delivered absolute chaos with upsets across the board — a perfect stress test for the model.</p>
+    <h3>Model Wins</h3>
+    <ul>
+    <li><strong>Memphis LOST to UAB</strong> — upset by unranked UAB 31-24. <em>Direct contradiction:</em> AP had Memphis ranked, I did not.
+    <small>AP (Memphis): <strong>#22</strong>; AP (UAB): <strong>NR</strong> · <span>My:</span> <strong>Memphis NR</strong></small>
+    </li>
+    <li><strong>Nebraska LOST to Minnesota</strong> — got destroyed 24-6 by unranked Minnesota. <em>Direct contradiction:</em> AP had Nebraska ranked, I did not.
+    <small>AP (Nebraska): <strong>#25</strong>; AP (Minnesota): <strong>NR</strong> · <span>My:</span> <strong>Nebraska NR</strong></small>
+    </li>
+    <li><strong>Cincinnati DEMOLISHED Oklahoma State</strong> — won 49-17. AP had them way too low; I had them much higher recognizing their quality.
+    <small>AP (Cincinnati): <strong>#24</strong> · <span>My:</span> <strong>#13</strong></small>
+    </li>
+    </ul>
+    <h3>One Miss</h3>
+    <ul>
+    <li><strong>Notre Dame BEAT USC (convincingly)</strong> — ND won 34-24 over ranked USC. I left ND out of my Top-25; AP had them at #13 and they backed it up.
+    <small>AP (ND): <strong>#13</strong>; AP (USC): <strong>#20</strong> · <span>My:</span> <strong>ND NR</strong> (outside Top-25)</small>
+    </li>
+    </ul>
+    </section>
+    <section>
+    <h2>How to Read This</h2>
+    <p>Each bullet explicitly shows <strong>AP rank vs My rank</strong> before kickoff. I favor logging cases where an <strong>AP‑ranked team I had NR</strong> <em>lost</em> — those are the strongest receipts. </p>
+    </section>
+    <footer>
+      <span>Wins-First CFB Top 25 by <a href="https://kmurakami.com/">Kai Morales</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
   </main>
-
-  <footer class="container">
-    <p class="muted">© <span id="yr"></span> Wins‑First CFB Top‑25 — Weekly comparison log.</p>
-  </footer>
-  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>

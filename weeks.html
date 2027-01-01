@@ -1,243 +1,308 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Past Weeks — cfbrank.org</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Archive of weekly Wins-First CFB Top-25 rankings." />
-  <style>
-    :root {
-      --bg:#ffffff; --ink:#111; --muted:#555; --rule:#e6e6e6; --accent:#0b5fff;
-      --mono: ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-      --sans: system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif;
-      --maxw: 920px;
-    }
-    html,body{background:var(--bg);color:var(--ink);margin:0;padding:0}
-    body{font-family:var(--sans);line-height:1.6}
-    header,footer{border-bottom:1px solid var(--rule)}
-    footer{border-top:1px solid var(--rule);border-bottom:0}
-    .container{max-width:var(--maxw);margin:0 auto;padding:24px 16px}
-    h1,h2{line-height:1.25;margin:0.6em 0 0.3em}
-    h1{font-size:1.9rem}
-    h2{font-size:1.35rem;margin-top:1.25rem}
-    p{margin:0.5rem 0}
-    .muted{color:var(--muted)}
-    .pill{display:inline-block;background:#f4f7ff;color:#183a9e;border:1px solid #dfe7ff;border-radius:999px;padding:2px 10px;font-size:.85rem}
-    .rule{height:1px;background:var(--rule);border:0;margin:1.25rem 0}
-    table{width:100%;border-collapse:collapse;font-size:.95rem;margin:0.75rem 0}
-    th,td{border-bottom:1px solid var(--rule);padding:8px 6px;text-align:left}
-    th{background:#fcfcfc;font-weight:600}
-    a{color:var(--accent);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .back{font-size:.95rem}
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Past rankings — CFB Rank</title>
+  <meta name="description" content="The final 2025–26 rankings and weekly Top 25 snapshots from Weeks 5 to 9.">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="pill">Wins-First CFB Top-25 (Archive)</div>
-      <h1>Past Weeks</h1>
-      <p class="muted">Static archive of weekly Top-25 tables. Updated manually.</p>
-      <p class="back"><a href="index.html">← Back to current rankings</a></p>
+  <main class="archive">
+    <header id="top">
+      <a class="back" href="index.html">← Current Top 25</a>
+      <h1>2025–26 rankings</h1>
+      <p class="meta">The original season table and weekly snapshots, archived by hand.</p>
+      <nav aria-label="2025 rankings">
+        <a href="#final">Final</a>
+        <a href="#week9">Week 9</a>
+        <a href="#week8">Week 8</a>
+        <a href="#week7">Week 7</a>
+        <a href="#week6">Week 6</a>
+        <a href="#week5">Week 5</a>
+      </nav>
+    </header>
+    <section id="final">
+      <h2>Final</h2>
+      <p class="meta">Published after Week 17 of the 2025 season.</p>
+    <table aria-label="Final Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Indiana</th><td>13.740</td><td>0.668</td><td>3</td><td>9</td></tr>
+          <tr><td>2</td><th scope="row">Georgia</th><td>13.173</td><td>0.519</td><td>5</td><td>6</td></tr>
+          <tr><td>3</td><th scope="row">Ohio State</th><td>12.130</td><td>0.630</td><td>3</td><td>8</td></tr>
+          <tr><td>4</td><th scope="row">Alabama</th><td>11.285</td><td>0.604</td><td>4</td><td>5</td></tr>
+          <tr><td>5</td><th scope="row">Oregon</th><td>10.419</td><td>0.543</td><td>3</td><td>7</td></tr>
+          <tr><td>6</td><th scope="row">Oklahoma</th><td>10.287</td><td>0.448</td><td>5</td><td>4</td></tr>
+          <tr><td>7</td><th scope="row">Vanderbilt</th><td>9.839</td><td>0.486</td><td>4</td><td>5</td></tr>
+          <tr><td>8</td><th scope="row">Texas Tech</th><td>9.724</td><td>0.510</td><td>3</td><td>8</td></tr>
+          <tr><td>9</td><th scope="row">Texas A&amp;M</th><td>9.417</td><td>0.531</td><td>3</td><td>7</td></tr>
+          <tr><td>10</td><th scope="row">Miami</th><td>9.212</td><td>0.484</td><td>4</td><td>5</td></tr>
+          <tr><td>11</td><th scope="row">Texas</th><td>9.155</td><td>0.601</td><td>3</td><td>6</td></tr>
+          <tr><td>12</td><th scope="row">Ole Miss</th><td>9.064</td><td>0.609</td><td>2</td><td>8</td></tr>
+          <tr><td>13</td><th scope="row">BYU</th><td>7.054</td><td>0.580</td><td>1</td><td>9</td></tr>
+          <tr><td>14</td><th scope="row">Utah</th><td>6.758</td><td>0.454</td><td>2</td><td>7</td></tr>
+          <tr><td>15</td><th scope="row">Notre Dame</th><td>6.434</td><td>0.459</td><td>2</td><td>8</td></tr>
+          <tr><td>16</td><th scope="row">Georgia Tech</th><td>5.465</td><td>0.577</td><td>1</td><td>7</td></tr>
+          <tr><td>17</td><th scope="row">USC</th><td>5.407</td><td>0.507</td><td>1</td><td>8</td></tr>
+          <tr><td>18</td><th scope="row">Virginia</th><td>5.372</td><td>0.564</td><td>1</td><td>8</td></tr>
+          <tr><td>19</td><th scope="row">Michigan</th><td>4.708</td><td>0.583</td><td>0</td><td>9</td></tr>
+          <tr><td>20</td><th scope="row">Arizona</th><td>4.674</td><td>0.487</td><td>1</td><td>7</td></tr>
+          <tr><td>21</td><th scope="row">Pittsburgh</th><td>4.456</td><td>0.544</td><td>1</td><td>6</td></tr>
+          <tr><td>22</td><th scope="row">Arizona State</th><td>4.382</td><td>0.579</td><td>2</td><td>5</td></tr>
+          <tr><td>23</td><th scope="row">Tulane</th><td>4.226</td><td>0.423</td><td>2</td><td>9</td></tr>
+          <tr><td>24</td><th scope="row">Louisville</th><td>4.178</td><td>0.613</td><td>1</td><td>6</td></tr>
+          <tr><td>25</td><th scope="row">Illinois</th><td>3.919</td><td>0.572</td><td>1</td><td>6</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-final.csv" download>Full precision CSV</a>
     </div>
-  </header>
-
-  <main class="container">
-    <h2>Weeks</h2>
-    <p>
-      <a href="#week5">Week 5 (2025)</a>
-      <a href="#week6">Week 6 (2025)</a> 
-      <a href="#week7">Week 7 (2025)</a>
-    </p>
-
-    <hr class="rule" />
-               <section id="week7">
-      <h2>Week 9 (2025)</h2>
-      <p class="muted">Snapshot of the model after Week 9 games were completed.</p>
-      <table aria-label="Week 9 Top-25">
-        <thead>
-          <tr><th>#</th><th>Team</th><th>WinsScore</th><th>AvgOppQ</th><th>Ranked Wins</th><th>Unranked Wins</th></tr>
-        </thead>
-              <tbody>
-                <tr><td>1</td><td>Alabama</td><td>10.479144</td><td>0.528813</td><td>4</td><td>3</td></tr>
-                <tr><td>2</td><td>Indiana</td><td>9.558690</td><td>0.622734</td><td>2</td><td>5</td></tr>
-                <tr><td>3</td><td>Ohio State</td><td>8.970867</td><td>0.598860</td><td>2</td><td>4</td></tr>
-                <tr><td>4</td><td>Texas A&amp;M</td><td>8.338239</td><td>0.566405</td><td>2</td><td>6</td></tr>
-                <tr><td>5</td><td>Vanderbilt</td><td>7.465231</td><td>0.467951</td><td>3</td><td>3</td></tr>
-                <tr><td>6</td><td>Ole Miss</td><td>7.364130</td><td>0.588851</td><td>2</td><td>5</td></tr>
-                <tr><td>7</td><td>Miami</td><td>7.090799</td><td>0.506374</td><td>3</td><td>2</td></tr>
-                <tr><td>8</td><td>Georgia Tech</td><td>6.812190</td><td>0.537661</td><td>1</td><td>6</td></tr>
-                <tr><td>9</td><td>Georgia</td><td>6.772265</td><td>0.550809</td><td>2</td><td>3</td></tr>
-                <tr><td>10</td><td>Oregon</td><td>6.505537</td><td>0.544026</td><td>1</td><td>5</td></tr>
-                <tr><td>11</td><td>BYU</td><td>6.186930</td><td>0.510039</td><td>1</td><td>6</td></tr>
-                <tr><td>12</td><td>Louisville</td><td>5.259121</td><td>0.608514</td><td>1</td><td>4</td></tr>
-                <tr><td>13</td><td>Cincinnati</td><td>5.039144</td><td>0.492586</td><td>1</td><td>5</td></tr>
-                <tr><td>14</td><td>Virginia</td><td>4.843868</td><td>0.520528</td><td>1</td><td>5</td></tr>
-                <tr><td>15</td><td>Texas</td><td>4.108067</td><td>0.535564</td><td>1</td><td>5</td></tr>
-                <tr><td>16</td><td>Texas Tech</td><td>3.965915</td><td>0.415172</td><td>1</td><td>5</td></tr>
-                <tr><td>17</td><td>Notre Dame</td><td>3.672134</td><td>0.498058</td><td>1</td><td>4</td></tr>
-                <tr><td>18</td><td>LSU</td><td>3.652056</td><td>0.620223</td><td>1</td><td>3</td></tr>
-                <tr><td>19</td><td>Tennessee</td><td>3.609397</td><td>0.612646</td><td>0</td><td>5</td></tr>
-                <tr><td>20</td><td>Houston</td><td>3.585262</td><td>0.362032</td><td>1</td><td>5</td></tr>
-                <tr><td>21</td><td>Oklahoma</td><td>3.551551</td><td>0.387333</td><td>2</td><td>3</td></tr>
-                <tr><td>22</td><td>Utah</td><td>3.277277</td><td>0.408554</td><td>1</td><td>4</td></tr>
-                <tr><td>23</td><td>Washington</td><td>3.044678</td><td>0.553193</td><td>1</td><td>4</td></tr>
-                <tr><td>24</td><td>Michigan</td><td>2.852906</td><td>0.518922</td><td>0</td><td>6</td></tr>
-                <tr><td>25</td><td>TCU</td><td>2.819053</td><td>0.541863</td><td>0</td><td>5</td></tr>
-              </tbody>
-      </table>
     </section>
-        <section id="week7">
-      <h2>Week 8 (2025)</h2>
-      <p class="muted">Snapshot of the model after Week 8 games were completed.</p>
-      <table aria-label="Week 8 Top-25">
-        <thead>
-          <tr><th>#</th><th>Team</th><th>WinsScore</th><th>AvgOppQ</th><th>Ranked Wins</th><th>Unranked Wins</th></tr>
-        </thead>
-            <tbody>
-            <tr><td>1</td><td>Alabama</td><td>9.831999</td><td>0.520896</td><td>4</td><td>2</td></tr>
-            <tr><td>2</td><td>Indiana</td><td>9.115253</td><td>0.631711</td><td>2</td><td>4</td></tr>
-            <tr><td>3</td><td>Ohio State</td><td>8.904886</td><td>0.593235</td><td>2</td><td>4</td></tr>
-            <tr><td>4</td><td>Texas A&amp;M</td><td>7.192853</td><td>0.614138</td><td>1</td><td>6</td></tr>
-            <tr><td>5</td><td>Georgia</td><td>6.780030</td><td>0.551549</td><td>2</td><td>3</td></tr>
-            <tr><td>6</td><td>Miami</td><td>6.501102</td><td>0.536743</td><td>3</td><td>1</td></tr>
-            <tr><td>7</td><td>Georgia Tech</td><td>6.400578</td><td>0.549064</td><td>1</td><td>5</td></tr>
-            <tr><td>8</td><td>Oregon</td><td>5.904197</td><td>0.546594</td><td>1</td><td>4</td></tr>
-            <tr><td>9</td><td>Vanderbilt</td><td>5.697194</td><td>0.471906</td><td>2</td><td>3</td></tr>
-            <tr><td>10</td><td>BYU</td><td>5.312476</td><td>0.473169</td><td>1</td><td>5</td></tr>
-            <tr><td>11</td><td>Ole Miss</td><td>5.287675</td><td>0.586372</td><td>1</td><td>5</td></tr>
-            <tr><td>12</td><td>Louisville</td><td>4.790427</td><td>0.683352</td><td>1</td><td>3</td></tr>
-            <tr><td>13</td><td>Virginia</td><td>4.421897</td><td>0.557250</td><td>1</td><td>4</td></tr>
-            <tr><td>14</td><td>Cincinnati</td><td>4.402175</td><td>0.495217</td><td>1</td><td>4</td></tr>
-            <tr><td>15</td><td>LSU</td><td>3.913746</td><td>0.532897</td><td>1</td><td>3</td></tr>
-            <tr><td>16</td><td>Oklahoma</td><td>3.899652</td><td>0.334619</td><td>2</td><td>3</td></tr>
-            <tr><td>17</td><td>Notre Dame</td><td>3.730297</td><td>0.506130</td><td>1</td><td>4</td></tr>
-            <tr><td>18</td><td>Texas Tech</td><td>3.577711</td><td>0.452819</td><td>1</td><td>4</td></tr>
-            <tr><td>19</td><td>South Florida</td><td>3.425729</td><td>0.378458</td><td>2</td><td>3</td></tr>
-            <tr><td>20</td><td>Texas</td><td>3.206086</td><td>0.518045</td><td>1</td><td>4</td></tr>
-            <tr><td>21</td><td>Arizona State</td><td>3.195445</td><td>0.535906</td><td>2</td><td>2</td></tr>
-            <tr><td>22</td><td>Missouri</td><td>3.135273</td><td>0.395321</td><td>1</td><td>4</td></tr>
-            <tr><td>23</td><td>Illinois</td><td>2.998305</td><td>0.517891</td><td>1</td><td>3</td></tr>
-            <tr><td>24</td><td>USC</td><td>2.790600</td><td>0.355059</td><td>1</td><td>4</td></tr>
-            <tr><td>25</td><td>Tennessee</td><td>2.721674</td><td>0.630164</td><td>0</td><td>4</td></tr>
-            </tbody>
-      </table>
+    <section id="week9">
+      <h2>Week 9</h2>
+    <table aria-label="Week 9 Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Alabama</th><td>10.479</td><td>0.529</td><td>4</td><td>3</td></tr>
+          <tr><td>2</td><th scope="row">Indiana</th><td>9.559</td><td>0.623</td><td>2</td><td>5</td></tr>
+          <tr><td>3</td><th scope="row">Ohio State</th><td>8.971</td><td>0.599</td><td>2</td><td>4</td></tr>
+          <tr><td>4</td><th scope="row">Texas A&amp;M</th><td>8.338</td><td>0.566</td><td>2</td><td>6</td></tr>
+          <tr><td>5</td><th scope="row">Vanderbilt</th><td>7.465</td><td>0.468</td><td>3</td><td>3</td></tr>
+          <tr><td>6</td><th scope="row">Ole Miss</th><td>7.364</td><td>0.589</td><td>2</td><td>5</td></tr>
+          <tr><td>7</td><th scope="row">Miami</th><td>7.091</td><td>0.506</td><td>3</td><td>2</td></tr>
+          <tr><td>8</td><th scope="row">Georgia Tech</th><td>6.812</td><td>0.538</td><td>1</td><td>6</td></tr>
+          <tr><td>9</td><th scope="row">Georgia</th><td>6.772</td><td>0.551</td><td>2</td><td>3</td></tr>
+          <tr><td>10</td><th scope="row">Oregon</th><td>6.506</td><td>0.544</td><td>1</td><td>5</td></tr>
+          <tr><td>11</td><th scope="row">BYU</th><td>6.187</td><td>0.510</td><td>1</td><td>6</td></tr>
+          <tr><td>12</td><th scope="row">Louisville</th><td>5.259</td><td>0.609</td><td>1</td><td>4</td></tr>
+          <tr><td>13</td><th scope="row">Cincinnati</th><td>5.039</td><td>0.493</td><td>1</td><td>5</td></tr>
+          <tr><td>14</td><th scope="row">Virginia</th><td>4.844</td><td>0.521</td><td>1</td><td>5</td></tr>
+          <tr><td>15</td><th scope="row">Texas</th><td>4.108</td><td>0.536</td><td>1</td><td>5</td></tr>
+          <tr><td>16</td><th scope="row">Texas Tech</th><td>3.966</td><td>0.415</td><td>1</td><td>5</td></tr>
+          <tr><td>17</td><th scope="row">Notre Dame</th><td>3.672</td><td>0.498</td><td>1</td><td>4</td></tr>
+          <tr><td>18</td><th scope="row">LSU</th><td>3.652</td><td>0.620</td><td>1</td><td>3</td></tr>
+          <tr><td>19</td><th scope="row">Tennessee</th><td>3.609</td><td>0.613</td><td>0</td><td>5</td></tr>
+          <tr><td>20</td><th scope="row">Houston</th><td>3.585</td><td>0.362</td><td>1</td><td>5</td></tr>
+          <tr><td>21</td><th scope="row">Oklahoma</th><td>3.552</td><td>0.387</td><td>2</td><td>3</td></tr>
+          <tr><td>22</td><th scope="row">Utah</th><td>3.277</td><td>0.409</td><td>1</td><td>4</td></tr>
+          <tr><td>23</td><th scope="row">Washington</th><td>3.045</td><td>0.553</td><td>1</td><td>4</td></tr>
+          <tr><td>24</td><th scope="row">Michigan</th><td>2.853</td><td>0.519</td><td>0</td><td>6</td></tr>
+          <tr><td>25</td><th scope="row">TCU</th><td>2.819</td><td>0.542</td><td>0</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-week9.csv" download>Full precision CSV</a>
+    </div>
     </section>
     <section id="week8">
+      <h2>Week 8</h2>
+    <table aria-label="Week 8 Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Alabama</th><td>9.832</td><td>0.521</td><td>4</td><td>2</td></tr>
+          <tr><td>2</td><th scope="row">Indiana</th><td>9.115</td><td>0.632</td><td>2</td><td>4</td></tr>
+          <tr><td>3</td><th scope="row">Ohio State</th><td>8.905</td><td>0.593</td><td>2</td><td>4</td></tr>
+          <tr><td>4</td><th scope="row">Texas A&amp;M</th><td>7.193</td><td>0.614</td><td>1</td><td>6</td></tr>
+          <tr><td>5</td><th scope="row">Georgia</th><td>6.780</td><td>0.552</td><td>2</td><td>3</td></tr>
+          <tr><td>6</td><th scope="row">Miami</th><td>6.501</td><td>0.537</td><td>3</td><td>1</td></tr>
+          <tr><td>7</td><th scope="row">Georgia Tech</th><td>6.401</td><td>0.549</td><td>1</td><td>5</td></tr>
+          <tr><td>8</td><th scope="row">Oregon</th><td>5.904</td><td>0.547</td><td>1</td><td>4</td></tr>
+          <tr><td>9</td><th scope="row">Vanderbilt</th><td>5.697</td><td>0.472</td><td>2</td><td>3</td></tr>
+          <tr><td>10</td><th scope="row">BYU</th><td>5.312</td><td>0.473</td><td>1</td><td>5</td></tr>
+          <tr><td>11</td><th scope="row">Ole Miss</th><td>5.288</td><td>0.586</td><td>1</td><td>5</td></tr>
+          <tr><td>12</td><th scope="row">Louisville</th><td>4.790</td><td>0.683</td><td>1</td><td>3</td></tr>
+          <tr><td>13</td><th scope="row">Virginia</th><td>4.422</td><td>0.557</td><td>1</td><td>4</td></tr>
+          <tr><td>14</td><th scope="row">Cincinnati</th><td>4.402</td><td>0.495</td><td>1</td><td>4</td></tr>
+          <tr><td>15</td><th scope="row">LSU</th><td>3.914</td><td>0.533</td><td>1</td><td>3</td></tr>
+          <tr><td>16</td><th scope="row">Oklahoma</th><td>3.900</td><td>0.335</td><td>2</td><td>3</td></tr>
+          <tr><td>17</td><th scope="row">Notre Dame</th><td>3.730</td><td>0.506</td><td>1</td><td>4</td></tr>
+          <tr><td>18</td><th scope="row">Texas Tech</th><td>3.578</td><td>0.453</td><td>1</td><td>4</td></tr>
+          <tr><td>19</td><th scope="row">South Florida</th><td>3.426</td><td>0.378</td><td>2</td><td>3</td></tr>
+          <tr><td>20</td><th scope="row">Texas</th><td>3.206</td><td>0.518</td><td>1</td><td>4</td></tr>
+          <tr><td>21</td><th scope="row">Arizona State</th><td>3.195</td><td>0.536</td><td>2</td><td>2</td></tr>
+          <tr><td>22</td><th scope="row">Missouri</th><td>3.135</td><td>0.395</td><td>1</td><td>4</td></tr>
+          <tr><td>23</td><th scope="row">Illinois</th><td>2.998</td><td>0.518</td><td>1</td><td>3</td></tr>
+          <tr><td>24</td><th scope="row">USC</th><td>2.791</td><td>0.355</td><td>1</td><td>4</td></tr>
+          <tr><td>25</td><th scope="row">Tennessee</th><td>2.722</td><td>0.630</td><td>0</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-week8.csv" download>Full precision CSV</a>
+    </div>
+    </section>
     <section id="week7">
-      <h2>Week 7 (2025)</h2>
-      <p class="muted">Snapshot of the model after Week 7 games were completed.</p>
-      <table aria-label="Week 7 Top-25">
-        <thead>
-          <tr><th>#</th><th>Team</th><th>WinsScore</th><th>AvgOppQ</th><th>Ranked Wins</th><th>Unranked Wins</th></tr>
-        </thead>
-            <tbody>
-              <tr><td>1</td><td>Indiana</td><td>8.813665</td><td>0.669081</td><td>2</td><td>3</td></tr>
-              <tr><td>2</td><td>Ohio State</td><td>8.524383</td><td>0.624031</td><td>2</td><td>3</td></tr>
-              <tr><td>3</td><td>Alabama</td><td>7.419397</td><td>0.510452</td><td>3</td><td>2</td></tr>
-              <tr><td>4</td><td>Miami</td><td>7.296354</td><td>0.473265</td><td>3</td><td>1</td></tr>
-              <tr><td>5</td><td>Texas A&amp;M</td><td>6.524765</td><td>0.602787</td><td>1</td><td>5</td></tr>
-              <tr><td>6</td><td>Ole Miss</td><td>5.788438</td><td>0.559840</td><td>1</td><td>5</td></tr>
-              <tr><td>7</td><td>Georgia Tech</td><td>5.585869</td><td>0.529157</td><td>1</td><td>4</td></tr>
-              <tr><td>8</td><td>Oregon</td><td>5.118312</td><td>0.551239</td><td>1</td><td>3</td></tr>
-              <tr><td>9</td><td>LSU</td><td>4.921113</td><td>0.580707</td><td>1</td><td>3</td></tr>
-              <tr><td>10</td><td>Texas Tech</td><td>4.333221</td><td>0.418897</td><td>1</td><td>4</td></tr>
-              <tr><td>11</td><td>Virginia</td><td>4.229714</td><td>0.559167</td><td>1</td><td>3</td></tr>
-              <tr><td>12</td><td>BYU</td><td>4.039570</td><td>0.540561</td><td>0</td><td>5</td></tr>
-              <tr><td>13</td><td>Cincinnati</td><td>3.929435</td><td>0.553512</td><td>1</td><td>3</td></tr>
-              <tr><td>14</td><td>Georgia</td><td>3.892331</td><td>0.494771</td><td>1</td><td>3</td></tr>
-              <tr><td>15</td><td>Vanderbilt</td><td>3.501628</td><td>0.440479</td><td>1</td><td>3</td></tr>
-              <tr><td>16</td><td>USC</td><td>3.325222</td><td>0.345294</td><td>1</td><td>4</td></tr>
-              <tr><td>17</td><td>South Florida</td><td>3.297651</td><td>0.402561</td><td>2</td><td>2</td></tr>
-              <tr><td>18</td><td>Tennessee</td><td>3.289256</td><td>0.598425</td><td>0</td><td>4</td></tr>
-              <tr><td>19</td><td>Illinois</td><td>2.998305</td><td>0.517891</td><td>1</td><td>3</td></tr>
-              <tr><td>20</td><td>Oklahoma</td><td>2.940443</td><td>0.288272</td><td>2</td><td>2</td></tr>
-              <tr><td>21</td><td>Utah</td><td>2.913613</td><td>0.341816</td><td>1</td><td>3</td></tr>
-              <tr><td>22</td><td>Washington</td><td>2.779767</td><td>0.598505</td><td>0</td><td>4</td></tr>
-              <tr><td>23</td><td>Notre Dame</td><td>2.530637</td><td>0.561985</td><td>0</td><td>4</td></tr>
-              <tr><td>24</td><td>Tulane</td><td>2.348896</td><td>0.494602</td><td>0</td><td>5</td></tr>
-              <tr><td>25</td><td>Texas</td><td>2.317381</td><td>0.515912</td><td>1</td><td>3</td></tr>
-            </tbody>
-      </table>
+      <h2>Week 7</h2>
+    <table aria-label="Week 7 Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Indiana</th><td>8.814</td><td>0.669</td><td>2</td><td>3</td></tr>
+          <tr><td>2</td><th scope="row">Ohio State</th><td>8.524</td><td>0.624</td><td>2</td><td>3</td></tr>
+          <tr><td>3</td><th scope="row">Alabama</th><td>7.419</td><td>0.510</td><td>3</td><td>2</td></tr>
+          <tr><td>4</td><th scope="row">Miami</th><td>7.296</td><td>0.473</td><td>3</td><td>1</td></tr>
+          <tr><td>5</td><th scope="row">Texas A&amp;M</th><td>6.525</td><td>0.603</td><td>1</td><td>5</td></tr>
+          <tr><td>6</td><th scope="row">Ole Miss</th><td>5.788</td><td>0.560</td><td>1</td><td>5</td></tr>
+          <tr><td>7</td><th scope="row">Georgia Tech</th><td>5.586</td><td>0.529</td><td>1</td><td>4</td></tr>
+          <tr><td>8</td><th scope="row">Oregon</th><td>5.118</td><td>0.551</td><td>1</td><td>3</td></tr>
+          <tr><td>9</td><th scope="row">LSU</th><td>4.921</td><td>0.581</td><td>1</td><td>3</td></tr>
+          <tr><td>10</td><th scope="row">Texas Tech</th><td>4.333</td><td>0.419</td><td>1</td><td>4</td></tr>
+          <tr><td>11</td><th scope="row">Virginia</th><td>4.230</td><td>0.559</td><td>1</td><td>3</td></tr>
+          <tr><td>12</td><th scope="row">BYU</th><td>4.040</td><td>0.541</td><td>0</td><td>5</td></tr>
+          <tr><td>13</td><th scope="row">Cincinnati</th><td>3.929</td><td>0.554</td><td>1</td><td>3</td></tr>
+          <tr><td>14</td><th scope="row">Georgia</th><td>3.892</td><td>0.495</td><td>1</td><td>3</td></tr>
+          <tr><td>15</td><th scope="row">Vanderbilt</th><td>3.502</td><td>0.440</td><td>1</td><td>3</td></tr>
+          <tr><td>16</td><th scope="row">USC</th><td>3.325</td><td>0.345</td><td>1</td><td>4</td></tr>
+          <tr><td>17</td><th scope="row">South Florida</th><td>3.298</td><td>0.403</td><td>2</td><td>2</td></tr>
+          <tr><td>18</td><th scope="row">Tennessee</th><td>3.289</td><td>0.598</td><td>0</td><td>4</td></tr>
+          <tr><td>19</td><th scope="row">Illinois</th><td>2.998</td><td>0.518</td><td>1</td><td>3</td></tr>
+          <tr><td>20</td><th scope="row">Oklahoma</th><td>2.940</td><td>0.288</td><td>2</td><td>2</td></tr>
+          <tr><td>21</td><th scope="row">Utah</th><td>2.914</td><td>0.342</td><td>1</td><td>3</td></tr>
+          <tr><td>22</td><th scope="row">Washington</th><td>2.780</td><td>0.599</td><td>0</td><td>4</td></tr>
+          <tr><td>23</td><th scope="row">Notre Dame</th><td>2.531</td><td>0.562</td><td>0</td><td>4</td></tr>
+          <tr><td>24</td><th scope="row">Tulane</th><td>2.349</td><td>0.495</td><td>0</td><td>5</td></tr>
+          <tr><td>25</td><th scope="row">Texas</th><td>2.317</td><td>0.516</td><td>1</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-week7.csv" download>Full precision CSV</a>
+    </div>
     </section>
     <section id="week6">
-      <h2>Week 6 (2025)</h2>
-      <p class="muted">Snapshot of the model after Week 6 games were completed.</p>
-      <table aria-label="Week 6 Top-25">
-        <thead>
-          <tr><th>#</th><th>Team</th><th>WinsScore</th><th>AvgOppQ</th><th>Ranked Wins</th><th>Unranked Wins</th></tr>
-        </thead>
-        <tbody>
-            <tr><td>1</td><td>Miami</td><td>7.350843</td><td>0.479084</td><td>3</td><td>1</td></tr>
-            <tr><td>2</td><td>Ohio State</td><td>6.711209</td><td>0.666510</td><td>1</td><td>3</td></tr>
-            <tr><td>3</td><td>Texas A&amp;M</td><td>5.824127</td><td>0.606965</td><td>1</td><td>4</td></tr>
-            <tr><td>4</td><td>Ole Miss</td><td>5.782263</td><td>0.570857</td><td>1</td><td>4</td></tr>
-            <tr><td>5</td><td>Alabama</td><td>5.697177</td><td>0.566538</td><td>2</td><td>2</td></tr>
-            <tr><td>6</td><td>Oregon</td><td>5.210497</td><td>0.460544</td><td>1</td><td>3</td></tr>
-            <tr><td>7</td><td>Indiana</td><td>5.020628</td><td>0.597809</td><td>1</td><td>3</td></tr>
-            <tr><td>8</td><td>Georgia Tech</td><td>4.876884</td><td>0.535799</td><td>1</td><td>3</td></tr>
-            <tr><td>9</td><td>LSU</td><td>4.522660</td><td>0.691310</td><td>1</td><td>2</td></tr>
-            <tr><td>10</td><td>Virginia</td><td>4.112058</td><td>0.546107</td><td>1</td><td>3</td></tr>
-            <tr><td>11</td><td>Vanderbilt</td><td>3.672238</td><td>0.475747</td><td>1</td><td>3</td></tr>
-            <tr><td>12</td><td>Oklahoma</td><td>3.588262</td><td>0.305260</td><td>2</td><td>2</td></tr>
-            <tr><td>13</td><td>Illinois</td><td>3.404756</td><td>0.450847</td><td>1</td><td>3</td></tr>
-            <tr><td>14</td><td>Texas Tech</td><td>3.282734</td><td>0.348949</td><td>1</td><td>3</td></tr>
-            <tr><td>15</td><td>BYU</td><td>3.229885</td><td>0.515478</td><td>0</td><td>4</td></tr>
-            <tr><td>16</td><td>Iowa State</td><td>3.023808</td><td>0.473511</td><td>1</td><td>3</td></tr>
-            <tr><td>17</td><td>Cincinnati</td><td>2.974147</td><td>0.576713</td><td>1</td><td>2</td></tr>
-            <tr><td>18</td><td>Georgia</td><td>2.618637</td><td>0.417877</td><td>1</td><td>2</td></tr>
-            <tr><td>19</td><td>South Florida</td><td>2.606827</td><td>0.308341</td><td>2</td><td>1</td></tr>
-            <tr><td>20</td><td>Missouri</td><td>2.415936</td><td>0.238471</td><td>1</td><td>3</td></tr>
-            <tr><td>21</td><td>Tennessee</td><td>2.317496</td><td>0.585818</td><td>0</td><td>3</td></tr>
-            <tr><td>22</td><td>Tulane</td><td>1.973765</td><td>0.454225</td><td>0</td><td>4</td></tr>
-            <tr><td>23</td><td>TCU</td><td>1.968272</td><td>0.491557</td><td>0</td><td>3</td></tr>
-            <tr><td>24</td><td>Baylor</td><td>1.937299</td><td>0.487587</td><td>1</td><td>2</td></tr>
-            <tr><td>25</td><td>Michigan</td><td>1.914814</td><td>0.416070</td><td>0</td><td>4</td></tr>
-          </tbody>
-      </table>
+      <h2>Week 6</h2>
+    <table aria-label="Week 6 Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Miami</th><td>7.351</td><td>0.479</td><td>3</td><td>1</td></tr>
+          <tr><td>2</td><th scope="row">Ohio State</th><td>6.711</td><td>0.667</td><td>1</td><td>3</td></tr>
+          <tr><td>3</td><th scope="row">Texas A&amp;M</th><td>5.824</td><td>0.607</td><td>1</td><td>4</td></tr>
+          <tr><td>4</td><th scope="row">Ole Miss</th><td>5.782</td><td>0.571</td><td>1</td><td>4</td></tr>
+          <tr><td>5</td><th scope="row">Alabama</th><td>5.697</td><td>0.567</td><td>2</td><td>2</td></tr>
+          <tr><td>6</td><th scope="row">Oregon</th><td>5.210</td><td>0.461</td><td>1</td><td>3</td></tr>
+          <tr><td>7</td><th scope="row">Indiana</th><td>5.021</td><td>0.598</td><td>1</td><td>3</td></tr>
+          <tr><td>8</td><th scope="row">Georgia Tech</th><td>4.877</td><td>0.536</td><td>1</td><td>3</td></tr>
+          <tr><td>9</td><th scope="row">LSU</th><td>4.523</td><td>0.691</td><td>1</td><td>2</td></tr>
+          <tr><td>10</td><th scope="row">Virginia</th><td>4.112</td><td>0.546</td><td>1</td><td>3</td></tr>
+          <tr><td>11</td><th scope="row">Vanderbilt</th><td>3.672</td><td>0.476</td><td>1</td><td>3</td></tr>
+          <tr><td>12</td><th scope="row">Oklahoma</th><td>3.588</td><td>0.305</td><td>2</td><td>2</td></tr>
+          <tr><td>13</td><th scope="row">Illinois</th><td>3.405</td><td>0.451</td><td>1</td><td>3</td></tr>
+          <tr><td>14</td><th scope="row">Texas Tech</th><td>3.283</td><td>0.349</td><td>1</td><td>3</td></tr>
+          <tr><td>15</td><th scope="row">BYU</th><td>3.230</td><td>0.515</td><td>0</td><td>4</td></tr>
+          <tr><td>16</td><th scope="row">Iowa State</th><td>3.024</td><td>0.474</td><td>1</td><td>3</td></tr>
+          <tr><td>17</td><th scope="row">Cincinnati</th><td>2.974</td><td>0.577</td><td>1</td><td>2</td></tr>
+          <tr><td>18</td><th scope="row">Georgia</th><td>2.619</td><td>0.418</td><td>1</td><td>2</td></tr>
+          <tr><td>19</td><th scope="row">South Florida</th><td>2.607</td><td>0.308</td><td>2</td><td>1</td></tr>
+          <tr><td>20</td><th scope="row">Missouri</th><td>2.416</td><td>0.238</td><td>1</td><td>3</td></tr>
+          <tr><td>21</td><th scope="row">Tennessee</th><td>2.317</td><td>0.586</td><td>0</td><td>3</td></tr>
+          <tr><td>22</td><th scope="row">Tulane</th><td>1.974</td><td>0.454</td><td>0</td><td>4</td></tr>
+          <tr><td>23</td><th scope="row">TCU</th><td>1.968</td><td>0.492</td><td>0</td><td>3</td></tr>
+          <tr><td>24</td><th scope="row">Baylor</th><td>1.937</td><td>0.488</td><td>1</td><td>2</td></tr>
+          <tr><td>25</td><th scope="row">Michigan</th><td>1.915</td><td>0.416</td><td>0</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-week6.csv" download>Full precision CSV</a>
+    </div>
     </section>
     <section id="week5">
-      <h2>Week 5 (2025)</h2>
-      <p class="muted">Snapshot of the model after Week 5 games were completed.</p>
-      <table aria-label="Week 5 Top-25">
-        <thead>
-          <tr><th>#</th><th>Team</th><th>WinsScore</th><th>AvgOppQ</th><th>Ranked Wins</th><th>Unranked Wins</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>1</td><td>Ohio State</td><td>6.483846</td><td>0.784280</td><td>1</td><td>2</td></tr>
-          <tr><td>2</td><td>Miami</td><td>6.042997</td><td>0.558594</td><td>2</td><td>1</td></tr>
-          <tr><td>3</td><td>Ole Miss</td><td>5.919014</td><td>0.589099</td><td>1</td><td>4</td></tr>
-          <tr><td>4</td><td>Oregon</td><td>5.362571</td><td>0.485205</td><td>1</td><td>3</td></tr>
-          <tr><td>5</td><td>Indiana</td><td>5.168202</td><td>0.621062</td><td>1</td><td>3</td></tr>
-          <tr><td>6</td><td>Georgia Tech</td><td>5.115395</td><td>0.572482</td><td>1</td><td>3</td></tr>
-          <tr><td>7</td><td>Texas A&amp;M</td><td>5.027651</td><td>0.622097</td><td>1</td><td>3</td></tr>
-          <tr><td>8</td><td>LSU</td><td>4.560274</td><td>0.697644</td><td>1</td><td>2</td></tr>
-          <tr><td>9</td><td>Vanderbilt</td><td>4.420216</td><td>0.484360</td><td>1</td><td>3</td></tr>
-          <tr><td>10</td><td>Alabama</td><td>4.065496</td><td>0.644327</td><td>1</td><td>2</td></tr>
-          <tr><td>11</td><td>Iowa State</td><td>3.943081</td><td>0.447730</td><td>1</td><td>3</td></tr>
-          <tr><td>12</td><td>Oklahoma</td><td>3.575816</td><td>0.346020</td><td>2</td><td>1</td></tr>
-          <tr><td>13</td><td>BYU</td><td>3.156058</td><td>0.611589</td><td>0</td><td>3</td></tr>
-          <tr><td>14</td><td>Virginia</td><td>3.100408</td><td>0.536966</td><td>1</td><td>2</td></tr>
-          <tr><td>15</td><td>Missouri</td><td>2.582380</td><td>0.280620</td><td>1</td><td>3</td></tr>
-          <tr><td>16</td><td>Tennessee</td><td>2.515677</td><td>0.636716</td><td>0</td><td>3</td></tr>
-          <tr><td>17</td><td>South Florida</td><td>2.478906</td><td>0.411122</td><td>2</td><td>0</td></tr>
-          <tr><td>18</td><td>Mississippi State</td><td>2.446786</td><td>0.458587</td><td>1</td><td>2</td></tr>
-          <tr><td>19</td><td>Texas Tech</td><td>2.331774</td><td>0.309292</td><td>1</td><td>2</td></tr>
-          <tr><td>20</td><td>Illinois</td><td>2.314358</td><td>0.416827</td><td>1</td><td>2</td></tr>
-          <tr><td>21</td><td>Florida State</td><td>2.238444</td><td>0.593105</td><td>1</td><td>1</td></tr>
-          <tr><td>22</td><td>Louisville</td><td>2.003435</td><td>0.522662</td><td>0</td><td>3</td></tr>
-          <tr><td>23</td><td>Tulane</td><td>1.947693</td><td>0.454521</td><td>0</td><td>4</td></tr>
-          <tr><td>24</td><td>USC</td><td>1.873064</td><td>0.396782</td><td>0</td><td>4</td></tr>
-          <tr><td>25</td><td>Memphis</td><td>1.856452</td><td>0.376936</td><td>0</td><td>4</td></tr>
-        </tbody>
-      </table>
+      <h2>Week 5</h2>
+    <table aria-label="Week 5 Top 25, 2025">
+      <thead>
+        <tr>
+          <th scope="col" aria-label="Rank">#</th>
+          <th scope="col">Team</th>
+          <th scope="col" title="WinsScore">Score</th>
+          <th scope="col" aria-label="Average opponent quality"><span class="long">Opp. quality</span><span class="short">Opp.</span></th>
+          <th scope="col" aria-label="Ranked wins"><span class="long">Ranked W</span><span class="short">RW</span></th>
+          <th scope="col" aria-label="Unranked wins"><span class="long">Unranked W</span><span class="short">UW</span></th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr><td>1</td><th scope="row">Ohio State</th><td>6.484</td><td>0.784</td><td>1</td><td>2</td></tr>
+          <tr><td>2</td><th scope="row">Miami</th><td>6.043</td><td>0.559</td><td>2</td><td>1</td></tr>
+          <tr><td>3</td><th scope="row">Ole Miss</th><td>5.919</td><td>0.589</td><td>1</td><td>4</td></tr>
+          <tr><td>4</td><th scope="row">Oregon</th><td>5.363</td><td>0.485</td><td>1</td><td>3</td></tr>
+          <tr><td>5</td><th scope="row">Indiana</th><td>5.168</td><td>0.621</td><td>1</td><td>3</td></tr>
+          <tr><td>6</td><th scope="row">Georgia Tech</th><td>5.115</td><td>0.572</td><td>1</td><td>3</td></tr>
+          <tr><td>7</td><th scope="row">Texas A&amp;M</th><td>5.028</td><td>0.622</td><td>1</td><td>3</td></tr>
+          <tr><td>8</td><th scope="row">LSU</th><td>4.560</td><td>0.698</td><td>1</td><td>2</td></tr>
+          <tr><td>9</td><th scope="row">Vanderbilt</th><td>4.420</td><td>0.484</td><td>1</td><td>3</td></tr>
+          <tr><td>10</td><th scope="row">Alabama</th><td>4.065</td><td>0.644</td><td>1</td><td>2</td></tr>
+          <tr><td>11</td><th scope="row">Iowa State</th><td>3.943</td><td>0.448</td><td>1</td><td>3</td></tr>
+          <tr><td>12</td><th scope="row">Oklahoma</th><td>3.576</td><td>0.346</td><td>2</td><td>1</td></tr>
+          <tr><td>13</td><th scope="row">BYU</th><td>3.156</td><td>0.612</td><td>0</td><td>3</td></tr>
+          <tr><td>14</td><th scope="row">Virginia</th><td>3.100</td><td>0.537</td><td>1</td><td>2</td></tr>
+          <tr><td>15</td><th scope="row">Missouri</th><td>2.582</td><td>0.281</td><td>1</td><td>3</td></tr>
+          <tr><td>16</td><th scope="row">Tennessee</th><td>2.516</td><td>0.637</td><td>0</td><td>3</td></tr>
+          <tr><td>17</td><th scope="row">South Florida</th><td>2.479</td><td>0.411</td><td>2</td><td>0</td></tr>
+          <tr><td>18</td><th scope="row">Mississippi State</th><td>2.447</td><td>0.459</td><td>1</td><td>2</td></tr>
+          <tr><td>19</td><th scope="row">Texas Tech</th><td>2.332</td><td>0.309</td><td>1</td><td>2</td></tr>
+          <tr><td>20</td><th scope="row">Illinois</th><td>2.314</td><td>0.417</td><td>1</td><td>2</td></tr>
+          <tr><td>21</td><th scope="row">Florida State</th><td>2.238</td><td>0.593</td><td>1</td><td>1</td></tr>
+          <tr><td>22</td><th scope="row">Louisville</th><td>2.003</td><td>0.523</td><td>0</td><td>3</td></tr>
+          <tr><td>23</td><th scope="row">Tulane</th><td>1.948</td><td>0.455</td><td>0</td><td>4</td></tr>
+          <tr><td>24</td><th scope="row">USC</th><td>1.873</td><td>0.397</td><td>0</td><td>4</td></tr>
+          <tr><td>25</td><th scope="row">Memphis</th><td>1.856</td><td>0.377</td><td>0</td><td>4</td></tr>
+      </tbody>
+    </table>
+    <div class="notes">
+      <span class="short">Opp. = average opponent quality<br>RW = ranked wins · UW = unranked wins</span>
+      <a href="archive/2025-week5.csv" download>Full precision CSV</a>
+    </div>
     </section>
-    <!-- ===== /Week 5 ===== -->
+    <footer>
+      <span>Wins-First CFB Top 25 by <a href="https://kmurakami.com/">Kai Morales</a></span>
+      <a href="#top">Back to top</a>
+    </footer>
   </main>
-
-  <footer class="container">
-    <p class="muted">© <span id="yr"></span> Wins-First CFB Top-25 — archive.</p>
-  </footer>
-  <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
 </body>
 </html>

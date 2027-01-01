@@ -1,0 +1,107 @@
+@font-face {
+  font-family: Inter;
+  src: url("fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  --ink: #1b1c1e;
+  --muted: #646669;
+  --line: #e5e5e4;
+  --paper: #fbfaf7;
+  --mono: "Geist Mono", monospace;
+  color: #494b4c;
+  background: var(--paper);
+  font: 100%/1.55 Inter, -apple-system, sans-serif;
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  scrollbar-color: #bbbcb9 var(--paper);
+}
+::selection { background: #deded8; color: var(--ink); }
+body, h1, h2, h3, p, ul, ol { margin: 0; }
+main {
+  max-width: 39rem;
+  margin: auto;
+  padding: clamp(1.75rem, 6vw, 4.5rem) clamp(.875rem, 4vw, 1.375rem) 5rem;
+  font-size: .9375rem;
+}
+h1, h2, h3, summary { font-weight: 400; color: var(--ink); line-height: 1.25; }
+h1 { font-size: 1.625rem; letter-spacing: -.035em; text-wrap: balance; }
+h2 { font-size: 1.25rem; letter-spacing: -.025em; margin-bottom: .75rem; }
+h3 { font-size: 1rem; margin: 1.75rem 0 .6rem; }
+a {
+  color: var(--ink);
+  text-decoration-color: #cbcccd;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .21em;
+}
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid; outline-offset: 3px; }
+nav, footer, .title, .notes { display: flex; flex-wrap: wrap; align-items: baseline; }
+nav { gap: .6rem 1.15rem; font-size: .875rem; margin: 1.15rem 0 1.7rem; }
+.title, footer, .notes { justify-content: space-between; gap: .4rem 1rem; }
+.meta, .back, .season, footer, small, .badge, .notes { color: var(--muted); font-size: .875rem; }
+.meta { margin-top: .5rem; }
+.season { font: .9375rem var(--mono); }
+.back { display: inline-block; margin-bottom: 2rem; }
+footer { border-top: 1px solid var(--line); padding-top: 1.2rem; margin-top: 3rem; }
+footer a, .notes a { color: inherit; }
+section { margin-top: 3rem; scroll-margin-top: 2rem; }
+p + p, p + ul, li + li { margin-top: .8rem; }
+ul, ol { padding-left: 1.25rem; }
+li::marker { color: var(--muted); }
+table { border-collapse: separate; border-spacing: 0; width: 100%; }
+th, td { padding: .465rem 0 .465rem .5rem; font-weight: 400; text-align: right; }
+th:first-child, td:first-child { padding-left: 0; text-align: left; width: 2.75rem; }
+th:nth-child(2) { padding-left: 0; text-align: left; color: var(--ink); }
+thead th {
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid #cececa;
+  background: var(--paper);
+  font-size: .8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+thead th:nth-child(2) { color: var(--muted); }
+tbody td { font: .875rem/1.55 var(--mono); font-variant-numeric: tabular-nums; }
+tbody :is(th, td) { border-bottom: 1px solid var(--line); }
+tbody td:first-child { color: var(--muted); }
+tbody td:nth-child(3) { color: var(--ink); }
+tbody tr:hover { background: #f2f1ec; }
+.notes { margin-top: .875rem; font-size: .8125rem; }
+.short { display: none; }
+details { border-top: 1px solid var(--line); }
+details:first-of-type { margin-top: 1.5rem; }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { cursor: pointer; padding: 1rem 0; font-size: 1rem; letter-spacing: -.02em; }
+summary::marker { font-size: .75em; color: var(--muted); }
+summary:hover { text-decoration: underline; text-underline-offset: .21em; }
+details[open] { padding-bottom: 1.5rem; }
+details[open] summary { margin-bottom: .25rem; }
+code { font: .875rem/1.7 var(--mono); overflow-wrap: anywhere; color: var(--ink); }
+.badge { margin-left: .5rem; }
+.comparison ul { list-style: none; padding: 0; }
+.comparison li + li { margin-top: 1.25rem; }
+.comparison small { display: block; margin-top: .35rem; }
+.archive h2 + p { margin-bottom: .75rem; }
+@media (max-width: 36rem) {
+  .long { display: none; }
+  .short { display: inline; }
+  th:first-child, td:first-child { width: 1.75rem; }
+  th, td { padding: .525rem 0 .525rem .25rem; }
+  tbody th { font-size: .875rem; }
+  tbody td { font-size: .8125rem; }
+  .season { font-size: .8125rem; }
+  nav { column-gap: .875rem; }
+  h1 { font-size: 1.4rem; }
+}
+@media (max-width: 23rem) {
+  tbody td, thead th { font-size: .75rem; }
+  tbody th { font-size: .8125rem; }
+  th:first-child, td:first-child { width: 1.4rem; }
+}

@@ -16,8 +16,8 @@ load_dotenv(dotenv_path=ENV_PATH) #SHHHHHHH
 
 # ── Config
 API_KEY = os.getenv("CFBD_API_KEY")
-YEAR = 2025
-WEEK = 5  # dont forget to change for next week!!!!!!!!!!!! :D 
+YEAR = 2026
+WEEK = 15  # Regular-season CFBD mode. Use season.py for bowls and the playoff.
 
 # Wins-first knobs
 ALPHA_WIN = 0.6          # opponent quality inside wins
@@ -163,9 +163,13 @@ def build_weekly_coaches_maps(year: int, max_week: int, fbs_keys: set[str]) -> d
       - R_map_w: display team -> rank (1..25)
     If a week has no poll, its maps will be empty; we'll fallback later.
     """
-    out: dict[int, tuple[dict[str,float], dict[str,int]]] = {}
-    for w in range(1, max_week + 1):
-        df = get_coaches_poll_for_week(year, w)
+    polls = {w: get_coaches_poll_for_week(year, w) for w in range(1, max_week + 1)}
+    return coaches_maps(polls, fbs_keys)
+
+
+def coaches_maps(polls, fbs_keys):
+    out = {}
+    for w, df in polls.items():
         q_map: dict[str,float] = {}
         r_map: dict[str,int] = {}
         if not df.empty:
@@ -280,7 +284,16 @@ def main() -> None:
         for _, r in srs_df.iterrows():
             srs_Q_map[r["team"]] = float(r["Q_srs"])
 
-    wp_by_week = build_win_pct_by_week(games_df, WEEK)  # {(team, week): win_pct}
+    top25 = score_season(games_df, conf_map, weekly_poll_maps, srs_Q_map)
+    top25.to_csv("cfbd_top25.csv")
+    print(top25)
+
+
+def score_season(games_df, conf_map, weekly_poll_maps, srs_Q_map):
+    """Both providers use the same scoring, aggregation, and tie-breaks."""
+    fbs_name_map = {_norm_team(team): team for team in conf_map}
+    games_df = games_df.assign(t_key=games_df.team.map(_norm_team), o_key=games_df.opp.map(_norm_team))
+    wp_by_week = build_win_pct_by_week(games_df, int(games_df.week.max()))
 
     # 4) Per-game values using WEEK-SPECIFIC rank/quality + P4 tier for UNRANKED
     out_rows = []
@@ -379,11 +392,8 @@ def main() -> None:
 
     top25 = combined[["team", "WinsScore", "AvgOppQ", "RankedWins", "UnrankedWins"]].head(25).copy()
 
-    out_path = Path("cfb_top25.csv")
-    top25.to_csv(out_path, index=True)
-    print(top25)
+    return top25
 
-    print(f"\n[done] Wrote Top-25 to {out_path.resolve()} (week-of-game polls + P4 weighting)")
 
 if __name__ == "__main__":
     main()
