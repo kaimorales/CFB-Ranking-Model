@@ -1,0 +1,21 @@
+.study .teams :is(td, th):nth-child(2) { text-align:left; }
+.study .teams :is(td, th):first-child { width:2rem; }
+.study .teams .breakdown td { font:.875rem/1.55 Inter, sans-serif; text-align:left; padding:.85rem 0; color:var(--ink); }
+.teams button[aria-expanded="true"] { text-decoration:underline; text-underline-offset:3px; }
+.study figure .section-head { margin-bottom:.8rem; }
+.study figure figcaption, .study .section-head h2 { margin:0; }
+.study #season-chart + p { margin-top:.8rem; }
+.study .tools { margin:1.25rem 0 .25rem; gap:.6rem; }
+.study .tools select { margin:0; }
+.study .tools input { min-width:0; flex:1 0 10rem; }
+.study select { font-size:.8125rem; }
+.study #games .pages { margin:.4rem 0 .75rem; }
+.study #games .pages span { font-size:.8125rem; }
+@media(max-width:25rem) {
+  .study .tools select { flex:auto; padding:.4rem .2rem; font-size:.75rem; }
+  .study .teams :is(td, th):first-child { width:1.4rem; }
+  .study .teams [data-team] { gap:.4rem; }
+  .study .teams [data-team] img { width:1.2rem; height:1.2rem; }
+  .study .teams { margin-top:.75rem; }
+  .study .pages { gap:.6rem; }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does play-by-play data improve the rankings? — CFB Rank</title>
+  <meta name="description" content="Testing a third college football ranking formula on 12 seasons of scores, play-by-play data and program history.">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <link rel="stylesheet" href="v3.css">
+  <script defer src="v3.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+  <main class="study" id="top">
+    <a class="back" href="./">← College football Top 25</a>
+    <h1>Does play-by-play data improve the rankings?</h1>
+    <p class="meta">Kai Morales · V3 experiment · January 1, 2027</p>
+    <nav aria-label="Study"><a href="#results">Results</a><a href="#games">Disagreements</a><a href="#standings">V3 Top 25</a><a href="#methodology">Formula</a></nav>
+    <p>My <a href="study.html">second formula</a> knows the final score, who played and where. For the third, I wanted to know how often each offense moved the chains, how far it drove and how much of a team’s strength carried over from previous seasons.</p>
+    <p>Across 1,879 games, V3 ranked the winner higher <strong>77.1%</strong> of the time. V2 got <strong>76.3%</strong> and the AP got <strong>75.4%</strong>. The surprise was that removing all the play data left V3 with exactly the same number of correct picks.</p>
+    <section id="results">
+      <h2>Where the edge came from</h2>
+      <p>In games between two AP-ranked teams, V3 was right 70.2% of the time against 63.1% for the AP. That’s 25 of the 32 extra wins in less than a fifth of the games.</p>
+      <table aria-label="Higher-ranked team wins in Weeks 6 through 14">
+        <thead><tr><th>2015–26</th><th>Games</th><th>V3</th><th>V2</th><th>AP</th></tr></thead>
+        <tbody>
+          <tr><th>Two ranked</th><td>352</td><td>247</td><td>234.5</td><td>222</td></tr>
+          <tr><th>One ranked</th><td>1,527</td><td>1,202</td><td>1,198.5</td><td>1,195</td></tr>
+          <tr><th>All</th><td>1,879</td><td>1,449</td><td>1,433</td><td>1,417</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">Ranked means AP Top 25 before kickoff. Tied model ratings earn half credit. The AP makes no pick between two unranked teams or teams tied in its poll.</p>
+      <figure>
+        <div class="section-head"><figcaption>Extra wins over AP</figcaption>
+          <select id="subset" aria-label="Chart sample"><option value="years">All games</option><option value="rankedYears">Two ranked</option></select>
+        </div>
+        <div id="season-chart" aria-live="polite"></div>
+        <p class="caption" id="chart-note"></p>
+      </figure>
+      <p>Most of the overall lead came early. From 2015–18, V3 beat AP by 26 games. From 2019–26, V3 went 957 for 1,250, six ahead of AP and one behind V2. In 2026, V3 and AP tied at 116 of 159.</p>
+      <p>I set a target of three percentage points over AP. The result was +1.70 points. Resampling whole seasons gave a 95% interval from −0.05 to +3.32 points. Against V2 it was +0.85 points, with an interval from −0.96 to +2.37. Neither rules out a tie.</p>
+      <details>
+        <summary>Does the ranked matchup result hold up?</summary>
+        <p>V3 beat AP in nine seasons of ranked matchups, lost two and tied one. It went 55–30 when the two disagreed. The 95% interval for the 7.10-point lead ran from +2.14 to +12.08 points. This is a secondary comparison among several, with no multiple-testing correction.</p>
+        <p>Of the 25 extra correct picks, 20 came when V3 preferred the home team and five at neutral sites. When V3 preferred the visiting team, both lists got 83 of 153 right. In 2019–26 the overall ranked matchup gap narrowed to 150–141 across 224 games.</p>
+      </details>
+    </section>
+    <section id="games">
+      <h2>The 180 disagreements</h2>
+      <p>V3 got 106 right and AP got 74. Before Week 10 in 2026, V3 put Notre Dame ahead of No. 1 Miami and got it right. That same week it had LSU just above Alabama. Alabama won by 18.</p>
+      <div class="tools">
+        <select id="game-year" aria-label="Game season"><option value="">All seasons</option></select>
+        <select id="filter" aria-label="Which disagreements"><option value="all">All disagreements</option><option value="ranked">Two ranked</option><option value="won">V3 right</option><option value="lost">AP right</option></select>
+        <input type="search" id="find" placeholder="Search teams" aria-label="Search teams">
+      </div>
+      <div id="log"></div>
+      <div class="pages"><span id="count" role="status"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+      <p class="caption">Select a game for the box score. The winning team is in bold. NR means unranked by AP.</p>
+    </section>
+    <section>
+      <h2>What was worth adding?</h2>
+      <p>I trained the same formula four ways. Each time I removed an input, I refit the remaining weights using earlier seasons. The two middle columns count correct picks in the AP sample and all FBS games. The last column shows the average error in the predicted scoring margin, in points, across all 5,660 FBS games in the test weeks.</p>
+      <table aria-label="Effects of removing play data and historical scores">
+        <thead><tr><th>Inputs</th><th>Of 1,879</th><th>Of 5,660</th><th>Error</th></tr></thead>
+        <tbody>
+          <tr><th>Scores</th><td>1,431</td><td>3,986.5</td><td>13.06</td></tr>
+          <tr><th>+ Plays only</th><td>1,437</td><td>3,981.5</td><td>12.92</td></tr>
+          <tr><th>+ History only</th><td>1,449</td><td>4,037</td><td>12.80</td></tr>
+          <tr><th>+ Both (V3)</th><td>1,449</td><td>4,032</td><td>12.69</td></tr>
+        </tbody>
+      </table>
+      <p>Past seasons helped the ranking most. The version without plays also matched V3’s 247 correct picks between ranked teams. Adding play data to scores and history fixed 34 picks and spoiled 34 others in the AP sample. It helped estimate how far apart teams were, even when it didn’t improve their order.</p>
+      <p>For a separate matchup forecast, I added three points to the home team. V3 called 4,068 of 5,660 winners, against 4,040 without plays and 4,003 for V2. Those forecasts include venue. The rankings above always compare teams on a neutral field.</p>
+    </section>
+    <section id="standings">
+      <div class="section-head"><h2>Experimental Top 25</h2><select id="season" aria-label="Final season"></select></div>
+      <p class="caption">Regular-season final. Select a team to see what moved its rating. V2 remains the <a href="./">official list</a>.</p>
+      <table class="teams" aria-label="Final experimental rankings">
+        <thead><tr><th>#</th><th>Team</th><th>V2 rank</th><th>V3 rating</th></tr></thead>
+        <tbody id="teams"></tbody>
+      </table>
+      <div class="notes"><button id="expand" aria-expanded="false">Show all teams</button><a href="data/v3/ratings.csv" download>Weekly ratings CSV</a></div>
+    </section>
+    <section id="methodology">
+      <h2>How V3 works</h2>
+      <p>Each season starts with the last three years of regular-season scores. The most recent year gets its own weight. The other two are averaged. A team with no history starts near average. As games accumulate, current results displace the earlier estimate.</p>
+      <p>I adjust scoring margins for venue, then reduce the effect of blowouts. H is +3 at home, −3 away and zero at a neutral site. A home win by 10 starts as a seven-point margin.</p>
+      <div class="method-math">\[y = 42\tanh\left(\frac{\text{margin} - H}{42}\right)\]</div>
+      <p>I fit opponents together so the same performance counts for more against a strong team. Let \(X\) record the two teams in each game, \(p\) be their historical ratings and \(I\) the identity matrix. The score and history components share a denominator.</p>
+      <div class="method-math">\[S=(X^TX+4I)^{-1}X^Ty\]\[P=(X^TX+4I)^{-1}4p\]</div>
+      <p>I repeat the opponent adjustment for success rate, capped yards per play, yards per drive, scoring opportunities and points per drive. Each component measures how much the plays change the picture relative to the scores from those same games.</p>
+      <p>Before each season, I fit the weights to predict scoring margins in earlier seasons. They stay fixed all year. The 2015 model uses starting weights. Each week’s ratings use only completed earlier weeks. The model never sees poll positions.</p>
+      <p>I used 1,150,606 plays and 205,782 drives from 8,545 of 8,659 games. For the other 114, I kept the scores and omitted the missing play statistics. The replay uses FBS regular-season games in Weeks 6–14. Final standings run through the last regular-season game, including conference championships. Bowls and playoff games are excluded.</p>
+      <p>I already knew the historical AP and V2 results. The <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/d5c2f0b/v3/PROTOCOL.md">plan</a> and <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/6b81403/v3/model.py">model</a> were fixed before I scored V3. This is still a retrospective test. The next step is to <a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/v3/forward.md">publish both rankings before kickoff</a> in 2027.</p>
+      <p class="caption">Scores and polls from ESPN. Play data adapted from <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_pbp">SportsDataverse</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://github.com/kaimorales/CFB-Ranking-Model/tree/main/v3">methods and sources</a>.</p>
+      <p><a href="data/v3/games.csv" download>Game predictions</a> · <a href="data/v3/report.json">Full results</a></p>
+    </section>
+    <footer><a href="./">Rankings</a><a href="study.html">V2 study</a><a href="#top">Back to top</a></footer>
+  </main>
+</body>
+</html>

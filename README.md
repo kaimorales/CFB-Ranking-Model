@@ -2,7 +2,11 @@
 
 Weekly college football strength ratings for 2015–2026. GitHub Pages serves the static files on main. The [study](https://cfbrank.org/study.html) compares each week's rankings with later game results. The [original wins-first model](https://cfbrank.org/wins-first.html) and [2025 archive](https://cfbrank.org/weeks.html) are still available.
 
-## Reproduce the study offline
+## Experimental v3
+
+The [v3 study](https://cfbrank.org/v3.html) adds play efficiency, drive production and three prior seasons of scores. The official rankings remain on v2. After installing the packages below, run `python -m v3.replay` to reproduce the [new comparison](v3/README.md) offline from the same directory. The [optional 2027 v3 test](v3/forward.md) uses separate pregame files.
+
+## Reproduce the v2 study offline
 
 Install the dependencies once from the repository root. The replay uses the checked-in data and needs no API key.
 
