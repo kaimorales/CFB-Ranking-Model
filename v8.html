@@ -8,20 +8,9 @@
   <link rel="stylesheet" href="methodology.css?v=3">
   <script defer src="data/v8/scores.js"></script>
   <script defer src="v8.js"></script>
+  <script defer src="score-table.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
-  <style>
-    #rankings .log { text-align:left; color:var(--ink); padding:.5rem 0 1rem; font:inherit; cursor:auto }
-    #rankings .log:hover { background:var(--paper) }
-    .log ol { list-style:none; padding:0; margin:.75rem 0 }
-    .log li { display:grid; align-items:baseline; grid-template-columns:1fr 4rem 4rem 4rem; gap:.25rem; font-size:.8125rem; margin:.35rem 0 }
-    .log span { text-align:right; font:.8rem var(--mono) }
-    .log li:first-child, .log li:first-child span { color:var(--muted); font: .75rem Inter,sans-serif }
-    [aria-expanded=true][data-team] { text-decoration:underline; text-underline-offset:.25em }
-    @media(max-width:30rem) {
-      .log li { grid-template-columns:1fr 3rem 3rem 3.2rem; font-size:.75rem }
-      .log span { font-size:.72rem }
-    }
-  </style>
+  <link rel="stylesheet" href="score-table.css">
 </head>
 <body>
 <main class="strength">

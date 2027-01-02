@@ -2,6 +2,10 @@
 
 Weekly college football strength ratings for 2015–2026. GitHub Pages serves the static files on main. The [study](https://cfbrank.org/study.html) compares each week's rankings with later game results. The [original wins-first model](https://cfbrank.org/wins-first.html) and [2025 archive](https://cfbrank.org/weeks.html) are still available.
 
+## Experimental v9
+
+[What was that win worth?](v9.html) averages opponent-adjusted game grades with four opening entries. The [study](v9/README.md) tests whether updating earlier opponents helps. V2 remains official.
+
 ## Experimental v8
 
 [One rule for every game](v8.html) transfers one rating point for every eight points a team beats its expected margin by. The [study](v8/README.md) covers 12 seasons with game logs and an offline replay. V2 remains official.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What was that win worth? — CFB Rank V9</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <script defer src="data/v8/scores.js"></script>
+  <script defer src="data/v9/previous.js"></script>
+  <script defer src="v9.js"></script>
+  <script defer src="score-table.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="score-table.css">
+</head>
+<body>
+<main class="strength">
+  <a class="back" href="index.html">← Official Top 25</a>
+  <header>
+    <div class="title">
+      <h1>What was that win worth?</h1>
+      <div class="period">
+        <select id="year" aria-label="Season"></select>
+        <select id="week" aria-label="Results included through"><option value="final">Final</option></select>
+      </div>
+    </div>
+    <p class="meta">V9 · A September win can grow in value as you learn more about your opponent.</p>
+    <nav aria-label="Study"><a href="#rankings">Top 25</a><a href="#methodology">Formula</a><a href="#results">Track record</a></nav>
+  </header>
+  <section id="rankings" aria-label="V9 rankings">
+    <table aria-label="Neutral strength in points">
+      <thead><tr><th scope="col">#</th><th scope="col">Team <span class="hint">· Game log</span></th><th scope="col">W–L</th><th scope="col">Rating</th></tr></thead>
+      <tbody id="teams"></tbody>
+    </table>
+    <div class="notes"><button id="more" aria-expanded="false">Show all teams</button><a download href="data/v9/ratings.csv">Weekly rankings CSV</a></div>
+    <p class="caption" id="scope" role="status">Loading the regular season…</p>
+    <noscript>Enable JavaScript for the game logs or download the rankings above.</noscript>
+  </section>
+  <section id="methodology">
+    <h2>Each game gives you a grade</h2>
+    <p>Beat a team rated +10 by seven on a neutral field and the game is worth +17. If that opponent’s rating climbs to +14 by November, the same game is now worth +21.</p>
+    <div class="method-math">\[ R_i = \frac{3P_i + \displaystyle\sum_{g=1}^{n_i} (R_{o_g} + m_g)}{4 + n_i} \]</div>
+    <p>Each grade adds your opponent’s current rating \(R_{o_g}\) to your margin \(m_g\). Subtract three from a home margin and add three on the road. A loss by four is a margin of −4 before that adjustment.</p>
+    <p>Start with four entries. Three are last year’s final rating \(P_i\) and one is zero. Then add one grade for each of your \(n_i\) games and average the list. Your opening rating is 75% of last year’s. After eight games, this season supplies two thirds of the average.</p>
+    <p>Every team affects its opponents, so I solve the averages together each week. Only completed weeks count. You can open any team above to see the arithmetic.</p>
+    <p class="caption">The four opening entries and three points for home field are assumptions. New programs start at zero. The historical replay begins in 2011.</p>
+  </section>
+  <section id="results">
+    <h2>Does it improve on V8?</h2>
+    <p>On the 1,879 games where AP had a preference, V9 ranked <strong>1,446 winners higher</strong> (76.96%). It corrected 39 of <a href="v8.html">V8’s</a> misses and gave back 28 correct picks.</p>
+    <div class="study">
+      <table aria-label="Winners ranked higher">
+        <thead><tr><th>Matchups</th><th>Games</th><th>V9</th><th>V8</th><th>AP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both ranked</th><td>352</td><td>250</td><td>243</td><td>222</td></tr>
+          <tr><th scope="row">One ranked</th><td>1,527</td><td>1,196</td><td>1,192</td><td>1,195</td></tr>
+          <tr><th scope="row">All FBS</th><td>5,660</td><td>4,002</td><td>4,011</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nearly all the advantage over AP came when both teams were ranked. Across the full FBS schedule, V8 led by nine. <a href="v7.html">V7</a> still leads both on each sample.</p>
+    <details><summary>How much did revisiting opponents help?</summary>
+      <p>Keeping each opponent at its pregame rating gave 1,442 correct on the AP sample and 4,013 across all FBS games. Revisiting opponents gained four on the first measure and cost eleven on the second.</p>
+      <p>Starting everyone at zero each season gave 1,425 on AP games. Giving less weight to surprising margins gave 1,440. Neither change made the main formula.</p>
+    </details>
+    <details><summary>How strong is the evidence?</summary>
+      <p>V9’s lead over AP was 1.54 percentage points. Resampling whole seasons together 20,000 times gave a 95% interval of +0.17 to +2.93 points. The lead over V8 was 0.59 points with an interval of +0.05 to +1.20. Repeated work on the same seasons adds uncertainty those intervals miss.</p>
+    </details>
+    <p class="caption">Weeks 6–14, 2015–26. Every matchup where the AP preferred one team counts. Rankings are neutral. Adding the actual venue separately gave V9 and V7 the same 1,460 correct game forecasts on that sample.</p>
+    <div class="notes"><a href="data/v9/games.csv" download>All 5,660 games</a><a href="data/v9/report.json">Season results</a></div>
+  </section>
+</main>
+</body>
+</html>
