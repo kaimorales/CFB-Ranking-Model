@@ -27,6 +27,14 @@ class ReplayTests(unittest.TestCase):
                     else:
                         self.assertEqual(value, "" if row.get(key) is None else str(row[key]))
 
+    def test_public_ledger(self):
+        with (DATA / "results.csv").open() as file:
+            for row, exported in zip(self.rows, csv.DictReader(file), strict=True):
+                self.assertEqual(exported["id"], row["id"])
+                self.assertEqual(float(exported["cfbRankCorrect"]), row["strength"])
+                self.assertEqual(exported["apCorrect"], "" if row["ap"] is None else str(row["ap"]))
+                self.assertNotIn("v1", exported)
+
     def test_matched_samples_and_ties(self):
         groups = self.report["groups"]
         self.assertTrue(self.report["promote"])

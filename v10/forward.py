@@ -14,7 +14,7 @@ import numpy as np
 
 from audit.trials import Adaptive, evidence
 from v2 import forward as v2
-from v2.evaluate import DATA, ROOT
+from v2.evaluate import DATA, ROOT, write_results
 from v3 import plays
 from v3.metrics import home_probability, metrics
 from v4.forward import inputs
@@ -290,6 +290,8 @@ def tracker():
             created=saved["created"],
             firstKickoff=saved["firstKickoff"],
             lock=f"data/v10/forward/2027/{path(week).name}",
+            publicLock=f"data/forward/2027/{path(week).name}",
+            strength=None,
             status="locked",
             n=None,
             ap=None,
@@ -309,7 +311,13 @@ def tracker():
                 raise ValueError("Changed grade or publication evidence")
             ap = result["primary"]
             all_games = result["fbs"]["v101"]
+            # Publish the official picks independently of the research comparisons.
+            games = result["games"]
+            public = f"results-{week:02}.csv"
+            write_results(OUT / public, (dict(g, year=2027) for g in games))
             row.update(
+                strength=sum(g["strength"] for g in games if g["ap"] is not None),
+                publicResult=f"data/v10/forward/2027/{public}",
                 status="graded",
                 n=ap["v101"]["n"],
                 ap=result["ap"],

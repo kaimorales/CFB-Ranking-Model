@@ -14,22 +14,21 @@
   const split=g=>g.strength!==0.5 && g.strength!==g.ap;
   const sampleFilters={split,won:g=>split(g)&&g.strength,lost:g=>split(g)&&g.ap,
     right:g=>g.strength===1,wrong:g=>g.strength===0,all:()=>true};
-  const groups={all:()=>true,history:y=>y>=2016&&y<=2025&&y!==2020,
-    development:y=>y>=2016&&y<=2022&&y!==2020,validation:y=>y>=2023&&y<=2025};
   const bar=(label,count,n)=>`<div class="summary-bar"><span>${label}</span>
     <span class="track"><i style="width:${pct(count,n)}"></i></span><span>${count}/${n} · ${pct(count,n)}</span></div>`;
 
   function summary() {
     const r=(data.groups[year.value] || data.years[year.value])[subset.value];
+    if (!r.n) { get("comparison").textContent="No games in this sample."; reset(); return; }
     const gap=+(r.strength-r.ap).toFixed(1);
-    const outcome=gap===0?"The model and AP finished even.":`${gap>0?"Strength":"AP"} led by ${Math.abs(gap)} ${Math.abs(gap)===1?"game":"games"}.`;
-    get("comparison").innerHTML=bar("Strength",r.strength,r.n)+bar("AP",r.ap,r.n)+bar("Wins-first",r.v1,r.n)+
-      `<p class="caption">${outcome} In ${r.modelOnly+r.apOnly} disagreements, the strength model got ${r.modelOnly} right and the AP got ${r.apOnly}.${r.ties?" "+r.ties+" tied model ratings earned half credit each.":""}</p>`;
+    const outcome=gap===0?"CFB Rank and AP finished even.":`${gap>0?"CFB Rank":"AP"} led by ${Math.abs(gap)} ${Math.abs(gap)===1?"game":"games"}.`;
+    get("comparison").innerHTML=bar("CFB Rank",r.strength,r.n)+bar("AP",r.ap,r.n)+
+      `<p class="caption">${outcome} In ${r.modelOnly+r.apOnly} disagreements, CFB Rank got ${r.modelOnly} right and the AP got ${r.apOnly}.${r.ties?" "+r.ties+" tied model ratings earned half credit each.":""}</p>`;
     reset();
   }
   function seasonTable() {
     get("season-rows").innerHTML=Object.entries(data.years).reverse().map(([y,{primary:r}])=>
-      `<tr><td><button data-year="${y}">${y}</button></td><td>${r.n}</td><td>${r.strength}</td><td>${r.ap}</td><td>${r.v1}</td></tr>`
+      `<tr><td><button data-year="${y}">${y}</button></td><td>${r.n}</td><td>${r.strength}</td><td>${r.ap}</td><td>${r.strength>r.ap?"+":""}${r.strength-r.ap}</td></tr>`
     ).join("");
     get("season-rows").onclick=e=>{
       if (!e.target.dataset.year) return;
@@ -55,7 +54,7 @@
   }
   function render() {
     if (!decisions) return;
-    const season=groups[year.value] || (y=>y===Number(year.value));
+    const season=y=>year.value==="all" || y===Number(year.value);
     const q=search.value.toLowerCase().trim();
     const matching=decisions.filter(g=>season(g.year)&&subsetFilters[subset.value](g)&&sampleFilters[sample.value](g)
       &&[g.home,g.away].some(t=>t.toLowerCase().includes(q)));

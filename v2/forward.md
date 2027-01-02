@@ -26,6 +26,8 @@ python -m v2.forward grade 6
 
 Save the JSON output separately if needed. The grader checks the snapshot against the AP list, FBS field, final fixtures and predictions reproduced from the stored pregame inputs. It uses the locked picks to score the actual winners. The `primary` sample contains exactly the games where AP ordered the teams. The report also includes all FBS games, matched Top 25 and venue samples, plus game-level decisions. Only nonempty samples appear. For each sample, divide total correct credit by `n` for accuracy. Pool counts across all eligible weeks before comparing percentages. Report coverage and missing weeks alongside the scores.
 
+To update the public tracker, use the same lock in the [manual publication workflow](../v10/forward.md). Record the host receipt and grade the week there. The public counts come from these official picks.
+
 ## Limits and checks
 
 - The tool rejects duplicate local files, incomplete polls, missing weeks, duplicate games, unexpected game states, late locks and changed or incomplete submissions. It cannot prove local file history or independently detect every omission in a provider’s feed. Check the slate against a second schedule and confirm the clock before submitting.

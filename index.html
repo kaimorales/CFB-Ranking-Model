@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css?v=4">
   <link rel="stylesheet" href="methodology.css?v=3">
   <script defer src="strength.js"></script>
-  <script defer src="study.js"></script>
+  <script defer src="study.js?single=1"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
 </head>
 <body>
@@ -30,10 +30,7 @@
       <nav aria-label="Explore">
         <a href="#history">Track record</a>
         <a href="#methodology">Methodology</a>
-        <a href="mistakes.html">Mistake study</a>
         <a href="2027.html">2027 tracker</a>
-        <a href="#models">All models</a>
-        <a href="weeks.html">Archive</a>
       </nav>
     </header>
 
@@ -89,13 +86,10 @@
 
     <section id="history">
       <h2>Track record</h2>
-      <p>I want to know which team is stronger on a neutral field. My test is simple. Does my ranking put the eventual winner higher more often than the AP Poll does?</p>
+      <p>How often does the higher-ranked team win? I compared CFB Rank with the AP Poll on the same games, using the rankings before kickoff.</p>
       <div class="study-filters">
         <select aria-label="Evaluation period" id="year">
           <option value="all">2015–2026</option>
-          <option value="history">Original 9 seasons</option>
-          <option value="development">Development</option>
-          <option value="validation">2023–2025</option>
           <option>2026</option><option>2025</option><option>2024</option><option>2023</option>
           <option>2022</option><option>2021</option><option>2020</option><option>2019</option>
           <option>2018</option><option>2017</option><option>2016</option><option>2015</option>
@@ -109,13 +103,13 @@
         </select>
       </div>
       <div id="comparison" aria-live="polite">
-        <p>Across 1,879 games, the strength model scored 1,433 correct, the AP 1,417 and the wins-first model 1,388. Tied ratings get half credit.</p>
+        <p>Across 1,879 games, CFB Rank ranked the winner higher 1,433 times and the AP did so 1,417 times. Tied ratings get half credit.</p>
       </div>
       <details id="by-season">
         <summary>Season by season</summary>
-        <p class="caption">Correct picks on every game the AP could order in Weeks 6–14. Select a year to inspect the games.</p>
+        <p class="caption">Correct picks in Weeks 6–14. Net is the number of extra correct picks over the AP. Select a year to inspect the games.</p>
         <table aria-label="Season results">
-          <thead><tr><th>Year</th><th>Games</th><th>Strength</th><th>AP</th><th>Wins-first</th></tr></thead>
+          <thead><tr><th>Year</th><th>Games</th><th>CFB Rank</th><th>AP</th><th>Net</th></tr></thead>
           <tbody id="season-rows"></tbody>
         </table>
       </details>
@@ -124,10 +118,10 @@
         <div class="tools">
           <select id="sample" aria-label="Game result">
             <option value="split">Disagreements</option>
-            <option value="won">Only strength was right</option>
+            <option value="won">Only CFB Rank was right</option>
             <option value="lost">Only AP was right</option>
-            <option value="right">All model wins</option>
-            <option value="wrong">All model misses</option>
+            <option value="right">All CFB Rank wins</option>
+            <option value="wrong">All CFB Rank misses</option>
             <option value="all">All games in sample</option>
           </select>
           <input id="team-filter" type="search" aria-label="Filter results by team" placeholder="Search teams">
@@ -143,15 +137,15 @@
         <summary>What the comparison measures</summary>
         <p>I replayed each regular season one week at a time. In Weeks 6–14, I froze the model after the previous week, then checked its order against the next results. A team ranked by the AP outranks a team outside its Top 25. I skip AP ties and games with two AP-unranked teams.</p>
         <p>The main test uses every game the AP could order, even when neither team made my Top 25. “Both lists pick a side” requires at least one team in my Top 25 too. A team with no FBS results starts at zero and has no displayed rank. Equal model ratings earn half credit on the main test and make no pick in the two-list comparison. The test compares rankings directly, without adding a second home advantage for the upcoming game.</p>
-        <p>These are historical replays. The wins-first column applies the corrected 2026 rules to earlier seasons. The <a href="weeks.html">original archive</a> preserves the rankings I actually published.</p>
+        <p>These results come from replaying past seasons. The <a href="2027.html">2027 tracker</a> counts only forecasts published before kickoff.</p>
       </details>
-      <p class="research-link"><a href="study.html">Read the model study</a> · <a href="data/games.csv" download>Download every game</a></p>
+      <p class="research-link"><a href="study.html">Where the ranking got it right and wrong</a> · <a href="data/results.csv" download>Download every game</a></p>
     </section>
 
     <section id="methodology">
       <h2>Methodology</h2>
-      <p>I started with a <a href="wins-first.html">wins-first ranking</a> that rewarded teams for beating ranked opponents. But a team can play well against a difficult schedule and lose more often. I wanted a measure of how strong each team is right now.</p>
-      <p>The new model starts each season from scratch. It uses only final scores, opponents and game locations. There are no poll inputs, conference bonuses or preseason rankings.</p>
+      <p>CFB Rank estimates how strong each team is on a neutral field. A road win by three tells us something different from a home win by three. Who you played matters, too.</p>
+      <p>Every team starts the season at zero. The only inputs are the final score, the opponent and the location of each game.</p>
 
       <h3>What was the margin on a neutral field?</h3>
       <p>I subtract three points from the home team’s margin, add three for the road team and leave neutral games alone. For Georgia’s 20–17 road win at Alabama, that gives Georgia a six-point margin.</p>
@@ -180,21 +174,6 @@
       <h3>What counts</h3>
       <p>Only completed regular-season games between FBS teams count, including conference championships. Bowls, playoff games and FCS opponents are excluded. Final standings include the last regular-season week even when it falls outside the evaluation window.</p>
       <p>Game data and comparison polls come from <a href="https://www.espn.com/college-football/scoreboard">ESPN</a>. The <a href="https://github.com/kaimorales/CFB-Ranking-Model">code and inputs</a> are public.</p>
-    </section>
-    <section id="models">
-      <h2>Ranking models</h2>
-      <p><a href="study.html">V2 is the official ranking</a>. The experiments below use the same weekly cutoffs. See <a href="mistakes.html#benchmark">the head-to-head results</a> or <a href="2027.html">follow the 2027 season</a>.</p>
-      <ul>
-        <li><a href="v10.html">V10 and V10.1</a> · Score and play efficiency</li>
-        <li><a href="v9.html">V9</a> · Opponent-adjusted game grades</li>
-        <li><a href="v8.html">V8</a> · One rule for every game</li>
-        <li><a href="v7.html">V7</a> · Expectations before kickoff</li>
-        <li><a href="v6.html">V6</a> · Uncertainty in the Top 25</li>
-        <li><a href="v5.html">V5</a> · Neutral-field round robin</li>
-        <li><a href="v4.html">V4</a> · Players and matchups</li>
-        <li><a href="v3.html">V3</a> · Play and drive efficiency</li>
-        <li><a href="wins-first.html">V1</a> · Wins first</li>
-      </ul>
     </section>
     <footer>
       <span>CFB Rank by <a href="https://kmurakami.com/">Kai Morales</a></span>

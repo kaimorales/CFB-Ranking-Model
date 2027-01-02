@@ -157,6 +157,17 @@ def summarize(rows):
                 performance=performance(rows))
 
 
+def write_results(path, rows):
+    """Export public game results without unrelated research columns."""
+    keys = ("year week id date home away homePoints awayPoints neutralSite "
+            "homeRank awayRank homeAP awayAP strength ap").split()
+    with path.open("w", newline="") as output:
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(keys[:-2] + ["cfbRankCorrect", "apCorrect"])
+        for game in rows:
+            writer.writerow([game[k] for k in keys])
+
+
 def run():
     rows = [r for year in range(2015, 2027) for r in replay(read(year))]
     report = summarize(rows)
@@ -169,6 +180,7 @@ def run():
                                 lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
+    write_results(DATA / "results.csv", rows)
     # Only the fields the game explorer uses, only AP decisions.
     keys = "year week id date neutralSite home away homePoints awayPoints homeRank awayRank homeAP awayAP strength ap v1".split()
     save(DATA / "decisions.json", [{k:r[k] for k in keys} for r in rows if r["ap"] is not None])

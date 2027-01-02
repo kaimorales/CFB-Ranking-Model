@@ -34,6 +34,13 @@ class Prospective(unittest.TestCase):
             "awayPoints": 21,
             "neutralSite": True,
             "ap": 0,
+            "strength": 1,
+            "week": 6,
+            "date": "2027-10-03T12:00Z",
+            "homeRank": 2,
+            "awayRank": 1,
+            "homeAP": 1,
+            "awayAP": 2,
         }
         self.enterContext(
             patch.object(f.v2, "grade", return_value={"games": [self.final]})
@@ -80,6 +87,11 @@ class Prospective(unittest.TestCase):
         )
         with self.assertRaises(FileExistsError):
             f.grade(6)
+        self.assertEqual(item["strength"], 1)
+        self.assertEqual(item["publicLock"], "data/forward/2027/week-06.json")
+        public = (f.OUT / "results-06.csv").read_text().splitlines()
+        self.assertTrue(public[0].endswith("cfbRankCorrect,apCorrect"))
+        self.assertTrue(public[1].endswith(",1,0"))
         self.assertEqual(item["adaptive"], report["primary"]["adaptive"]["higher"])
         self.assertEqual(item["adaptiveFbs"], report["fbs"]["adaptive"]["higher"])
         self.assertEqual(json.loads(lock.read_text()), saved)
