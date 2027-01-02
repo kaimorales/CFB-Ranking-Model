@@ -112,23 +112,23 @@ def replay():
     return rows, tables, starts
 
 
-def summarize(rows):
+def summarize(rows, *, candidate="v9", models=MODELS):
     ap = [g for g in rows if g["ap"] is not None]
     if len(ap) != 1879:
         raise ValueError("Different AP sample")
 
     def group(games):
         years = [g["year"] for g in games]
-        grades = {k: correctness(games, k) for k in MODELS}
+        grades = {k: correctness(games, k) for k in models}
         if all(g["ap"] is not None for g in games):
             grades["ap"] = [g["ap"] for g in games]
         result = {
             "n": len(games),
             "correct": {k: sum(v) for k, v in grades.items()},
-            "ties": grades["v9"].count(0.5),
+            "ties": grades[candidate].count(0.5),
         }
         if len(set(years)) > 1:
-            main = grades["v9"]
+            main = grades[candidate]
             result["paired"] = {
                 k: {
                     "gain": sum(max(x - y, 0) for x, y in zip(main, v)),
@@ -136,9 +136,9 @@ def summarize(rows):
                     "intervalPP": paired_interval(years, main, v),
                 }
                 for k, v in grades.items()
-                if k != "v9"
+                if k != candidate
             }
-            result["forecasts"] = {k: metrics(games, k) for k in MODELS}
+            result["forecasts"] = {k: metrics(games, k) for k in models}
         return result
 
     return {

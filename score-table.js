@@ -1,7 +1,8 @@
-// Shared by the two score-only studies. Each supplies standings and gameLog.
+// Shared by the rating studies. Each supplies standings and gameLog.
 {
   const el = id => document.getElementById(id);
   const year = el("year"), week = el("week"), body = el("teams"), more = el("more");
+  const variant = el("variant");
   const signed = n => (n > 0 ? "+" : "") + n.toFixed(2);
   const escape = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
   let teams, all = false;
@@ -11,7 +12,8 @@
   function render() {
     const season = seasons[year.value];
     const through = week.value === "final" ? season.weeks.length : Number(week.value);
-    teams = standings(season, through, year.value);
+    teams = standings(season, through, year.value, variant?.value);
+    if (variant) describeVariant(year.value, variant.value);
     body.innerHTML = teams.slice(0, all ? teams.length : 25).map((t, i) =>
       `<tr><td>${i + 1}</td><th scope="row"><button data-team="${i}" aria-expanded="false">
         <img alt="" width="24" height="24" loading="lazy" src="https://a.espncdn.com/combiner/i?img=/i/teamlogos/ncaa/500/${t.id}.png&amp;w=64&amp;h=64">${escape(t.name)}</button></th>
@@ -35,6 +37,7 @@
     row.insertAdjacentHTML("afterend", `<tr id="log"><td class="log" colspan="4">
       ${gameLog(team, signed, escape)}</td></tr>`);
   });
+  if (variant) variant.onchange = render;
   year.onchange = week.onchange = render;
   more.onclick = () => { all = !all; render(); if (!all) el("rankings").scrollIntoView(); };
   render();

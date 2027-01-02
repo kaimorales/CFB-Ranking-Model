@@ -50,6 +50,7 @@ class GameGrades(unittest.TestCase):
         source = (
             (DATA / "v8/scores.js").read_text()
             + (OUT / "previous.js").read_text()
+            + (DATA.parent / "grade-average.js").read_text()
             + (DATA.parent / "v9.js").read_text()
         )
         source += """

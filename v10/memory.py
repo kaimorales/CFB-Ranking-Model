@@ -8,7 +8,7 @@ import numpy as np
 
 def peers(teams, prior):
     pools = defaultdict(list)
-    for t, info in teams.items():
+    for info in teams.values():
         if info["id"] in prior:
             pools[info["conference"]].append(prior[info["id"]])
     return {

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond the final score — CFB Rank V10</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <script defer src="data/v8/scores.js"></script>
+  <script defer src="data/v10/inputs.js"></script>
+  <script defer src="grade-average.js"></script>
+  <script defer src="data/v10/scales.js"></script>
+  <script defer src="v10.js"></script>
+  <script defer src="score-table.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="stylesheet" href="score-table.css">
+</head>
+<body>
+<main class="strength">
+  <a class="back" href="index.html">← Official Top 25</a>
+  <header>
+    <div class="title">
+      <h1>Beyond the final score</h1>
+      <div class="period">
+        <select id="year" aria-label="Season"></select>
+        <select id="week" aria-label="Results included through"><option value="final">Final</option></select>
+      </div>
+    </div>
+    <p class="meta">V10 · Half the grade comes from the score. The other half comes from how consistently and how far each team moved the ball.</p>
+    <nav aria-label="Study"><a href="#rankings">Top 25</a><a href="#methodology">Formula</a><a href="#results">Track record</a></nav>
+  </header>
+  <section id="rankings" aria-label="V10 rankings">
+    <div class="period"><select id="variant" aria-label="Rating formula">
+      <option value="original">V10 · Original</option>
+      <option value="calibrated">V10.1 · Calibrated</option>
+    </select></div>
+    <p id="conversion" class="caption" role="status" hidden></p>
+    <table aria-label="Neutral strength in points">
+      <thead><tr><th scope="col">#</th><th scope="col">Team <span class="hint">· Game log</span></th><th scope="col">W–L</th><th scope="col">Rating</th></tr></thead>
+      <tbody id="teams"></tbody>
+    </table>
+    <div class="notes"><button id="more" aria-expanded="false">Show all teams</button><a id="download" download href="data/v10/ratings.csv">Weekly rankings CSV</a></div>
+    <p class="caption" id="scope" role="status">Loading the regular season…</p>
+    <noscript>Enable JavaScript for the game logs or download the rankings above.</noscript>
+  </section>
+  <section id="methodology">
+    <h2>How convincing was the win?</h2>
+    <p>In 2026 Georgia beat Oklahoma 41–13 at home. But Georgia’s advantage was just 4.76 percentage points in play success and 0.09 capped yards per play. How much of that 28-point win should carry forward?</p>
+    <div class="method-math">\[ D_g = \frac{2M_g + S_g + 10Y_g}{4} - H_g \]</div>
+    <p>Start with the scoring margin \(M\). Give equal weight to the combined evidence from play success \(S\) and yards per play \(Y\). Subtract three at home, add three on the road and leave neutral games alone.</p>
+    <p>That gives Georgia an adjusted margin of <strong>+12.42</strong>. Add Oklahoma’s rating to get the game grade. Then average all the grades, exactly as in <a href="v9.html">V9</a>.</p>
+    <div class="method-math">\[R_i=\frac{3P_i+\displaystyle\sum_{g=1}^{n_i}(R_{o_g}+D_g)}{4+n_i}\]</div>
+    <p>Each team starts with three copies of its previous rating \(P_i\) and one zero. Each game adds one grade. All teams’ averages are solved together, so earlier opponents get reassessed after each week.</p>
+    <details><summary>How does V10.1 convert efficiency to points?</summary>
+      <p>Compute two ratings using the same schedule and opening rule. One uses scores alone. The other uses play efficiency alone whenever available. V10 averages them directly. V10.1 rescales each before taking the average.</p>
+      <div class="method-math">\[R_i^{*}=\tfrac12(a R_i^{\rm score}+b R_i^{\rm plays})\]</div>
+      <p>For each rating, fit a straight line through zero from predicted neutral gaps to actual margins adjusted for home field. The slope converts one unit of that rating into points. Use all earlier seasons’ evaluation games, beginning with factors of one in 2015. The game log applies those same factors to the opening values and each grade.</p>
+    </details>
+    <details><summary>How are plays counted?</summary>
+      <p>A successful play gains at least 50% of the yards needed on first down, 70% on second, and 100% on third or fourth. A turnover fails and gets zero yards. Each gain is limited to −10 through +20 yards before averaging. Use the difference in success rates in percentage points and the difference in capped yards per play.</p>
+      <p>The conversion factors and equal split are assumptions. Play counts cover 8,545 of 8,659 regular-season FBS games in 2015–26. The remaining 114 use the actual score margin, as do all games in the 2011–14 warmup.</p>
+      <p class="caption">Play data adapted from <a href="https://github.com/sportsdataverse/sportsdataverse-data/releases/tag/espn_cfb_pbp">SportsDataverse’s ESPN play files</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </details>
+  </section>
+  <section id="results">
+    <h2>Did it beat V7?</h2>
+    <p>V10 ranked <strong>1,457 of 1,879</strong> winners higher. It fixed 46 of <a href="v7.html">V7’s</a> misses and gave back 47 correct picks. That leaves V10 one behind V7 and 40 ahead of AP.</p>
+    <div class="study">
+      <table aria-label="Winners ranked higher">
+        <thead><tr><th>Matchups</th><th>Games</th><th>V10</th><th>V7</th><th>AP</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both ranked</th><td>352</td><td>244</td><td>253</td><td>222</td></tr>
+          <tr><th scope="row">One ranked</th><td>1,527</td><td>1,213</td><td>1,205</td><td>1,195</td></tr>
+          <tr><th scope="row">All FBS</th><td>5,660</td><td>4,042</td><td>4,075</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>V10 improved on V9 by 11 picks in the AP sample and 40 across the full schedule. With home field added for the upcoming game, V10 forecast 1,463 winners to V7’s 1,460 in the AP sample. Across all FBS games, V7 led 4,115 to 4,086.</p>
+    <details><summary>Which ingredients helped?</summary>
+      <p>Scores alone got 1,446 right. Splitting the grade between scores and success rate got 1,452. Scores and yards per play got 1,456. Play efficiency alone where available got 1,430. Both signals together with the score gave V10 its 1,457.</p>
+    </details>
+    <details><summary>Two follow-up experiments</summary>
+      <p>After seeing V10’s result, I tried converting the two ratings to point units using only earlier seasons for each fit. V10.1 tied V7 at 1,458 and got 4,043 right across the full schedule. It reduced the average error in predicted margins, but V7 remained more accurate on that measure.</p>
+      <p>V10.2 used the conference average for the fourth opening entry and halved the weight of old evidence every six weeks. It got 1,452 and 4,055. The table above keeps the original formula.</p>
+      <p><a href="data/v10/followups.json">Follow-up results and controls</a></p>
+    </details>
+    <p class="caption">Weeks 6–14 of 2015–26. Each ranking uses completed weeks only. On AP matchups the 95% interval for V10 minus V7 was −0.76 to +0.67 percentage points from 20,000 paired season resamples. These seasons have been studied repeatedly.</p>
+    <div class="notes"><a href="data/v10/games.csv" download>All 5,660 games</a><a href="data/v10/report.json">Season results</a></div>
+  </section>
+</main>
+</body>
+</html>
