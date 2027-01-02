@@ -1,0 +1,2262 @@
+{
+  "ap": {
+    "all": {
+      "n": 1879,
+      "oneScore": 658,
+      "withPlays": 1871,
+      "efficiencyWinner": 1523,
+      "efficiencyV101": 1455,
+      "sameVenue": 1818,
+      "bothWithin3": 190,
+      "v101Within3": 261,
+      "v101Within7": 619,
+      "v101Closer": 909,
+      "ap": 1417,
+      "apN": 1879,
+      "neutral": 75,
+      "v10.1": {
+        "rank": 1458.0,
+        "venue": 1457.0,
+        "mae": 12.375839606818982,
+        "medianGap": 10.602102089280429
+      },
+      "v7": {
+        "rank": 1458.0,
+        "venue": 1460.0,
+        "mae": 12.258547492383725,
+        "medianGap": 10.850967205343352
+      },
+      "soft": {
+        "rank": 1446.0,
+        "venue": 1458.0,
+        "mae": 12.52724043447222,
+        "medianGap": 9.413283195592582
+      },
+      "network": {
+        "rank": 1437.0,
+        "venue": 1434.0,
+        "mae": 12.769658919821952,
+        "medianGap": 9.197225414558323
+      },
+      "adaptive": {
+        "rank": 1463.0,
+        "venue": 1468.0,
+        "mae": 12.367563990736418,
+        "medianGap": 11.308921427593669
+      }
+    },
+    "split": {
+      "n": 88,
+      "oneScore": 39,
+      "withPlays": 88,
+      "efficiencyWinner": 72,
+      "efficiencyV101": 48,
+      "sameVenue": 79,
+      "bothWithin3": 72,
+      "v101Within3": 81,
+      "v101Within7": 88,
+      "v101Closer": 47,
+      "ap": 41,
+      "apN": 88,
+      "neutral": 4,
+      "v10.1": {
+        "rank": 44.0,
+        "venue": 49.0,
+        "mae": 12.528019603036967,
+        "medianGap": 1.170887414603517
+      },
+      "v7": {
+        "rank": 44.0,
+        "venue": 48.0,
+        "mae": 12.839166485380808,
+        "medianGap": 1.1754282748913072
+      },
+      "soft": {
+        "rank": 41.0,
+        "venue": 50.0,
+        "mae": 12.625756425058059,
+        "medianGap": 1.0558484286243957
+      },
+      "network": {
+        "rank": 44.0,
+        "venue": 47.0,
+        "mae": 12.787873965836678,
+        "medianGap": 2.139326026058959
+      },
+      "adaptive": {
+        "rank": 48.0,
+        "venue": 48.0,
+        "mae": 12.516001658922141,
+        "medianGap": 1.7428837659856926
+      }
+    },
+    "shared": {
+      "n": 377,
+      "oneScore": 235,
+      "withPlays": 376,
+      "efficiencyWinner": 210,
+      "efficiencyV101": 166,
+      "sameVenue": 347,
+      "bothWithin3": 46,
+      "v101Within3": 69,
+      "v101Within7": 180,
+      "v101Closer": 189,
+      "ap": 58,
+      "apN": 377,
+      "neutral": 13,
+      "v10.1": {
+        "rank": 0.0,
+        "venue": 35.0,
+        "mae": 17.071559604394245,
+        "medianGap": 7.1911968980598555
+      },
+      "v7": {
+        "rank": 0.0,
+        "venue": 35.0,
+        "mae": 17.04830278426686,
+        "medianGap": 7.4434611312449785
+      },
+      "soft": {
+        "rank": 5.0,
+        "venue": 46.0,
+        "mae": 16.11135940859604,
+        "medianGap": 6.564384890392269
+      },
+      "network": {
+        "rank": 28.0,
+        "venue": 52.0,
+        "mae": 15.817536594532957,
+        "medianGap": 6.581990164376303
+      },
+      "adaptive": {
+        "rank": 19.0,
+        "venue": 46.0,
+        "mae": 17.51948615756171,
+        "medianGap": 8.105067996411659
+      }
+    },
+    "bothRight": {
+      "n": 1414,
+      "oneScore": 384,
+      "withPlays": 1407,
+      "efficiencyWinner": 1241,
+      "efficiencyV101": 1241,
+      "sameVenue": 1392,
+      "bothWithin3": 72,
+      "v101Within3": 111,
+      "v101Within7": 351,
+      "v101Closer": 673,
+      "ap": 1318,
+      "apN": 1414,
+      "neutral": 58,
+      "v10.1": {
+        "rank": 1414.0,
+        "venue": 1373.0,
+        "mae": 11.114398108408048,
+        "medianGap": 12.578685337626812
+      },
+      "v7": {
+        "rank": 1414.0,
+        "venue": 1377.0,
+        "mae": 10.94537053593133,
+        "medianGap": 12.572061285958792
+      },
+      "soft": {
+        "rank": 1400.0,
+        "venue": 1362.0,
+        "mae": 11.565513234743626,
+        "medianGap": 11.159956466783907
+      },
+      "network": {
+        "rank": 1365.0,
+        "venue": 1335.0,
+        "mae": 11.955901630277861,
+        "medianGap": 10.844421647147138
+      },
+      "adaptive": {
+        "rank": 1396.0,
+        "venue": 1374.0,
+        "mae": 10.98472299236762,
+        "medianGap": 13.297335625060509
+      }
+    },
+    "v7Only": {
+      "n": 44,
+      "oneScore": 25,
+      "withPlays": 44,
+      "efficiencyWinner": 34,
+      "efficiencyV101": 10,
+      "sameVenue": 40,
+      "bothWithin3": 37,
+      "v101Within3": 41,
+      "v101Within7": 44,
+      "v101Closer": 5,
+      "ap": 24,
+      "apN": 44,
+      "neutral": 2,
+      "v10.1": {
+        "rank": 0.0,
+        "venue": 20.0,
+        "mae": 11.89433578805277,
+        "medianGap": 0.9523932509464593
+      },
+      "v7": {
+        "rank": 44.0,
+        "venue": 24.0,
+        "mae": 9.78817063517393,
+        "medianGap": 1.1876142390696955
+      },
+      "soft": {
+        "rank": 7.0,
+        "venue": 22.0,
+        "mae": 11.691009351683977,
+        "medianGap": 0.9078249484889072
+      },
+      "network": {
+        "rank": 16.0,
+        "venue": 18.0,
+        "mae": 11.676679669348493,
+        "medianGap": 1.5798268966421993
+      },
+      "adaptive": {
+        "rank": 12.0,
+        "venue": 20.0,
+        "mae": 11.65879269624301,
+        "medianGap": 1.890606194245259
+      }
+    },
+    "v101Only": {
+      "n": 44,
+      "oneScore": 14,
+      "withPlays": 44,
+      "efficiencyWinner": 38,
+      "efficiencyV101": 38,
+      "sameVenue": 39,
+      "bothWithin3": 35,
+      "v101Within3": 40,
+      "v101Within7": 44,
+      "v101Closer": 42,
+      "ap": 17,
+      "apN": 44,
+      "neutral": 2,
+      "v10.1": {
+        "rank": 44.0,
+        "venue": 29.0,
+        "mae": 13.16170341802116,
+        "medianGap": 1.373325106827916
+      },
+      "v7": {
+        "rank": 0.0,
+        "venue": 24.0,
+        "mae": 15.890162335587688,
+        "medianGap": 1.1109172723144032
+      },
+      "soft": {
+        "rank": 34.0,
+        "venue": 28.0,
+        "mae": 13.560503498432139,
+        "medianGap": 1.1524524041665152
+      },
+      "network": {
+        "rank": 28.0,
+        "venue": 29.0,
+        "mae": 13.899068262324864,
+        "medianGap": 2.3671931403879007
+      },
+      "adaptive": {
+        "rank": 36.0,
+        "venue": 28.0,
+        "mae": 13.373210621601272,
+        "medianGap": 1.6508189727703044
+      }
+    },
+    "outsideSplits": {
+      "n": 1791,
+      "oneScore": 619,
+      "withPlays": 1783,
+      "efficiencyWinner": 1451,
+      "efficiencyV101": 1407,
+      "sameVenue": 1739,
+      "bothWithin3": 118,
+      "v101Within3": 180,
+      "v101Within7": 531,
+      "v101Closer": 862,
+      "ap": 1376,
+      "apN": 1791,
+      "neutral": 71,
+      "v10.1": {
+        "rank": 1414.0,
+        "venue": 1408.0,
+        "mae": 12.368362309405702,
+        "medianGap": 11.088943870331105
+      },
+      "v7": {
+        "rank": 1414.0,
+        "venue": 1412.0,
+        "mae": 12.23001903264964,
+        "medianGap": 11.309766543165136
+      },
+      "soft": {
+        "rank": 1405.0,
+        "venue": 1408.0,
+        "mae": 12.522399894454605,
+        "medianGap": 9.775949487894202
+      },
+      "network": {
+        "rank": 1393.0,
+        "venue": 1387.0,
+        "mae": 12.768763931519722,
+        "medianGap": 9.6939236463234
+      },
+      "adaptive": {
+        "rank": 1415.0,
+        "venue": 1420.0,
+        "mae": 12.360270570970732,
+        "medianGap": 11.902389698592673
+      }
+    },
+    "splitBothRanked": {
+      "n": 30,
+      "oneScore": 15,
+      "withPlays": 30,
+      "efficiencyWinner": 23,
+      "efficiencyV101": 12,
+      "sameVenue": 25,
+      "bothWithin3": 22,
+      "v101Within3": 26,
+      "v101Within7": 30,
+      "v101Closer": 12,
+      "ap": 14,
+      "apN": 30,
+      "neutral": 4,
+      "v10.1": {
+        "rank": 11.0,
+        "venue": 19.0,
+        "mae": 11.764371949225392,
+        "medianGap": 0.9638802447646144
+      },
+      "v7": {
+        "rank": 19.0,
+        "venue": 18.0,
+        "mae": 11.698388393353364,
+        "medianGap": 1.1365592248726966
+      },
+      "soft": {
+        "rank": 11.0,
+        "venue": 19.0,
+        "mae": 11.743571266627109,
+        "medianGap": 0.8967682646159076
+      },
+      "network": {
+        "rank": 16.0,
+        "venue": 19.0,
+        "mae": 11.9418760714793,
+        "medianGap": 2.2465369414804814
+      },
+      "adaptive": {
+        "rank": 19.0,
+        "venue": 20.0,
+        "mae": 11.35631056045603,
+        "medianGap": 1.9863495042799633
+      }
+    },
+    "splitOneRanked": {
+      "n": 58,
+      "oneScore": 24,
+      "withPlays": 58,
+      "efficiencyWinner": 49,
+      "efficiencyV101": 36,
+      "sameVenue": 54,
+      "bothWithin3": 50,
+      "v101Within3": 55,
+      "v101Within7": 58,
+      "v101Closer": 35,
+      "ap": 27,
+      "apN": 58,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 33.0,
+        "venue": 30.0,
+        "mae": 12.923009768801574,
+        "medianGap": 1.315361868599275
+      },
+      "v7": {
+        "rank": 25.0,
+        "venue": 30.0,
+        "mae": 13.429224119188106,
+        "medianGap": 1.1824172810923184
+      },
+      "soft": {
+        "rank": 30.0,
+        "venue": 31.0,
+        "mae": 13.082059093212,
+        "medianGap": 1.1524524041665152
+      },
+      "network": {
+        "rank": 28.0,
+        "venue": 28.0,
+        "mae": 13.225459083607733,
+        "medianGap": 2.0204070537712506
+      },
+      "adaptive": {
+        "rank": 29.0,
+        "venue": 28.0,
+        "mae": 13.115841882266677,
+        "medianGap": 1.6508189727703044
+      }
+    },
+    "splitV101Home": {
+      "n": 45,
+      "oneScore": 20,
+      "withPlays": 45,
+      "efficiencyWinner": 35,
+      "efficiencyV101": 28,
+      "sameVenue": 44,
+      "bothWithin3": 41,
+      "v101Within3": 42,
+      "v101Within7": 45,
+      "v101Closer": 22,
+      "ap": 20,
+      "apN": 45,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 24.0,
+        "venue": 24.0,
+        "mae": 11.58582722414361,
+        "medianGap": 0.8879669145802338
+      },
+      "v7": {
+        "rank": 21.0,
+        "venue": 25.0,
+        "mae": 11.472410105921886,
+        "medianGap": 1.2199036134695316
+      },
+      "soft": {
+        "rank": 22.0,
+        "venue": 24.0,
+        "mae": 11.665217135522612,
+        "medianGap": 1.119513557931053
+      },
+      "network": {
+        "rank": 24.0,
+        "venue": 22.0,
+        "mae": 11.921451413298014,
+        "medianGap": 1.8734230548686188
+      },
+      "adaptive": {
+        "rank": 24.0,
+        "venue": 23.0,
+        "mae": 11.633045878943,
+        "medianGap": 1.5876387522038122
+      }
+    },
+    "splitV101Road": {
+      "n": 39,
+      "oneScore": 16,
+      "withPlays": 39,
+      "efficiencyWinner": 34,
+      "efficiencyV101": 19,
+      "sameVenue": 35,
+      "bothWithin3": 29,
+      "v101Within3": 35,
+      "v101Within7": 39,
+      "v101Closer": 23,
+      "ap": 20,
+      "apN": 39,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 18.0,
+        "venue": 23.0,
+        "mae": 13.99587839654717,
+        "medianGap": 1.3772464102897488
+      },
+      "v7": {
+        "rank": 21.0,
+        "venue": 21.0,
+        "mae": 14.873877301216167,
+        "medianGap": 1.1358151348605663
+      },
+      "soft": {
+        "rank": 17.0,
+        "venue": 24.0,
+        "mae": 14.159935135845531,
+        "medianGap": 0.8758299681244885
+      },
+      "network": {
+        "rank": 18.0,
+        "venue": 23.0,
+        "mae": 14.207959165922256,
+        "medianGap": 2.2762662878138915
+      },
+      "adaptive": {
+        "rank": 20.0,
+        "venue": 21.0,
+        "mae": 14.09447066622287,
+        "medianGap": 1.8288618841968534
+      }
+    },
+    "splitNeutral": {
+      "n": 4,
+      "oneScore": 3,
+      "withPlays": 4,
+      "efficiencyWinner": 3,
+      "efficiencyV101": 1,
+      "sameVenue": 0,
+      "bothWithin3": 2,
+      "v101Within3": 4,
+      "v101Within7": 4,
+      "v101Closer": 2,
+      "ap": 1,
+      "apN": 4,
+      "neutral": 4,
+      "v10.1": {
+        "rank": 2.0,
+        "venue": 2.0,
+        "mae": 8.81606062886275,
+        "medianGap": 1.230788595118241
+      },
+      "v7": {
+        "rank": 2.0,
+        "venue": 2.0,
+        "mae": 8.376745299898946,
+        "medianGap": 2.0384788574226285
+      },
+      "soft": {
+        "rank": 2.0,
+        "venue": 2.0,
+        "mae": 8.473581002153983,
+        "medianGap": 1.7725392721890278
+      },
+      "network": {
+        "rank": 2.0,
+        "venue": 2.0,
+        "mae": 8.689296981062224,
+        "medianGap": 2.8404421026872035
+      },
+      "adaptive": {
+        "rank": 4.0,
+        "venue": 4.0,
+        "mae": 7.05918136250536,
+        "medianGap": 1.4774589310974564
+      }
+    },
+    "noSharedOpponent": {
+      "n": 551,
+      "oneScore": 211,
+      "withPlays": 550,
+      "efficiencyWinner": 450,
+      "efficiencyV101": 427,
+      "sameVenue": 532,
+      "bothWithin3": 57,
+      "v101Within3": 83,
+      "v101Within7": 194,
+      "v101Closer": 266,
+      "ap": 408,
+      "apN": 551,
+      "neutral": 20,
+      "v10.1": {
+        "rank": 418.0,
+        "venue": 408.0,
+        "mae": 12.642354047693027,
+        "medianGap": 10.497925259555341
+      },
+      "v7": {
+        "rank": 420.0,
+        "venue": 415.0,
+        "mae": 12.359585813199882,
+        "medianGap": 10.996552060852517
+      },
+      "soft": {
+        "rank": 413.0,
+        "venue": 406.0,
+        "mae": 12.728424192638567,
+        "medianGap": 9.350072330517463
+      },
+      "network": {
+        "rank": 411.0,
+        "venue": 398.0,
+        "mae": 13.077952144951304,
+        "medianGap": 9.114739301027395
+      },
+      "adaptive": {
+        "rank": 420.0,
+        "venue": 417.0,
+        "mae": 12.564444088762084,
+        "medianGap": 10.608257604776778
+      }
+    },
+    "sharedOpponent": {
+      "n": 1328,
+      "oneScore": 447,
+      "withPlays": 1321,
+      "efficiencyWinner": 1073,
+      "efficiencyV101": 1028,
+      "sameVenue": 1286,
+      "bothWithin3": 133,
+      "v101Within3": 178,
+      "v101Within7": 425,
+      "v101Closer": 643,
+      "ap": 1009,
+      "apN": 1328,
+      "neutral": 55,
+      "v10.1": {
+        "rank": 1040.0,
+        "venue": 1049.0,
+        "mae": 12.265260196486452,
+        "medianGap": 10.628450662024793
+      },
+      "v7": {
+        "rank": 1038.0,
+        "venue": 1045.0,
+        "mae": 12.216625719213768,
+        "medianGap": 10.77820570576627
+      },
+      "soft": {
+        "rank": 1033.0,
+        "venue": 1052.0,
+        "mae": 12.443767354088445,
+        "medianGap": 9.47327708151878
+      },
+      "network": {
+        "rank": 1026.0,
+        "venue": 1036.0,
+        "mae": 12.641745089214819,
+        "medianGap": 9.237181206789248
+      },
+      "adaptive": {
+        "rank": 1043.0,
+        "venue": 1051.0,
+        "mae": 12.285876540426068,
+        "medianGap": 11.550446808717304
+      }
+    },
+    "noPath": {
+      "n": 13,
+      "oneScore": 4,
+      "withPlays": 13,
+      "efficiencyWinner": 11,
+      "efficiencyV101": 12,
+      "sameVenue": 13,
+      "bothWithin3": 0,
+      "v101Within3": 0,
+      "v101Within7": 4,
+      "v101Closer": 7,
+      "ap": 11,
+      "apN": 13,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 10.0,
+        "venue": 10.0,
+        "mae": 12.086376410211825,
+        "medianGap": 9.827532965406895
+      },
+      "v7": {
+        "rank": 10.0,
+        "venue": 10.0,
+        "mae": 11.270402628448753,
+        "medianGap": 12.121414335121067
+      },
+      "soft": {
+        "rank": 10.0,
+        "venue": 10.0,
+        "mae": 12.103337712800563,
+        "medianGap": 9.827825187774767
+      },
+      "network": {
+        "rank": 10.0,
+        "venue": 9.0,
+        "mae": 11.490794710814624,
+        "medianGap": 10.479170754107578
+      },
+      "adaptive": {
+        "rank": 10.0,
+        "venue": 10.0,
+        "mae": 12.087620493318903,
+        "medianGap": 9.827532965406892
+      }
+    },
+    "strongSupport": {
+      "n": 1033,
+      "oneScore": 339,
+      "withPlays": 1028,
+      "efficiencyWinner": 845,
+      "efficiencyV101": 808,
+      "sameVenue": 1001,
+      "bothWithin3": 104,
+      "v101Within3": 133,
+      "v101Within7": 321,
+      "v101Closer": 501,
+      "ap": 786,
+      "apN": 1033,
+      "neutral": 49,
+      "v10.1": {
+        "rank": 811.0,
+        "venue": 811.0,
+        "mae": 12.267312870494504,
+        "medianGap": 10.795385343184343
+      },
+      "v7": {
+        "rank": 815.0,
+        "venue": 809.0,
+        "mae": 12.23858059404356,
+        "medianGap": 11.046607234585524
+      },
+      "soft": {
+        "rank": 810.0,
+        "venue": 810.0,
+        "mae": 12.494486070563806,
+        "medianGap": 9.571053801918941
+      },
+      "network": {
+        "rank": 805.0,
+        "venue": 809.0,
+        "mae": 12.66185192912459,
+        "medianGap": 9.4346672520409
+      },
+      "adaptive": {
+        "rank": 815.0,
+        "venue": 813.0,
+        "mae": 12.265173282432155,
+        "medianGap": 11.784026178454475
+      }
+    },
+    "weakSupport": {
+      "n": 846,
+      "oneScore": 319,
+      "withPlays": 843,
+      "efficiencyWinner": 678,
+      "efficiencyV101": 647,
+      "sameVenue": 817,
+      "bothWithin3": 86,
+      "v101Within3": 128,
+      "v101Within7": 298,
+      "v101Closer": 408,
+      "ap": 631,
+      "apN": 846,
+      "neutral": 26,
+      "v10.1": {
+        "rank": 647.0,
+        "venue": 646.0,
+        "mae": 12.50835511346577,
+        "medianGap": 10.17164089218311
+      },
+      "v7": {
+        "rank": 643.0,
+        "venue": 651.0,
+        "mae": 12.282927877709243,
+        "medianGap": 10.570535783947795
+      },
+      "soft": {
+        "rank": 636.0,
+        "venue": 648.0,
+        "mae": 12.567234829173634,
+        "medianGap": 9.058025808922633
+      },
+      "network": {
+        "rank": 632.0,
+        "venue": 625.0,
+        "mae": 12.901295588132088,
+        "medianGap": 9.008823078138512
+      },
+      "adaptive": {
+        "rank": 648.0,
+        "venue": 655.0,
+        "mae": 12.492587160568927,
+        "medianGap": 10.732044354668396
+      }
+    },
+    "priorReversal": {
+      "n": 124,
+      "oneScore": 56,
+      "withPlays": 123,
+      "efficiencyWinner": 101,
+      "efficiencyV101": 72,
+      "sameVenue": 107,
+      "bothWithin3": 55,
+      "v101Within3": 78,
+      "v101Within7": 113,
+      "v101Closer": 57,
+      "ap": 65,
+      "apN": 124,
+      "neutral": 4,
+      "v10.1": {
+        "rank": 71.0,
+        "venue": 76.0,
+        "mae": 11.799156789266926,
+        "medianGap": 1.949980350453263
+      },
+      "v7": {
+        "rank": 75.0,
+        "venue": 77.0,
+        "mae": 11.688090714982458,
+        "medianGap": 2.9790820584480633
+      },
+      "soft": {
+        "rank": 71.0,
+        "venue": 74.0,
+        "mae": 11.883548171303723,
+        "medianGap": 2.317848227151849
+      },
+      "network": {
+        "rank": 71.0,
+        "venue": 69.0,
+        "mae": 12.36431709610643,
+        "medianGap": 4.383460545562173
+      },
+      "adaptive": {
+        "rank": 68.0,
+        "venue": 76.0,
+        "mae": 11.850677216869698,
+        "medianGap": 1.9879926931540894
+      }
+    },
+    "blowoutEdge": {
+      "n": 1020,
+      "oneScore": 331,
+      "withPlays": 1015,
+      "efficiencyWinner": 844,
+      "efficiencyV101": 809,
+      "sameVenue": 999,
+      "bothWithin3": 61,
+      "v101Within3": 89,
+      "v101Within7": 240,
+      "v101Closer": 499,
+      "ap": 800,
+      "apN": 1020,
+      "neutral": 42,
+      "v10.1": {
+        "rank": 815.0,
+        "venue": 808.0,
+        "mae": 13.012097566024499,
+        "medianGap": 13.28102649171111
+      },
+      "v7": {
+        "rank": 813.0,
+        "venue": 811.0,
+        "mae": 12.895817580717639,
+        "medianGap": 13.006112103526807
+      },
+      "soft": {
+        "rank": 809.0,
+        "venue": 809.0,
+        "mae": 13.205629724840158,
+        "medianGap": 11.336733782222865
+      },
+      "network": {
+        "rank": 807.0,
+        "venue": 794.0,
+        "mae": 13.453430364742948,
+        "medianGap": 11.14990741187347
+      },
+      "adaptive": {
+        "rank": 817.0,
+        "venue": 813.0,
+        "mae": 13.055667215096536,
+        "medianGap": 14.041835708706833
+      }
+    },
+    "harderSchedule": {
+      "n": 880,
+      "oneScore": 312,
+      "withPlays": 878,
+      "efficiencyWinner": 716,
+      "efficiencyV101": 683,
+      "sameVenue": 847,
+      "bothWithin3": 87,
+      "v101Within3": 124,
+      "v101Within7": 286,
+      "v101Closer": 411,
+      "ap": 667,
+      "apN": 880,
+      "neutral": 36,
+      "v10.1": {
+        "rank": 685.0,
+        "venue": 687.0,
+        "mae": 12.274457657483545,
+        "medianGap": 10.460979089145294
+      },
+      "v7": {
+        "rank": 687.0,
+        "venue": 694.0,
+        "mae": 12.120970259301753,
+        "medianGap": 10.840875996486306
+      },
+      "soft": {
+        "rank": 681.0,
+        "venue": 687.0,
+        "mae": 12.475884097900499,
+        "medianGap": 9.480388939312892
+      },
+      "network": {
+        "rank": 679.0,
+        "venue": 680.0,
+        "mae": 12.679909865091785,
+        "medianGap": 9.184433012025732
+      },
+      "adaptive": {
+        "rank": 687.0,
+        "venue": 691.0,
+        "mae": 12.252349462070548,
+        "medianGap": 11.18193050805317
+      }
+    },
+    "risingUnderdog": {
+      "n": 348,
+      "oneScore": 140,
+      "withPlays": 346,
+      "efficiencyWinner": 279,
+      "efficiencyV101": 262,
+      "sameVenue": 336,
+      "bothWithin3": 37,
+      "v101Within3": 52,
+      "v101Within7": 116,
+      "v101Closer": 181,
+      "ap": 257,
+      "apN": 348,
+      "neutral": 17,
+      "v10.1": {
+        "rank": 265.0,
+        "venue": 268.0,
+        "mae": 11.372065156798696,
+        "medianGap": 10.788305065452075
+      },
+      "v7": {
+        "rank": 262.0,
+        "venue": 270.0,
+        "mae": 11.450117438803145,
+        "medianGap": 10.760877363525177
+      },
+      "soft": {
+        "rank": 262.0,
+        "venue": 275.0,
+        "mae": 11.431305514415628,
+        "medianGap": 9.613406800454811
+      },
+      "network": {
+        "rank": 265.0,
+        "venue": 266.0,
+        "mae": 11.764570238342529,
+        "medianGap": 9.419146994807694
+      },
+      "adaptive": {
+        "rank": 266.0,
+        "venue": 273.0,
+        "mae": 11.383507299462151,
+        "medianGap": 9.876698046902423
+      }
+    },
+    "closeFinish": {
+      "n": 658,
+      "oneScore": 658,
+      "withPlays": 656,
+      "efficiencyWinner": 391,
+      "efficiencyV101": 408,
+      "sameVenue": 623,
+      "bothWithin3": 82,
+      "v101Within3": 120,
+      "v101Within7": 283,
+      "v101Closer": 332,
+      "ap": 392,
+      "apN": 658,
+      "neutral": 30,
+      "v10.1": {
+        "rank": 398.0,
+        "venue": 397.0,
+        "mae": 9.110553075919388,
+        "medianGap": 8.329982636571968
+      },
+      "v7": {
+        "rank": 409.0,
+        "venue": 396.0,
+        "mae": 9.125332993343239,
+        "medianGap": 8.436411425304076
+      },
+      "soft": {
+        "rank": 395.0,
+        "venue": 402.0,
+        "mae": 8.172045870308342,
+        "medianGap": 7.400861984894103
+      },
+      "network": {
+        "rank": 403.0,
+        "venue": 398.0,
+        "mae": 8.135566084130637,
+        "medianGap": 7.200464666148941
+      },
+      "adaptive": {
+        "rank": 400.0,
+        "venue": 405.0,
+        "mae": 9.643185909732331,
+        "medianGap": 8.928154837706206
+      }
+    }
+  },
+  "fbs": {
+    "all": {
+      "n": 5660,
+      "oneScore": 2158,
+      "withPlays": 5592,
+      "efficiencyWinner": 4442,
+      "efficiencyV101": 4021,
+      "sameVenue": 5344,
+      "bothWithin3": 822,
+      "v101Within3": 1170,
+      "v101Within7": 2521,
+      "v101Closer": 2620,
+      "ap": 1417,
+      "apN": 1879,
+      "neutral": 102,
+      "v10.1": {
+        "rank": 4043.0,
+        "venue": 4069.0,
+        "mae": 12.702369847117348,
+        "medianGap": 7.996957472139873
+      },
+      "v7": {
+        "rank": 4075.0,
+        "venue": 4115.0,
+        "mae": 12.478714190795658,
+        "medianGap": 8.01894373724248
+      },
+      "soft": {
+        "rank": 4011.0,
+        "venue": 4063.0,
+        "mae": 12.79268647088122,
+        "medianGap": 7.119841483410468
+      },
+      "network": {
+        "rank": 3963.0,
+        "venue": 4001.0,
+        "mae": 13.082383601825864,
+        "medianGap": 7.011589383579775
+      },
+      "adaptive": {
+        "rank": 4046.0,
+        "venue": 4090.0,
+        "mae": 12.668464316629846,
+        "medianGap": 8.5204643822923
+      }
+    },
+    "split": {
+      "n": 378,
+      "oneScore": 183,
+      "withPlays": 375,
+      "efficiencyWinner": 281,
+      "efficiencyV101": 176,
+      "sameVenue": 319,
+      "bothWithin3": 274,
+      "v101Within3": 337,
+      "v101Within7": 376,
+      "v101Closer": 182,
+      "ap": 41,
+      "apN": 88,
+      "neutral": 5,
+      "v10.1": {
+        "rank": 173.0,
+        "venue": 210.0,
+        "mae": 12.239994467046078,
+        "medianGap": 1.2162602354294352
+      },
+      "v7": {
+        "rank": 205.0,
+        "venue": 219.0,
+        "mae": 12.009554769785888,
+        "medianGap": 1.1917629804794516
+      },
+      "soft": {
+        "rank": 171.0,
+        "venue": 213.0,
+        "mae": 12.278349623183964,
+        "medianGap": 1.085024085104705
+      },
+      "network": {
+        "rank": 168.0,
+        "venue": 199.0,
+        "mae": 12.705293181358833,
+        "medianGap": 1.9579742766778985
+      },
+      "adaptive": {
+        "rank": 181.0,
+        "venue": 209.0,
+        "mae": 12.276388801047418,
+        "medianGap": 1.6567546470170957
+      }
+    },
+    "shared": {
+      "n": 1412,
+      "oneScore": 818,
+      "withPlays": 1390,
+      "efficiencyWinner": 853,
+      "efficiencyV101": 537,
+      "sameVenue": 1257,
+      "bothWithin3": 234,
+      "v101Within3": 344,
+      "v101Within7": 829,
+      "v101Closer": 627,
+      "ap": 58,
+      "apN": 377,
+      "neutral": 22,
+      "v10.1": {
+        "rank": 0.0,
+        "venue": 186.0,
+        "mae": 16.765661016233203,
+        "medianGap": 5.912423147973323
+      },
+      "v7": {
+        "rank": 0.0,
+        "venue": 217.0,
+        "mae": 16.460855066823672,
+        "medianGap": 5.547210927724726
+      },
+      "soft": {
+        "rank": 27.0,
+        "venue": 221.0,
+        "mae": 16.00844725857744,
+        "medianGap": 5.187535303803191
+      },
+      "network": {
+        "rank": 126.0,
+        "venue": 234.0,
+        "mae": 15.97028667787732,
+        "medianGap": 5.464747395362856
+      },
+      "adaptive": {
+        "rank": 83.0,
+        "venue": 219.0,
+        "mae": 16.9400803788319,
+        "medianGap": 6.107799187169622
+      }
+    },
+    "bothRight": {
+      "n": 3870,
+      "oneScore": 1157,
+      "withPlays": 3827,
+      "efficiencyWinner": 3308,
+      "efficiencyV101": 3308,
+      "sameVenue": 3768,
+      "bothWithin3": 314,
+      "v101Within3": 489,
+      "v101Within7": 1316,
+      "v101Closer": 1811,
+      "ap": 1318,
+      "apN": 1414,
+      "neutral": 75,
+      "v10.1": {
+        "rank": 3870.0,
+        "venue": 3673.0,
+        "mae": 11.265008287136817,
+        "medianGap": 9.811121266669723
+      },
+      "v7": {
+        "rank": 3870.0,
+        "venue": 3679.0,
+        "mae": 11.071623582059258,
+        "medianGap": 10.052740665909042
+      },
+      "soft": {
+        "rank": 3813.0,
+        "venue": 3629.0,
+        "mae": 11.669628356204868,
+        "medianGap": 8.761061444404096
+      },
+      "network": {
+        "rank": 3669.0,
+        "venue": 3568.0,
+        "mae": 12.065541492149348,
+        "medianGap": 8.463519728405426
+      },
+      "adaptive": {
+        "rank": 3782.0,
+        "venue": 3662.0,
+        "mae": 11.148227279177869,
+        "medianGap": 10.46337224408099
+      }
+    },
+    "v7Only": {
+      "n": 205,
+      "oneScore": 101,
+      "withPlays": 203,
+      "efficiencyWinner": 154,
+      "efficiencyV101": 49,
+      "sameVenue": 171,
+      "bothWithin3": 144,
+      "v101Within3": 182,
+      "v101Within7": 203,
+      "v101Closer": 24,
+      "ap": 24,
+      "apN": 44,
+      "neutral": 2,
+      "v10.1": {
+        "rank": 0.0,
+        "venue": 104.0,
+        "mae": 13.58474158610819,
+        "medianGap": 1.176987707358787
+      },
+      "v7": {
+        "rank": 205.0,
+        "venue": 138.0,
+        "mae": 11.037493668827596,
+        "medianGap": 1.400896389277078
+      },
+      "soft": {
+        "rank": 29.0,
+        "venue": 112.0,
+        "mae": 13.400458341701812,
+        "medianGap": 1.0612532839454438
+      },
+      "network": {
+        "rank": 58.0,
+        "venue": 93.0,
+        "mae": 13.808882178316281,
+        "medianGap": 1.8734230548686188
+      },
+      "adaptive": {
+        "rank": 51.0,
+        "venue": 101.0,
+        "mae": 13.377170900236695,
+        "medianGap": 1.7117558241881619
+      }
+    },
+    "v101Only": {
+      "n": 173,
+      "oneScore": 82,
+      "withPlays": 172,
+      "efficiencyWinner": 127,
+      "efficiencyV101": 127,
+      "sameVenue": 148,
+      "bothWithin3": 130,
+      "v101Within3": 155,
+      "v101Within7": 173,
+      "v101Closer": 158,
+      "ap": 17,
+      "apN": 44,
+      "neutral": 3,
+      "v10.1": {
+        "rank": 173.0,
+        "venue": 106.0,
+        "mae": 10.64650799648115,
+        "medianGap": 1.260817203470632
+      },
+      "v7": {
+        "rank": 0.0,
+        "venue": 81.0,
+        "mae": 13.161419080169992,
+        "medianGap": 1.063744171325786
+      },
+      "soft": {
+        "rank": 142.0,
+        "venue": 101.0,
+        "mae": 10.948683222628134,
+        "medianGap": 1.1007593373447335
+      },
+      "network": {
+        "rank": 110.0,
+        "venue": 106.0,
+        "mae": 11.397572115600001,
+        "medianGap": 2.0780065709946323
+      },
+      "adaptive": {
+        "rank": 130.0,
+        "venue": 108.0,
+        "mae": 10.971993828019661,
+        "medianGap": 1.6402568131933957
+      }
+    },
+    "outsideSplits": {
+      "n": 5282,
+      "oneScore": 1975,
+      "withPlays": 5217,
+      "efficiencyWinner": 4161,
+      "efficiencyV101": 3845,
+      "sameVenue": 5025,
+      "bothWithin3": 548,
+      "v101Within3": 833,
+      "v101Within7": 2145,
+      "v101Closer": 2438,
+      "ap": 1376,
+      "apN": 1791,
+      "neutral": 97,
+      "v10.1": {
+        "rank": 3870.0,
+        "venue": 3859.0,
+        "mae": 12.73545918707701,
+        "medianGap": 8.553611860668795
+      },
+      "v7": {
+        "rank": 3870.0,
+        "venue": 3896.0,
+        "mae": 12.512289022515022,
+        "medianGap": 8.64196957271065
+      },
+      "soft": {
+        "rank": 3840.0,
+        "venue": 3850.0,
+        "mae": 12.829494371000413,
+        "medianGap": 7.76511719615584
+      },
+      "network": {
+        "rank": 3795.0,
+        "venue": 3802.0,
+        "mae": 13.109369625857772,
+        "medianGap": 7.556829216170323
+      },
+      "adaptive": {
+        "rank": 3865.0,
+        "venue": 3881.0,
+        "mae": 12.696522731035403,
+        "medianGap": 9.17432630752206
+      }
+    },
+    "splitBothRanked": {
+      "n": 30,
+      "oneScore": 15,
+      "withPlays": 30,
+      "efficiencyWinner": 23,
+      "efficiencyV101": 12,
+      "sameVenue": 25,
+      "bothWithin3": 22,
+      "v101Within3": 26,
+      "v101Within7": 30,
+      "v101Closer": 12,
+      "ap": 14,
+      "apN": 30,
+      "neutral": 4,
+      "v10.1": {
+        "rank": 11.0,
+        "venue": 19.0,
+        "mae": 11.764371949225392,
+        "medianGap": 0.9638802447646144
+      },
+      "v7": {
+        "rank": 19.0,
+        "venue": 18.0,
+        "mae": 11.698388393353364,
+        "medianGap": 1.1365592248726966
+      },
+      "soft": {
+        "rank": 11.0,
+        "venue": 19.0,
+        "mae": 11.743571266627109,
+        "medianGap": 0.8967682646159076
+      },
+      "network": {
+        "rank": 16.0,
+        "venue": 19.0,
+        "mae": 11.9418760714793,
+        "medianGap": 2.2465369414804814
+      },
+      "adaptive": {
+        "rank": 19.0,
+        "venue": 20.0,
+        "mae": 11.35631056045603,
+        "medianGap": 1.9863495042799633
+      }
+    },
+    "splitOneRanked": {
+      "n": 58,
+      "oneScore": 24,
+      "withPlays": 58,
+      "efficiencyWinner": 49,
+      "efficiencyV101": 36,
+      "sameVenue": 54,
+      "bothWithin3": 50,
+      "v101Within3": 55,
+      "v101Within7": 58,
+      "v101Closer": 35,
+      "ap": 27,
+      "apN": 58,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 33.0,
+        "venue": 30.0,
+        "mae": 12.923009768801574,
+        "medianGap": 1.315361868599275
+      },
+      "v7": {
+        "rank": 25.0,
+        "venue": 30.0,
+        "mae": 13.429224119188106,
+        "medianGap": 1.1824172810923184
+      },
+      "soft": {
+        "rank": 30.0,
+        "venue": 31.0,
+        "mae": 13.082059093212,
+        "medianGap": 1.1524524041665152
+      },
+      "network": {
+        "rank": 28.0,
+        "venue": 28.0,
+        "mae": 13.225459083607733,
+        "medianGap": 2.0204070537712506
+      },
+      "adaptive": {
+        "rank": 29.0,
+        "venue": 28.0,
+        "mae": 13.115841882266677,
+        "medianGap": 1.6508189727703044
+      }
+    },
+    "splitV101Home": {
+      "n": 178,
+      "oneScore": 82,
+      "withPlays": 178,
+      "efficiencyWinner": 131,
+      "efficiencyV101": 86,
+      "sameVenue": 148,
+      "bothWithin3": 133,
+      "v101Within3": 161,
+      "v101Within7": 177,
+      "v101Closer": 78,
+      "ap": 20,
+      "apN": 45,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 93.0,
+        "venue": 93.0,
+        "mae": 12.899208241636426,
+        "medianGap": 1.1514027335141002
+      },
+      "v7": {
+        "rank": 85.0,
+        "venue": 99.0,
+        "mae": 12.46386973771435,
+        "medianGap": 1.1803281787076016
+      },
+      "soft": {
+        "rank": 89.0,
+        "venue": 93.0,
+        "mae": 12.964092912480819,
+        "medianGap": 1.0520738468894724
+      },
+      "network": {
+        "rank": 87.0,
+        "venue": 90.0,
+        "mae": 13.334879006800579,
+        "medianGap": 1.8735750924182346
+      },
+      "adaptive": {
+        "rank": 94.0,
+        "venue": 94.0,
+        "mae": 12.960515684692055,
+        "medianGap": 1.6408137021427012
+      }
+    },
+    "splitV101Road": {
+      "n": 195,
+      "oneScore": 97,
+      "withPlays": 192,
+      "efficiencyWinner": 147,
+      "efficiencyV101": 89,
+      "sameVenue": 171,
+      "bothWithin3": 138,
+      "v101Within3": 171,
+      "v101Within7": 194,
+      "v101Closer": 101,
+      "ap": 20,
+      "apN": 39,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 77.0,
+        "venue": 114.0,
+        "mae": 11.768115815861814,
+        "medianGap": 1.3445820940639293
+      },
+      "v7": {
+        "rank": 118.0,
+        "venue": 118.0,
+        "mae": 11.720370073307638,
+        "medianGap": 1.2464967455905689
+      },
+      "soft": {
+        "rank": 79.0,
+        "venue": 117.0,
+        "mae": 11.792182970602834,
+        "medianGap": 1.1420170020982494
+      },
+      "network": {
+        "rank": 78.0,
+        "venue": 106.0,
+        "mae": 12.271951800490944,
+        "medianGap": 1.9480365260560273
+      },
+      "adaptive": {
+        "rank": 83.0,
+        "venue": 111.0,
+        "mae": 11.815661981326423,
+        "medianGap": 1.7117558241881619
+      }
+    },
+    "splitNeutral": {
+      "n": 5,
+      "oneScore": 4,
+      "withPlays": 5,
+      "efficiencyWinner": 3,
+      "efficiencyV101": 1,
+      "sameVenue": 0,
+      "bothWithin3": 3,
+      "v101Within3": 5,
+      "v101Within7": 5,
+      "v101Closer": 3,
+      "ap": 1,
+      "apN": 4,
+      "neutral": 5,
+      "v10.1": {
+        "rank": 3.0,
+        "venue": 3.0,
+        "mae": 7.175251487816183,
+        "medianGap": 0.8337978375502538
+      },
+      "v7": {
+        "rank": 2.0,
+        "venue": 2.0,
+        "mae": 7.114145074184314,
+        "medianGap": 1.063744171325786
+      },
+      "soft": {
+        "rank": 3.0,
+        "venue": 3.0,
+        "mae": 6.826387974880047,
+        "medianGap": 1.7561359925196882
+      },
+      "network": {
+        "rank": 3.0,
+        "venue": 3.0,
+        "mae": 7.192351649480193,
+        "medianGap": 2.4129142048450367
+      },
+      "adaptive": {
+        "rank": 4.0,
+        "venue": 4.0,
+        "mae": 5.889817712417154,
+        "medianGap": 0.5325091350274587
+      }
+    },
+    "noSharedOpponent": {
+      "n": 1787,
+      "oneScore": 690,
+      "withPlays": 1761,
+      "efficiencyWinner": 1420,
+      "efficiencyV101": 1246,
+      "sameVenue": 1680,
+      "bothWithin3": 243,
+      "v101Within3": 374,
+      "v101Within7": 826,
+      "v101Closer": 810,
+      "ap": 408,
+      "apN": 551,
+      "neutral": 26,
+      "v10.1": {
+        "rank": 1255.0,
+        "venue": 1256.0,
+        "mae": 12.872160905364701,
+        "medianGap": 7.7795254017136255
+      },
+      "v7": {
+        "rank": 1278.0,
+        "venue": 1289.0,
+        "mae": 12.490155369996403,
+        "medianGap": 7.990505571543546
+      },
+      "soft": {
+        "rank": 1249.0,
+        "venue": 1249.0,
+        "mae": 12.964421724431705,
+        "medianGap": 6.916834961725833
+      },
+      "network": {
+        "rank": 1231.0,
+        "venue": 1223.0,
+        "mae": 13.343483318271062,
+        "medianGap": 6.770008289377837
+      },
+      "adaptive": {
+        "rank": 1260.0,
+        "venue": 1269.0,
+        "mae": 12.801746569537904,
+        "medianGap": 8.119326018986602
+      }
+    },
+    "sharedOpponent": {
+      "n": 3873,
+      "oneScore": 1468,
+      "withPlays": 3831,
+      "efficiencyWinner": 3022,
+      "efficiencyV101": 2775,
+      "sameVenue": 3664,
+      "bothWithin3": 579,
+      "v101Within3": 796,
+      "v101Within7": 1695,
+      "v101Closer": 1810,
+      "ap": 1009,
+      "apN": 1328,
+      "neutral": 76,
+      "v10.1": {
+        "rank": 2788.0,
+        "venue": 2813.0,
+        "mae": 12.624028349289299,
+        "medianGap": 8.11071209979033
+      },
+      "v7": {
+        "rank": 2797.0,
+        "venue": 2826.0,
+        "mae": 12.473435237211422,
+        "medianGap": 8.035045304198917
+      },
+      "soft": {
+        "rank": 2762.0,
+        "venue": 2814.0,
+        "mae": 12.713447922444683,
+        "medianGap": 7.207327291700205
+      },
+      "network": {
+        "rank": 2732.0,
+        "venue": 2778.0,
+        "mae": 12.961912340971859,
+        "medianGap": 7.11885725958279
+      },
+      "adaptive": {
+        "rank": 2786.0,
+        "venue": 2821.0,
+        "mae": 12.606967960847065,
+        "medianGap": 8.667992647240498
+      }
+    },
+    "noPath": {
+      "n": 54,
+      "oneScore": 19,
+      "withPlays": 53,
+      "efficiencyWinner": 45,
+      "efficiencyV101": 38,
+      "sameVenue": 50,
+      "bothWithin3": 7,
+      "v101Within3": 9,
+      "v101Within7": 25,
+      "v101Closer": 22,
+      "ap": 11,
+      "apN": 13,
+      "neutral": 0,
+      "v10.1": {
+        "rank": 34.0,
+        "venue": 37.0,
+        "mae": 14.100434884830497,
+        "medianGap": 7.284105703643176
+      },
+      "v7": {
+        "rank": 35.0,
+        "venue": 41.0,
+        "mae": 13.546058597857693,
+        "medianGap": 7.726968371965756
+      },
+      "soft": {
+        "rank": 34.0,
+        "venue": 36.0,
+        "mae": 14.041357300871248,
+        "medianGap": 6.921904482097089
+      },
+      "network": {
+        "rank": 34.0,
+        "venue": 35.0,
+        "mae": 14.181919720025386,
+        "medianGap": 7.133278845054065
+      },
+      "adaptive": {
+        "rank": 34.0,
+        "venue": 37.0,
+        "mae": 14.109403433667003,
+        "medianGap": 7.47391385037475
+      }
+    },
+    "strongSupport": {
+      "n": 3060,
+      "oneScore": 1134,
+      "withPlays": 3026,
+      "efficiencyWinner": 2412,
+      "efficiencyV101": 2192,
+      "sameVenue": 2912,
+      "bothWithin3": 448,
+      "v101Within3": 610,
+      "v101Within7": 1308,
+      "v101Closer": 1442,
+      "ap": 786,
+      "apN": 1033,
+      "neutral": 69,
+      "v10.1": {
+        "rank": 2210.0,
+        "venue": 2236.0,
+        "mae": 12.684810123485388,
+        "medianGap": 8.237968204026819
+      },
+      "v7": {
+        "rank": 2223.0,
+        "venue": 2236.0,
+        "mae": 12.549206299536111,
+        "medianGap": 8.167811848335784
+      },
+      "soft": {
+        "rank": 2200.0,
+        "venue": 2230.0,
+        "mae": 12.82932544100821,
+        "medianGap": 7.310159416707856
+      },
+      "network": {
+        "rank": 2175.0,
+        "venue": 2206.0,
+        "mae": 13.083433112210095,
+        "medianGap": 7.196024560192082
+      },
+      "adaptive": {
+        "rank": 2208.0,
+        "venue": 2245.0,
+        "mae": 12.64689161717413,
+        "medianGap": 8.971362819979156
+      }
+    },
+    "weakSupport": {
+      "n": 2600,
+      "oneScore": 1024,
+      "withPlays": 2566,
+      "efficiencyWinner": 2030,
+      "efficiencyV101": 1829,
+      "sameVenue": 2432,
+      "bothWithin3": 374,
+      "v101Within3": 560,
+      "v101Within7": 1213,
+      "v101Closer": 1178,
+      "ap": 631,
+      "apN": 846,
+      "neutral": 33,
+      "v10.1": {
+        "rank": 1833.0,
+        "venue": 1833.0,
+        "mae": 12.723036291084197,
+        "medianGap": 7.6801448291852035
+      },
+      "v7": {
+        "rank": 1852.0,
+        "venue": 1879.0,
+        "mae": 12.395750401278045,
+        "medianGap": 7.884515402933463
+      },
+      "soft": {
+        "rank": 1811.0,
+        "venue": 1833.0,
+        "mae": 12.749565221424074,
+        "medianGap": 6.912912186696741
+      },
+      "network": {
+        "rank": 1788.0,
+        "venue": 1795.0,
+        "mae": 13.081148408835192,
+        "medianGap": 6.777293801698429
+      },
+      "adaptive": {
+        "rank": 1838.0,
+        "venue": 1845.0,
+        "mae": 12.693853724450799,
+        "medianGap": 8.003584588525703
+      }
+    },
+    "priorReversal": {
+      "n": 553,
+      "oneScore": 266,
+      "withPlays": 544,
+      "efficiencyWinner": 411,
+      "efficiencyV101": 297,
+      "sameVenue": 482,
+      "bothWithin3": 268,
+      "v101Within3": 382,
+      "v101Within7": 521,
+      "v101Closer": 260,
+      "ap": 65,
+      "apN": 124,
+      "neutral": 7,
+      "v10.1": {
+        "rank": 307.0,
+        "venue": 321.0,
+        "mae": 11.873054225676967,
+        "medianGap": 1.8328028923579656
+      },
+      "v7": {
+        "rank": 317.0,
+        "venue": 322.0,
+        "mae": 11.815729602472013,
+        "medianGap": 2.5967560769547293
+      },
+      "soft": {
+        "rank": 297.0,
+        "venue": 318.0,
+        "mae": 11.933950182909319,
+        "medianGap": 2.183565851285331
+      },
+      "network": {
+        "rank": 301.0,
+        "venue": 304.0,
+        "mae": 12.462860581620019,
+        "medianGap": 4.075583266926818
+      },
+      "adaptive": {
+        "rank": 309.0,
+        "venue": 321.0,
+        "mae": 11.791459750992207,
+        "medianGap": 2.101405334194774
+      }
+    },
+    "blowoutEdge": {
+      "n": 2368,
+      "oneScore": 840,
+      "withPlays": 2348,
+      "efficiencyWinner": 1911,
+      "efficiencyV101": 1770,
+      "sameVenue": 2270,
+      "bothWithin3": 212,
+      "v101Within3": 313,
+      "v101Within7": 764,
+      "v101Closer": 1113,
+      "ap": 800,
+      "apN": 1020,
+      "neutral": 53,
+      "v10.1": {
+        "rank": 1778.0,
+        "venue": 1788.0,
+        "mae": 12.997971587189644,
+        "medianGap": 10.598828941775306
+      },
+      "v7": {
+        "rank": 1785.0,
+        "venue": 1808.0,
+        "mae": 12.783746849239513,
+        "medianGap": 10.466795078005687
+      },
+      "soft": {
+        "rank": 1767.0,
+        "venue": 1796.0,
+        "mae": 13.10732439854026,
+        "medianGap": 9.248401365554047
+      },
+      "network": {
+        "rank": 1745.0,
+        "venue": 1767.0,
+        "mae": 13.39286378539363,
+        "medianGap": 8.835663494860919
+      },
+      "adaptive": {
+        "rank": 1783.0,
+        "venue": 1793.0,
+        "mae": 13.009123648013052,
+        "medianGap": 11.300905319760293
+      }
+    },
+    "harderSchedule": {
+      "n": 2753,
+      "oneScore": 1035,
+      "withPlays": 2717,
+      "efficiencyWinner": 2171,
+      "efficiencyV101": 1964,
+      "sameVenue": 2601,
+      "bothWithin3": 381,
+      "v101Within3": 549,
+      "v101Within7": 1197,
+      "v101Closer": 1275,
+      "ap": 667,
+      "apN": 880,
+      "neutral": 51,
+      "v10.1": {
+        "rank": 1974.0,
+        "venue": 1982.0,
+        "mae": 12.777600655820503,
+        "medianGap": 8.11071209979033
+      },
+      "v7": {
+        "rank": 1979.0,
+        "venue": 1998.0,
+        "mae": 12.55046353989294,
+        "medianGap": 8.388035345487886
+      },
+      "soft": {
+        "rank": 1966.0,
+        "venue": 1986.0,
+        "mae": 12.90899654010073,
+        "medianGap": 7.384433025121005
+      },
+      "network": {
+        "rank": 1935.0,
+        "venue": 1960.0,
+        "mae": 13.213489780170349,
+        "medianGap": 7.120638127381348
+      },
+      "adaptive": {
+        "rank": 1980.0,
+        "venue": 1998.0,
+        "mae": 12.724106842677452,
+        "medianGap": 8.58002963824199
+      }
+    },
+    "risingUnderdog": {
+      "n": 1176,
+      "oneScore": 511,
+      "withPlays": 1161,
+      "efficiencyWinner": 917,
+      "efficiencyV101": 774,
+      "sameVenue": 1105,
+      "bothWithin3": 180,
+      "v101Within3": 263,
+      "v101Within7": 547,
+      "v101Closer": 550,
+      "ap": 257,
+      "apN": 348,
+      "neutral": 22,
+      "v10.1": {
+        "rank": 785.0,
+        "venue": 809.0,
+        "mae": 12.291170577120457,
+        "medianGap": 7.803855129491016
+      },
+      "v7": {
+        "rank": 790.0,
+        "venue": 820.0,
+        "mae": 12.095021499829576,
+        "medianGap": 7.7858529981037305
+      },
+      "soft": {
+        "rank": 774.0,
+        "venue": 810.0,
+        "mae": 12.272827278407759,
+        "medianGap": 6.877956238600895
+      },
+      "network": {
+        "rank": 774.0,
+        "venue": 787.0,
+        "mae": 12.612985839788108,
+        "medianGap": 7.0346361283362855
+      },
+      "adaptive": {
+        "rank": 789.0,
+        "venue": 810.0,
+        "mae": 12.22908125750256,
+        "medianGap": 6.540683844714707
+      }
+    },
+    "closeFinish": {
+      "n": 2158,
+      "oneScore": 2158,
+      "withPlays": 2123,
+      "efficiencyWinner": 1281,
+      "efficiencyV101": 1291,
+      "sameVenue": 2007,
+      "bothWithin3": 390,
+      "v101Within3": 563,
+      "v101Within7": 1157,
+      "v101Closer": 1029,
+      "ap": 392,
+      "apN": 658,
+      "neutral": 42,
+      "v10.1": {
+        "rank": 1239.0,
+        "venue": 1266.0,
+        "mae": 7.962385952883893,
+        "medianGap": 6.524945091375399
+      },
+      "v7": {
+        "rank": 1258.0,
+        "venue": 1271.0,
+        "mae": 7.850269760458771,
+        "medianGap": 6.31437402880678
+      },
+      "soft": {
+        "rank": 1229.0,
+        "venue": 1262.0,
+        "mae": 7.297684670353253,
+        "medianGap": 5.812024022489064
+      },
+      "network": {
+        "rank": 1246.0,
+        "venue": 1256.0,
+        "mae": 7.485978455737259,
+        "medianGap": 5.929047941743248
+      },
+      "adaptive": {
+        "rank": 1239.0,
+        "venue": 1278.0,
+        "mae": 8.324559114637063,
+        "medianGap": 6.8274279501280795
+      }
+    }
+  },
+  "gates": {
+    "soft": {
+      "primary": false,
+      "fbs": false,
+      "close": false,
+      "mae": false,
+      "brier": false,
+      "seasons": false
+    },
+    "network": {
+      "primary": false,
+      "fbs": false,
+      "close": false,
+      "mae": false,
+      "brier": false,
+      "seasons": false
+    },
+    "adaptive": {
+      "primary": true,
+      "fbs": true,
+      "close": true,
+      "mae": true,
+      "brier": true,
+      "seasons": true
+    }
+  },
+  "associations": {
+    "fbs": {
+      "schedule": {
+        "n": 5628,
+        "slope": 0.2287179939247553,
+        "early": -0.1004046453324516,
+        "late": 0.5780280412511798,
+        "interval": [
+          -0.2166914866452307,
+          0.6207842320722382
+        ]
+      },
+      "blowouts": {
+        "n": 5660,
+        "slope": -0.18192300582378162,
+        "early": -0.27630332321509754,
+        "late": -0.10146399555880804,
+        "interval": [
+          -0.5027280568345285,
+          0.14382808066058306
+        ]
+      },
+      "trend": {
+        "n": 5164,
+        "slope": 0.7549427302350996,
+        "early": 0.9443119069028567,
+        "late": 0.5810673710622078,
+        "interval": [
+          0.4447700389063519,
+          1.0198286796863558
+        ]
+      },
+      "prior": {
+        "n": 5660,
+        "slope": -1.8139444754777192,
+        "early": -2.3072293749574473,
+        "late": -1.393577304353536,
+        "interval": [
+          -2.440872372643298,
+          -1.1715178706547194
+        ]
+      }
+    },
+    "ap": {
+      "schedule": {
+        "n": 1871,
+        "slope": 0.013493037989609293,
+        "early": -0.6788404001734449,
+        "late": 0.7362410591616166,
+        "interval": [
+          -0.6264577563387638,
+          0.5593186546988433
+        ]
+      },
+      "blowouts": {
+        "n": 1879,
+        "slope": -0.3206437462232067,
+        "early": -0.540124934017794,
+        "late": -0.11766291393251843,
+        "interval": [
+          -0.9346550515783456,
+          0.1865985049445669
+        ]
+      },
+      "trend": {
+        "n": 1739,
+        "slope": 0.6534842585132143,
+        "early": 1.0529243395734271,
+        "late": 0.27862503486743173,
+        "interval": [
+          0.09711763233179067,
+          1.15749311156537
+        ]
+      },
+      "prior": {
+        "n": 1879,
+        "slope": -1.1972563209191849,
+        "early": -1.6474154805645775,
+        "late": -0.7339032769629095,
+        "interval": [
+          -2.112326773798317,
+          -0.17070545333375667
+        ]
+      }
+    },
+    "outside88": {
+      "schedule": {
+        "n": 5540,
+        "slope": 0.22758719216035433,
+        "early": -0.05555909381261414,
+        "late": 0.5232381975109661,
+        "interval": [
+          -0.19533123919440964,
+          0.5919477034644034
+        ]
+      },
+      "blowouts": {
+        "n": 5572,
+        "slope": -0.16039483478010694,
+        "early": -0.2890760831887838,
+        "late": -0.04427880702095348,
+        "interval": [
+          -0.48906248693669546,
+          0.15883591036753902
+        ]
+      },
+      "trend": {
+        "n": 5084,
+        "slope": 0.7703136677208013,
+        "early": 0.9624212951221391,
+        "late": 0.5944372972086166,
+        "interval": [
+          0.4615649650320282,
+          1.0360415114860053
+        ]
+      },
+      "prior": {
+        "n": 5572,
+        "slope": -1.8684195278433755,
+        "early": -2.323848698771024,
+        "late": -1.4887662896791745,
+        "interval": [
+          -2.4857169435009907,
+          -1.2378184425415053
+        ]
+      }
+    }
+  },
+  "conference": {
+    "ACC": {
+      "n": 128,
+      "residual": -1.062723264721991,
+      "interval": [
+        -3.1770860156388627,
+        0.9099987268512048
+      ],
+      "early": -1.4130563857002767,
+      "late": -0.7902419484055468,
+      "above": 6,
+      "years": 12
+    },
+    "American": {
+      "n": 62,
+      "residual": -0.8081334414603681,
+      "interval": [
+        -5.28582200375153,
+        3.1267645018060843
+      ],
+      "early": -0.9532395139323228,
+      "late": -0.6200329771448714,
+      "above": 7,
+      "years": 12
+    },
+    "Big 12": {
+      "n": 4,
+      "residual": 4.249567557388353,
+      "interval": [
+        -10.764143958089306,
+        12.533678595415253
+      ],
+      "early": null,
+      "late": 4.249567557388353,
+      "above": 2,
+      "years": 3
+    },
+    "Big Ten": {
+      "n": 15,
+      "residual": 5.123429242534659,
+      "interval": [
+        -4.678248357783386,
+        11.898482033072254
+      ],
+      "early": 6.0416423185891075,
+      "late": 4.319992800987013,
+      "above": 5,
+      "years": 9
+    },
+    "CUSA": {
+      "n": 66,
+      "residual": -1.3073452884505787,
+      "interval": [
+        -6.338944899433652,
+        3.77098785087453
+      ],
+      "early": 0.3479955087781136,
+      "late": -4.618026882907964,
+      "above": 4,
+      "years": 11
+    },
+    "MAC": {
+      "n": 21,
+      "residual": -2.7197839876859615,
+      "interval": [
+        -7.189385286263376,
+        0.5271850634116736
+      ],
+      "early": -5.203972622184464,
+      "late": -0.8566425118120845,
+      "above": 4,
+      "years": 9
+    },
+    "Mountain West": {
+      "n": 73,
+      "residual": -1.6582386760696857,
+      "interval": [
+        -6.163577947052284,
+        1.563683809858926
+      ],
+      "early": -3.5218032023827033,
+      "late": 0.058202335008092444,
+      "above": 4,
+      "years": 12
+    },
+    "Pac-12": {
+      "n": 43,
+      "residual": -3.137384410803443,
+      "interval": [
+        -7.455866901292092,
+        2.070282181376621
+      ],
+      "early": -0.6892896883392031,
+      "late": -4.085033980789601,
+      "above": 5,
+      "years": 11
+    },
+    "SEC": {
+      "n": 130,
+      "residual": 3.9726696109082513,
+      "interval": [
+        0.7024341101995927,
+        7.311668798177918
+      ],
+      "early": 4.325467249216803,
+      "late": 3.56107236621494,
+      "above": 8,
+      "years": 11
+    },
+    "Sun Belt": {
+      "n": 65,
+      "residual": -3.2880038601060044,
+      "interval": [
+        -7.9307806686292475,
+        0.7715918822351719
+      ],
+      "early": -0.7598870663590214,
+      "late": -7.080179050726479,
+      "above": 5,
+      "years": 12
+    }
+  }
+}

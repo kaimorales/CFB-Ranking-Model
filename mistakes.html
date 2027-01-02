@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When the rankings disagree — CFB Rank</title>
+  <meta name="description" content="Inspect every disagreement, shared miss and pregame forecast across 12 college football seasons. Compare three ways to improve a ranking.">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="audit.css">
+  <script defer src="data/audit/study.js"></script>
+  <script defer src="mistakes.js"></script>
+</head>
+<body>
+<main class="study audit" id="top">
+  <a class="back" href="index.html">← College football Top 25</a>
+  <h1>When the rankings disagree</h1>
+  <p class="meta">2015–26 · Regular season, Weeks 6–14</p>
+  <nav aria-label="Study"><a href="#games">Game log</a><a href="#patterns">Patterns</a><a href="#trials">Three tests</a><a href="#benchmark">Scorecard</a><a href="2027.html">2027 tracker</a></nav>
+  <p><a href="v7.html">V7</a> uses expectations from past games. <a href="v10.html">V10.1</a> uses the scoreboard and play efficiency. Both ranked <strong>1,458 of 1,879</strong> winners higher. The AP got 1,417.</p>
+  <figure>
+    <figcaption>Who ranked the winner higher?</figcaption>
+    <div class="partition" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="outcomes"><a href="#games" data-group="hit">Both <b>1,414</b></a><a href="#games" data-group="v7">V7 only <b>44</b></a><a href="#games" data-group="v101">V10.1 only <b>44</b></a><a href="#games" data-group="miss">Neither <b>377</b></a></div>
+  </figure>
+  <p>In 72 of the 88 disagreements, both models put the teams within three points of each other. After allowing for home field, they actually picked the same winner <strong>79 times</strong>.</p>
+  <p>The bigger problem was the 377 games they missed together. In 235 of those, one score or less separated the teams at the end. The other 142 losses were by at least nine points. Even picking the right model in all 88 disagreements would leave us two wins short of 80%.</p>
+  <section id="games">
+    <h2>Inside each pick</h2>
+    <p>Open a game to see how each pick was made. Start with <a href="#g401858543">USC at UCLA</a>. The models ranked different teams higher and both picked UCLA at home. USC won 45–10.</p>
+    <div class="filters">
+      <select id="group" aria-label="Which games">
+        <option value="split">88 disagreements</option><option value="v7">V7 alone right</option>
+        <option value="v101">V10.1 alone right</option><option value="miss">Both missed</option>
+        <option value="hit">Both right</option><option value="rescued">Adaptive fixed a shared miss</option>
+        <option value="lost">Adaptive lost a shared win</option><option value="close">Close before kickoff</option>
+        <option value="ap">All AP decisions</option><option value="all">All FBS games</option>
+      </select>
+      <select id="year" aria-label="Season"><option value="">All seasons</option></select>
+      <input type="search" id="search" aria-label="Team or conference" placeholder="Team or conference">
+    </div>
+    <p id="matchCount" role="status" class="caption"></p>
+    <div id="examples"></div>
+    <div class="pages"><span id="page"></span><button id="prev">Previous</button><button id="next">Next</button></div>
+    <div class="notes"><a href="data/audit/disagreements.csv" download>88 disagreements CSV</a><a href="data/audit/ledger.csv" download>All 5,660 games CSV</a></div>
+    <noscript>Enable JavaScript to explore individual scores, or download the game files above.</noscript>
+  </section>
+  <section id="patterns">
+    <h2>Where was the model slow to react?</h2>
+    <p>Consider teams with similar pregame rating gaps and the same home advantage. When one team’s recent form improved by ten points more than the other’s, it beat V10.1’s expected margin by another <strong>0.75 points</strong> on average. The pattern held in both six-season periods and after removing all 88 disagreements.</p>
+    <p>Last year’s rating also had a long reach. For every five points of advantage attributed to preseason history, the team fell short of the forecast by 1.81 points on average. Yet wiping out history entirely would have lost 18 picks in the 124 AP games where that reversed the ranking.</p>
+    <details><summary>Schedule, blowouts, form and preseason history</summary>
+      <p>Each row estimates how much a team exceeded its predicted margin for the change shown. Positive means the team did better than expected. The ranges resample whole seasons.</p>
+      <div id="signals"></div>
+      <p class="caption">Each relationship is estimated separately. Recent form compares the latest three game grades with earlier ones and requires at least four games per team. A blowout is a win by 28 or more over a below-average team, measured with that result removed. These are associations. A correction of the same size may fail on new games.</p>
+    </details>
+    <details><summary>Was any conference underrated?</summary>
+      <p>In 130 games against outside opponents, SEC teams exceeded their projected margins by 3.97 points on average. The effect was positive in both periods. The late-season schedule includes just four Big 12 games against outside opponents, so conference comparisons are uneven.</p>
+      <div id="conferences"></div>
+      <p class="caption">Interconference games only. Each game appears for both conferences when applicable. Independents are opponents but do not form a conference. Membership follows that season. The intervals are unadjusted for checking ten conferences and opponents are not randomly assigned.</p>
+    </details>
+    <details><summary>What was different about the 88?</summary>
+      <p>When both teams were AP-ranked, V7 won the disagreement 19–11. With only one ranked, V10.1 won 33–25. V10.1 was closer to the actual margin 47 times. Its median neutral gap in these games was only 1.17 points.</p>
+      <p>In 72 of the 88, the winner also had the better combined efficiency measure in the game itself. That number was unavailable before kickoff. It never enters the pregame estimate.</p>
+    </details>
+  </section>
+  <section id="trials">
+    <h2>Three changes, tested separately</h2>
+    <p>Every test starts the season with the same V10.1 ratings. Only one change cleared all the checks against V10.1.</p>
+    <div id="changes"></div>
+    <p><strong>Adaptive updates</strong> let a team move faster after it beats expectations twice in a row or falls short twice. The next result gets more weight in either direction. Byes leave the evidence alone.</p>
+    <p>The adaptive rating corrected 31 V10.1 mistakes and gave back 26 wins. It recovered 19 of the 377 shared misses but lost 18 of the 1,414 shared wins. Four of its five net gains came from the disagreements.</p>
+    <p>Two examples from 2026 show the tradeoff. <a href="#g401858318">Wake Forest beat Miami 34–31</a> after its recent game grades improved by 11.69 points. Both reference models favored Miami. Adaptive favored Wake Forest. But <a href="#g401856842">Arizona’s grades jumped by 21.87</a> and the adaptive ranking moved it ahead of Texas Tech. Texas Tech won 34–26.</p>
+    <p>Adaptive ranked 1,463 winners higher (77.86%). It beat the AP by 46 picks and led in 10 of 12 seasons. Its lead over V7 was five picks. The 95% interval for that advantage runs from −0.68 to +1.16 percentage points. V7 still led by 29 on the full schedule. I’m testing adaptive updates alongside V10.1 in <a href="2027.html">2027</a>. V2 remains official.</p>
+    <details><summary>Why the other two changes fell short</summary>
+      <p>Softening the scoring margin toward a four-touchdown limit lost 12 AP picks. The schedule test put more trust in preseason ratings where the teams had few connections. It gained nine picks between ranked teams but lost 30 when just one was ranked.</p>
+      <p>The checks required an AP gain, no decline in full-field ranking accuracy, close-game forecast accuracy, full-field margin error or Brier score, and more seasons ahead than behind. Adaptive led V10.1 in six seasons, tied in three and trailed in three.</p>
+      <p><a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/audit/TRIALS.md">Read the three equations</a></p>
+    </details>
+  </section>
+  <section id="benchmark">
+    <h2>Compare the models</h2>
+    <div class="filters">
+      <select id="sample" aria-label="Sample"><option value="ap">All AP decisions</option><option value="fbs">All FBS games</option><option value="both">Two ranked teams</option><option value="one">One ranked team</option><option value="neither">Neither ranked</option><option value="close">Close games · All FBS</option><option value="closeAP">Close games · AP</option><option value="recent">2023–26 · AP</option><option value="split">88 disagreements</option><option value="shared">377 shared misses</option></select>
+      <select id="measure" aria-label="Measure"><option value="rank">Neutral ranking</option><option value="venue">Winner at venue</option><option value="mae">Margin error</option><option value="brier">Brier score</option><option value="logLoss">Log loss</option><option value="ece">Calibration gap</option><option value="seasonSD">Season variation</option></select>
+    </div>
+    <p id="definition" class="caption" role="status"></p>
+    <div id="scores"></div>
+    <h3>Explore one model</h3>
+    <div class="filters"><select id="model" aria-label="Explore model by season and confidence"></select></div>
+    <div id="pairs"></div>
+    <div id="annual"></div>
+    <h3>Do the probabilities hold up?</h3><div id="reliability"></div>
+    <p class="caption">Each band compares the forecast favorite’s mean win probability with how often it actually won at the scheduled venue. Small samples can swing sharply.</p>
+    <details><summary>How the comparison works</summary>
+      <p>Every ranking uses only completed weeks. We exclude FCS opponents, bowls and playoffs. The AP prefers a ranked team to an unranked opponent. An equal AP rank gives no pick. Other rating ties get half credit. The AP and wins-first model give no point forecast here.</p>
+      <p>Close games are defined once for everyone by V2’s pregame prediction within three points, including venue. V5 uses its direct matchup for game forecasts and its round robin for ranking. V5 and V6 use their saved probabilities. Other point ratings use a normal forecast error with a 15-point standard deviation.</p>
+      <p>The historical archive may contain corrections. The same seasons have been revisited many times. Results on new, publicly recorded games will be a stronger test.</p>
+    </details>
+  </section>
+  <footer><a href="https://github.com/kaimorales/CFB-Ranking-Model/tree/main/audit">Methods and code</a><a href="data/audit/benchmark.json">Full results</a><a href="#top">Back to top</a></footer>
+</main>
+</body>
+</html>

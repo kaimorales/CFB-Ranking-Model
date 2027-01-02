@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 prediction tracker — CFB Rank</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="audit.css">
+  <script defer src="data/v10/forward/2027/tracker.js"></script>
+  <script defer src="tracker.js"></script>
+</head>
+<body>
+<main class="study audit">
+  <a class="back" href="index.html">← College football Top 25</a>
+  <h1>2027 prediction tracker</h1>
+  <p class="meta">FBS regular season · Weeks 6–14</p>
+  <nav aria-label="Study"><a href="#weeks">Weekly record</a><a href="#rules">Scoring rules</a><a href="mistakes.html">Historical study</a></nav>
+  <p>Can a rating react more quickly when a team changes? I’m testing <a href="v10.html">V10.1</a> against an adaptive version that learns faster after two surprises in the same direction. V2 remains the official Top 25.</p>
+  <section id="weeks">
+    <h2>Weekly record</h2>
+    <p id="status" role="status">No verified 2027 forecasts yet. The first submission is due before Week 6 kicks off.</p>
+    <div id="total"></div>
+    <div id="weeks-list"></div>
+    <p class="caption">Only weeks with a public pregame record count. A dash means no verified result. All times below are Eastern.</p>
+  </section>
+  <section id="rules">
+    <h2>What counts?</h2>
+    <p>Before the first kickoff of a week, freeze the complete rankings, point margins and probabilities. Publish the original files and save independent evidence of when the host received them. No late picks or backfills.</p>
+    <p>The primary comparison asks whether the higher neutral rating won in games where the AP had a preference. Tied ratings earn half credit. The full FBS count includes games between unranked teams. Venue forecasts are scored separately in each result file.</p>
+    <p>All posted weeks use the same formulas. If an optional V7 submission has a verified receipt, its result appears alongside that week’s predictions. Cancellations, schedule changes or missing evidence can prevent grading. Missing results never count as losses.</p>
+    <p><a href="https://github.com/kaimorales/CFB-Ranking-Model/blob/main/v10/forward.md">Submission procedure and frozen parameters</a></p>
+  </section>
+  <footer><a href="mistakes.html#trials">Why test adaptive updates?</a><a href="index.html#models">All models</a></footer>
+</main>
+</body>
+</html>

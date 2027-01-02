@@ -1,0 +1,51 @@
+.audit { --green:#32614f; --rust:#97442b; --blue:#3b638c; --gold:#926323 }
+.audit .filters { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.2rem 0 .7rem }
+.filters :is(input,select) { margin:0; flex:1 1 auto; min-width:0; max-width:100%; color:var(--ink); font-size:.84rem; padding:.48rem .3rem }
+.filters input { width:10.5rem; padding-left:.6rem }
+.partition { height:.72rem; display:grid; grid-template-columns:1414fr 44fr 44fr 377fr; gap:2px }
+.partition i:nth-child(1), #outcomes a:first-child::before { background:var(--green) }
+.partition i:nth-child(2), #outcomes a:nth-child(2)::before { background:var(--blue) }
+.partition i:nth-child(3), #outcomes a:nth-child(3)::before { background:var(--gold) }
+.partition i:nth-child(4), #outcomes a:nth-child(4)::before { background:var(--rust) }
+#outcomes { display:grid; grid-template-columns:repeat(4,1fr); font-size:.8125rem; margin-top:.8rem; gap:.75rem }
+#outcomes a::before { content:""; display:inline-block; width:.5rem; height:.5rem; margin-right:.35rem }
+#outcomes b { display:block; font:1.25rem var(--mono); margin-top:.2rem }
+.audit summary { font-size:.94rem }
+.audit details[open] summary { margin-bottom:.7rem }
+#examples details { margin:0; font-size:.85rem; scroll-margin-top:1rem }
+#examples summary { display:grid; align-items:center; grid-template-columns:4.5rem 1fr 2.25rem 7rem 1rem; gap:.5rem; line-height:1.55; list-style:none; padding:.75rem 0; font-size:.87rem }
+#examples summary::-webkit-details-marker { display:none }
+#examples summary::after { content:"+"; text-align:right; color:var(--muted); font-size:1.1rem }
+#examples details[open] summary::after { content:"−" }
+#examples summary small { line-height:1.55; font-size:.78rem }
+.teams span { display:flex; align-items:center; gap:.5rem }
+.teams img { object-fit:contain; flex-shrink:0 }
+.points { font: .875rem/1.55 var(--mono); text-align:right; }
+.flag { text-align:right; font-size:.78rem }
+.audit .facts { margin:.7rem 0 1.1rem }
+.audit .facts :is(td,th) { font-size:.8rem; padding:.36rem .2rem; overflow-wrap:anywhere }
+.audit .facts :is(td,th):first-child { padding-left:0; width:auto }
+.audit .facts :is(td,th):last-child { padding-right:0 }
+.audit .facts thead th { position:static; white-space:normal }
+.audit .facts td:first-child { font-family:Inter,sans-serif; color:var(--ink) }
+.audit h4 { font-size:.86rem; margin:1.2rem 0 .4rem; font-weight:600; color:var(--ink) }
+.audit #examples p { line-height:1.55 }
+.audit #examples a { color:var(--muted) }
+.audit .empty { margin:1rem 0 }
+.metric { position:relative; isolation:isolate }
+.metric i { position:absolute; top:24%; bottom:24%; right:0; z-index:-1; background:#e3ece5 }
+.audit .facts .chosen td { color:var(--green); font-weight:600 }
+.audit .facts .chosen td:nth-child(n+2) { font-weight:400 }
+.audit .notes { gap:.5rem }
+.audit .caption { margin-bottom:1rem }
+.audit .facts a { overflow-wrap:normal }
+@media(max-width:31rem) {
+  #outcomes { grid-template-columns:1fr 1fr }
+  #outcomes b { display:inline; font-size:.91rem; margin-left:.25rem }
+  #examples summary { grid-template-columns:2.6rem 1fr 1.6rem .8rem; gap:.3rem; font-size:.82rem }
+  #examples summary::after { grid-column:4; grid-row:1 }
+  #examples summary .flag { grid-column:2/4; text-align:left; margin-left:1.7rem }
+  .teams span { gap:.4rem }
+  .audit .facts :is(td,th) { font-size:.73rem }
+  .filters :is(input,select) { font-size:.875rem }
+}
