@@ -1,0 +1,5 @@
+# V10.1 · Calibrate the units
+
+Separate exploratory follow-up after V10 finished 1,457 to V7's 1,458. The original neutral forecasts were compressed. Across the 5,660 games, the through-origin slope of venue-adjusted actual margin on predicted margin was about 1.02 for the score rating, 1.46 for the play rating and 1.24 for V10. These pooled estimates motivated this check and never enter prediction.
+
+Preserve V10's equal vote for points and play efficiency. Fit one conversion factor per rating independently using least squares through zero on earlier seasons' pre-week FBS gaps and neutralized margins. Use 1 for both in 2015. Hold fixed for the entire next season. This is one revision, no grid search. The score rating is V9. The efficiency rating is the plays control from V10. Use each one's own history. Only combine at the end. Verify the unscaled mean reproduces V10. Grade the exact same cohorts against V10, V9, V7 and AP. No current-year training or AP-based selection. Report V10 and this revision separately even if the extra calibration fails.
