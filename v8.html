@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One rule for every game — CFB Rank V8</title>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="methodology.css?v=3">
+  <script defer src="data/v8/scores.js"></script>
+  <script defer src="v8.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    #rankings .log { text-align:left; color:var(--ink); padding:.5rem 0 1rem; font:inherit; cursor:auto }
+    #rankings .log:hover { background:var(--paper) }
+    .log ol { list-style:none; padding:0; margin:.75rem 0 }
+    .log li { display:grid; align-items:baseline; grid-template-columns:1fr 4rem 4rem 4rem; gap:.25rem; font-size:.8125rem; margin:.35rem 0 }
+    .log span { text-align:right; font:.8rem var(--mono) }
+    .log li:first-child, .log li:first-child span { color:var(--muted); font: .75rem Inter,sans-serif }
+    [aria-expanded=true][data-team] { text-decoration:underline; text-underline-offset:.25em }
+    @media(max-width:30rem) {
+      .log li { grid-template-columns:1fr 3rem 3rem 3.2rem; font-size:.75rem }
+      .log span { font-size:.72rem }
+    }
+  </style>
+</head>
+<body>
+<main class="strength">
+  <a class="back" href="index.html">← Official Top 25</a>
+  <header>
+    <div class="title">
+      <h1>One rule for every game</h1>
+      <div class="period">
+        <select id="year" aria-label="Season"></select>
+        <select id="week" aria-label="Results included through"><option value="final">Final</option></select>
+      </div>
+    </div>
+    <p class="meta">V8 · Beat the expected margin by eight points and you take one rating point from your opponent.</p>
+    <nav aria-label="Study"><a href="#rankings">Top 25</a><a href="#methodology">Formula</a><a href="#results">Track record</a></nav>
+  </header>
+  <section id="rankings" aria-label="V8 rankings">
+    <table aria-label="Neutral strength in points">
+      <thead><tr><th scope="col">#</th><th scope="col">Team <span class="hint">· Game log</span></th><th scope="col">W–L</th><th scope="col">Rating</th></tr></thead>
+      <tbody id="teams"></tbody>
+    </table>
+    <div class="notes"><button id="more" aria-expanded="false">Show all teams</button><a download href="data/v8/ratings.csv">Weekly rankings CSV</a></div>
+    <p class="caption" id="scope" role="status">Loading the regular season…</p>
+    <noscript>Enable JavaScript for the game logs or download the rankings above.</noscript>
+  </section>
+  <section id="methodology">
+    <h2>Where each point comes from</h2>
+    <p>Subtract the opponent’s rating from yours. Add three if you’re at home or subtract three on the road. That’s the expected margin, fixed before the week begins.</p>
+    <div class="method-math">\[ R_{\rm new} = R_{\rm old} + \frac{M_{\rm actual} - M_{\rm expected}}{8} \]</div>
+    <p>Say you’re expected to win by six. A 34–20 win beats that by eight, so you gain one point. A 24–22 win falls four short, so you lose half a point. Your opponent gets the opposite change.</p>
+    <p>Why eight? Move the gap between the teams a quarter of the way toward what happened on the field. Each team takes half that adjustment. In the offseason, move every team a quarter of the way back to zero. New teams start at zero.</p>
+    <p class="caption">The quarter step and three points for home field are assumptions. The replay starts in 2011. Only scores, opponents, venue and timing enter the ratings.</p>
+  </section>
+  <section id="results">
+    <h2>How often did the higher team win?</h2>
+    <p>V8 got <strong>1,435 of 1,879</strong> right (76.37%). That’s 18 more than the AP, two more than the official rating and 23 fewer than <a href="v7.html">V7</a>.</p>
+    <div class="study">
+      <table aria-label="Winners ranked higher">
+        <thead><tr><th>AP matchup</th><th>Games</th><th>V8</th><th>AP</th><th>V7</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Both ranked</th><td>352</td><td>243</td><td>222</td><td>253</td></tr>
+          <tr><th scope="row">One ranked</th><td>1,527</td><td>1,192</td><td>1,195</td><td>1,205</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>V8 gained 21 picks when both teams were ranked and gave back three when only one was ranked. The overall lead was 0.96 percentage points. Resampling entire seasons gives a 95% interval from −0.32 to +2.29 points, so the advantage could disappear in new seasons.</p>
+    <details><summary>Which parts helped?</summary>
+      <p>Ignoring opponent strength cost 12 correct picks. Resetting everyone to zero each year cost seven. Removing the home adjustment gained two on AP games and lost two across all 5,660 FBS games. I kept the original rule for this test.</p>
+    </details>
+    <p class="caption">Weeks 6–14, 2015–26. Each ranking uses completed weeks only. The AP sample includes every game where the poll preferred one team. The venue of the upcoming game has no effect on rank. These seasons have been studied before.</p>
+    <div class="notes"><a href="data/v8/games.csv" download>All 5,660 games</a><a href="data/v8/report.json">Season results</a></div>
+  </section>
+</main>
+</body>
+</html>
